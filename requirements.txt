@@ -1,0 +1,7 @@
+flask
+flask-cors
+gunicorn
+chromadb
+google-genai
+Pillow
+python-dotenv
