@@ -1,0 +1,22 @@
+{
+  "name": "Gia sư AI Vật lý Cánh Diều",
+  "short_name": "Vật lý AI",
+  "description": "Gia sư AI học tập & đánh giá kiến thức Vật lý SGK Cánh Diều (Lớp 7–12)",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FDFBF7",
+  "theme_color": "#2563EB",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%232563EB'/%3E%3Cpath d='M96 28L154 86L96 164L38 86L96 28Z' fill='none' stroke='%23FFFFFF' stroke-width='12' stroke-linejoin='round'/%3E%3Ccircle cx='96' cy='90' r='12' fill='%23FCD34D'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='108' fill='%232563EB'/%3E%3Cpath d='M256 76L410 230L256 436L102 230L256 76Z' fill='none' stroke='%23FFFFFF' stroke-width='28' stroke-linejoin='round'/%3E%3Ccircle cx='256' cy='240' r='30' fill='%23FCD34D'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml"
+    }
+  ]
+}
