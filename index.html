@@ -109,7 +109,7 @@
     }
     .popover.open { display: flex; }
     @keyframes popIn { from { opacity: 0; transform: translateY(4px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
-    .popover-header-menu { top: calc(100% + 8px); right: 0; width: 250px; max-width: calc(100vw - 24px); }
+    .popover-header-menu { top: calc(100% + 8px); right: 0; width: 256px; max-width: calc(100vw - 24px); }
     .popover-up { bottom: calc(100% + 8px); left: 0; }
     .grade-popover { width: 276px; max-width: calc(100vw - 24px); padding: 11px; gap: 8px; }
     .mode-popover { width: 308px; max-width: calc(100vw - 24px); padding: 10px; gap: 6px; }
@@ -219,7 +219,7 @@
     }
     .welcome-guide-btn:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
 
-    /* MESSAGES, KATEX, TABLES & SVG */
+    /* MESSAGES, KATEX, TABLES, SVG & GEOGEBRA LAUNCH CARD */
     .msg { display: flex; gap: 11px; max-width: 100%; }
     .msg.user { justify-content: flex-end; }
     .avatar {
@@ -251,6 +251,16 @@
     }
     body.dark .bubble .svg-wrap { background: #f8fafc; border-color: #475569; }
     .bubble .svg-wrap svg { max-width: 100%; width: auto; height: auto; display: block; margin: 0 auto; }
+
+    /* GEOGEBRA LAUNCH CARD TRONG TIN NHẮN */
+    .ggb-launch-card {
+      margin: 12px 0; padding: 12px 14px; border-radius: 12px;
+      background: var(--primary-soft); border: 1px solid var(--primary-border);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .ggb-launch-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .ggb-launch-info strong { font-size: 13.5px; color: var(--primary); }
+    .ggb-launch-info span { font-size: 12px; color: var(--muted); }
 
     .mcq-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
     .mcq-btn {
@@ -294,7 +304,6 @@
       cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: var(--shadow-sm);
     }
     .control-pill:hover, .control-pill[aria-expanded="true"] { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
-    .composer-hint { margin-left: auto; font-size: 11.5px; color: var(--muted); }
 
     .grade-all-btn {
       width: 100%; min-height: 36px; padding: 7px 10px; border-radius: 10px; border: 1px solid var(--border);
@@ -381,7 +390,7 @@
     .modal-backdrop.open { display: flex; }
     .modal {
       background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
-      width: 100%; max-width: 800px; max-height: 88vh; display: flex; flex-direction: column;
+      width: 100%; max-width: 800px; max-height: 90vh; display: flex; flex-direction: column;
       overflow: hidden; box-shadow: var(--shadow-lg); animation: popIn 0.16s ease-out;
     }
     .modal-header { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 10px; }
@@ -402,6 +411,29 @@
     .tab-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
     .tab-pane { display: none; flex-direction: column; gap: 12px; }
     .tab-pane.active { display: flex; }
+
+    /* GEOGEBRA MODAL */
+    .ggb-stage {
+      position: relative; width: 100%; min-height: 420px; background: #ffffff;
+      border: 1px solid var(--border-strong); border-radius: 12px; overflow: hidden;
+    }
+    .ggb-loading {
+      position: absolute; inset: 0; background: rgba(255, 255, 255, 0.92); color: #0f172a;
+      display: none; align-items: center; justify-content: center; flex-direction: column; gap: 8px;
+      font-size: 13.5px; font-weight: 600; z-index: 5; text-align: center; padding: 16px;
+    }
+    .ggb-loading.open { display: flex; }
+    .ggb-cmd-details {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px;
+    }
+    .ggb-cmd-details summary {
+      cursor: pointer; font-size: 12.5px; font-weight: 600; color: var(--text); user-select: none;
+    }
+    .ggb-cmd-area {
+      width: 100%; margin-top: 8px; min-height: 92px; padding: 8px 10px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; line-height: 1.5;
+    }
 
     /* GUIDE MODAL */
     .guide-intro {
@@ -445,13 +477,14 @@
 
     @media (max-width: 768px) {
       header { padding: 0 10px; }
-      .subtitle-row, .header-btn-label, .composer-hint, .f-label { display: none; }
+      .subtitle-row, .header-btn-label, .f-label { display: none; }
       aside.sidebar { position: fixed; top: var(--header-h); bottom: 0; left: 0; box-shadow: var(--shadow-lg); }
       #chatBox { padding: 16px 12px; }
       .composer-wrap { padding: 8px 12px 12px; }
       .prompt-grid, .tool-guide-grid { grid-template-columns: 1fr; }
       .bubble { max-width: 92%; font-size: 14px; }
       .mode-popover { left: auto; right: 0; }
+      .ggb-stage { min-height: 340px; }
     }
   </style>
 </head>
@@ -474,7 +507,7 @@
     </button>
 
     <div class="pop-anchor">
-      <button id="settingsMenuBtn" class="icon-trigger" onclick="togglePopover('settingsPopover', this)" aria-label="Mở menu tiện ích và cài đặt" aria-expanded="false" aria-haspopup="true" title="Tiện ích & Cài đặt">
+      <button id="settingsMenuBtn" class="icon-trigger" onclick="toggleDropdown('settingsPopover', this)" aria-label="Mở menu tiện ích và cài đặt" aria-expanded="false" aria-haspopup="true" title="Tiện ích & Cài đặt">
         <span aria-hidden="true">⚙️</span>
         <span id="settingsStatusDot" class="status-dot" aria-hidden="true"></span>
       </button>
@@ -482,6 +515,7 @@
         <span id="apiStatus" class="status-badge status-warn" role="menuitem" tabindex="0" onclick="closeAllPopovers(); openModal('settingsModal')" onkeydown="if(event.key==='Enter'||event.key===' '){closeAllPopovers(); openModal('settingsModal');}">🔴 Cần nhập API Key</span>
         <div class="menu-divider"></div>
         <button class="menu-item" role="menuitem" onclick="closeAllPopovers(); openModal('settingsModal')"><span aria-hidden="true">👤</span> Hồ sơ học sinh &amp; Key</button>
+        <button class="menu-item" role="menuitem" onclick="closeAllPopovers(); openGeoGebraModal('')"><span aria-hidden="true">📐</span> Bảng vẽ GeoGebra</button>
         <button class="menu-item" role="menuitem" onclick="closeAllPopovers(); openModal('dmModal')"><span aria-hidden="true">📊</span> Thống kê KPDL</button>
         <button class="menu-item" role="menuitem" onclick="toggleTheme()" aria-label="Đổi giao diện Sáng hoặc Tối"><span id="themeIcon" aria-hidden="true">🌙</span> <span id="themeLabel">Chế độ Tối</span></button>
       </div>
@@ -537,7 +571,7 @@
       <!-- 2 PILL DROPDOWN: KHỐI LỚP & CHẾ ĐỘ GIA SƯ -->
       <div class="composer-controls">
         <div class="pop-anchor">
-          <button id="gradePillBtn" class="control-pill" onclick="togglePopover('gradePopover', this)" aria-expanded="false" aria-haspopup="true" aria-label="Chọn khối lớp Vật lý">
+          <button id="gradePillBtn" class="control-pill" onclick="toggleDropdown('gradePopover', this)" aria-expanded="false" aria-haspopup="true" aria-label="Chọn khối lớp Vật lý">
             <span aria-hidden="true">🎓</span><span id="gradePillLabel">Lớp 7–12</span><span aria-hidden="true" style="font-size:10px;opacity:.7;">▾</span>
           </button>
           <div id="gradePopover" class="popover popover-up grade-popover" role="dialog" aria-label="Chọn khối lớp">
@@ -555,7 +589,7 @@
         </div>
 
         <div class="pop-anchor">
-          <button id="modePillBtn" class="control-pill" onclick="togglePopover('modePopover', this)" aria-expanded="false" aria-haspopup="true" aria-label="Chọn chế độ gia sư AI">
+          <button id="modePillBtn" class="control-pill" onclick="toggleDropdown('modePopover', this)" aria-expanded="false" aria-haspopup="true" aria-label="Chọn chế độ gia sư AI">
             <span id="modePillLabel">💡 Hỏi đáp</span><span aria-hidden="true" style="font-size:10px;opacity:.7;">▾</span>
           </button>
           <div id="modePopover" class="popover popover-up mode-popover" role="dialog" aria-label="Chọn chế độ gia sư">
@@ -576,8 +610,6 @@
             </div>
           </div>
         </div>
-
-        <span class="composer-hint">Mẹo: Dán ảnh đề bài nhanh bằng Ctrl+V</span>
       </div>
 
       <!-- THANH NHẬP LIỆU -->
@@ -586,7 +618,7 @@
         <input type="file" id="galleryInput" accept="image/*" hidden onchange="handleImageUpload(event)" />
 
         <div class="pop-anchor">
-          <button id="attachBtn" class="tool-icon attach-btn" onclick="togglePopover('attachPopover', this)" aria-label="Đính kèm ảnh đề bài hoặc bài làm" aria-expanded="false" aria-haspopup="true" title="Đính kèm ảnh">＋</button>
+          <button id="attachBtn" class="tool-icon attach-btn" onclick="toggleDropdown('attachPopover', this)" aria-label="Đính kèm ảnh đề bài hoặc bài làm" aria-expanded="false" aria-haspopup="true" title="Đính kèm ảnh">＋</button>
           <div id="attachPopover" class="popover attach-popover" role="menu" aria-label="Tùy chọn đính kèm ảnh">
             <button class="menu-item" role="menuitem" onclick="closeAllPopovers(); document.getElementById('cameraInput').click()"><span aria-hidden="true">📷</span> Chụp ảnh đề bài</button>
             <button class="menu-item" role="menuitem" onclick="closeAllPopovers(); document.getElementById('galleryInput').click()"><span aria-hidden="true">🖼️</span> Chọn ảnh từ máy</button>
@@ -596,9 +628,40 @@
         </div>
 
         <button id="formulaToggleBtn" class="formula-pill-btn" onclick="toggleFormulaPalette()" aria-label="Mở bảng gõ nhanh công thức Vật lý"><span aria-hidden="true">Σ</span><span class="f-label">Gõ nhanh</span></button>
-        <input id="chatInput" type="text" placeholder="Hỏi một hiện tượng Vật lý, dán bài giải cần chấm, hoặc Ctrl+V ảnh đề bài..." aria-label="Nhập câu hỏi Vật lý" onkeydown="if(event.key==='Enter' && !isSending) sendMessage()" />
+        <input id="chatInput" type="text" placeholder="Hỏi một hiện tượng Vật lý, dán bài giải cần chấm, hoặc gửi ảnh đề bài..." aria-label="Nhập câu hỏi Vật lý" onkeydown="if(event.key==='Enter' && !isSending) sendMessage()" />
         <button id="sendBtn" class="send-btn" onclick="handleSendOrStop()" aria-label="Gửi tin nhắn" title="Gửi">↑</button>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL GEOGEBRA GEOMETRY DÙNG CHUNG -->
+<div id="ggbModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="ggbModalTitle" onclick="if(event.target===this) closeModal('ggbModal')">
+  <div class="modal" style="max-width:880px;">
+    <div class="modal-header">
+      <strong id="ggbModalTitle">📐 Bảng vẽ tương tác GeoGebra Geometry</strong>
+      <div style="display:flex; align-items:center; gap:6px;">
+        <button class="btn" style="min-height:32px; padding:4px 10px; font-size:12px;" onclick="resetGeoGebraBoard()">🗑️ Xóa bảng</button>
+        <button class="tool-icon" onclick="closeModal('ggbModal')" aria-label="Đóng bảng vẽ GeoGebra">✕</button>
+      </div>
+    </div>
+    <div class="modal-body" style="gap:12px;">
+      <div class="ggb-stage" id="ggbStage">
+        <div id="ggbLoading" class="ggb-loading">
+          <span>⏳ Đang khởi tạo bảng vẽ GeoGebra Geometry...</span>
+          <span style="font-size:12px; font-weight:400; color:#475569;">Lần mở đầu tiên sẽ mất khoảng 1–2 giây để tải công cụ dựng hình.</span>
+        </div>
+        <div id="ggbContainer"></div>
+      </div>
+
+      <details id="ggbCmdDetails" class="ggb-cmd-details">
+        <summary>⚙️ Xem &amp; chỉnh sửa lệnh GeoGebra (tự thử thay đổi tọa độ, góc hoặc vectơ)</summary>
+        <textarea id="ggbCommandInput" class="ggb-cmd-area" placeholder="Mỗi dòng 1 lệnh GeoGebra (VD: O = (0,0)&#10;P = Vector(O, (0,-3)))"></textarea>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:8px; flex-wrap:wrap;">
+          <span id="ggbStatusText" style="font-size:12px; color:var(--muted);">Bạn có thể kéo thả điểm, cuộn chuột để phóng to/thu nhỏ trực tiếp trên bảng.</span>
+          <button class="btn btn-primary" style="min-height:32px; padding:5px 12px; font-size:12.5px;" onclick="rerunGeoGebraFromEditor()">▶ Vẽ lại theo lệnh</button>
+        </div>
+      </details>
     </div>
   </div>
 </div>
@@ -654,16 +717,16 @@
             <p>Bấm nút <strong>＋</strong> để chụp ảnh đề bài hoặc chọn ảnh từ máy. Trên máy tính, chỉ cần chụp màn hình và nhấn <strong>Ctrl+V</strong> vào ô chat.</p>
           </div>
           <div class="tool-guide-item">
-            <strong>Σ Gõ nhanh công thức</strong>
-            <p>Chèn nhanh ký hiệu Vật lý (Δ, ω, λ, α, μ...) và các công thức trọng tâm chia sẵn từ lớp 7 đến lớp 12.</p>
+            <strong>📐 Hình vẽ tương tác GeoGebra</strong>
+            <p>Khi yêu cầu vẽ sơ đồ lực, mặt phẳng nghiêng, tia sáng hay đồ thị, bấm nút <em>Mở trên GeoGebra</em> dưới câu trả lời để xoay, phóng to và kéo thả trực tiếp.</p>
           </div>
           <div class="tool-guide-item">
-            <strong>📖 Sổ tay cá nhân &amp; Kho 7–12</strong>
-            <p>Tra cứu lý thuyết, công thức, điều kiện áp dụng theo chương và lưu riêng phần kiến thức bạn cần ôn theo từng hồ sơ.</p>
+            <strong>Σ Gõ nhanh &amp; 📖 Sổ tay 7–12</strong>
+            <p>Chèn nhanh ký hiệu, công thức chia theo lớp; tra cứu lý thuyết theo chương và lưu riêng phần kiến thức bạn cần ôn theo từng hồ sơ.</p>
           </div>
           <div class="tool-guide-item" style="grid-column:1 / -1;">
             <strong>⚙️ Nút Tiện ích &amp; Cài đặt ở góc trên bên phải</strong>
-            <p>Nhập <em>Gemini API Key</em> (chấm xanh = sẵn sàng, chấm đỏ = cần nhập Key), đổi <em>Hồ sơ học sinh</em>, bật <em>Chế độ Tối</em>, hoặc xem <em>Thống kê KPDL</em>.</p>
+            <p>Nhập <em>Gemini API Key</em> (chấm xanh = sẵn sàng, chấm đỏ = cần nhập Key), đổi <em>Hồ sơ học sinh</em>, mở nhanh <em>Bảng vẽ GeoGebra</em>, bật <em>Chế độ Tối</em>, hoặc xem <em>Thống kê KPDL</em>.</p>
           </div>
         </div>
       </div>
@@ -1230,6 +1293,8 @@ let stagedImage = null;
 let isSending = false;
 let currentAbortController = null;
 const botReplyCache = {};
+const ggbScriptCache = {};
+let ggbSeq = 0;
 
 let activePaletteTab = state.grade === "all" ? "common" : state.grade;
 let activeHandbookView = "personal";
@@ -1354,15 +1419,16 @@ function toggleSidebar() {
 }
 
 /* =========================================================================
-   3B. ĐIỀU KHIỂN POPOVER, PHÍM ESC & HƯỚNG DẪN LẦN ĐẦU
+   3B. ĐIỀU KHIỂN MENU DROPDOWN, PHÍM ESC & HƯỚNG DẪN LẦN ĐẦU
    ========================================================================= */
 function closeAllPopovers() {
   document.querySelectorAll(".popover.open").forEach(p => p.classList.remove("open"));
   document.querySelectorAll("[aria-expanded='true']").forEach(b => b.setAttribute("aria-expanded", "false"));
 }
 
-function togglePopover(popId, triggerBtn) {
+function toggleDropdown(popId, triggerBtn) {
   const pop = document.getElementById(popId);
+  if (!pop) return;
   const willOpen = !pop.classList.contains("open");
   closeAllPopovers();
   if (willOpen) {
@@ -1405,6 +1471,138 @@ function maybeShowFirstTimeGuide() {
   try {
     if (!localStorage.getItem("phys_guide_seen")) openModal("guideModal");
   } catch (e) {}
+}
+
+/* =========================================================================
+   3C. TÍCH HỢP KHUNG VẼ TƯƠNG TÁC GEOGEBRA GEOMETRY (MODAL DÙNG CHUNG)
+   ========================================================================= */
+let ggbApi = null;
+let ggbScriptLoadPromise = null;
+let ggbInitializing = false;
+let pendingGgbCommands = "";
+
+function loadGeoGebraScript() {
+  if (typeof window.GGBApplet === "function") return Promise.resolve();
+  if (ggbScriptLoadPromise) return ggbScriptLoadPromise;
+  ggbScriptLoadPromise = new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = "https://www.geogebra.org/apps/deployggb.js";
+    s.async = true;
+    s.onload = () => resolve();
+    s.onerror = () => {
+      ggbScriptLoadPromise = null;
+      reject(new Error("Không tải được thư viện GeoGebra (kiểm tra kết nối mạng)."));
+    };
+    document.head.appendChild(s);
+  });
+  return ggbScriptLoadPromise;
+}
+
+function parseGeoGebraLines(raw) {
+  return String(raw || "")
+    .split(/\r?\n/)
+    .map(line => line.trim())
+    .filter(line => line && !line.startsWith("//") && !line.startsWith("#"));
+}
+
+function executeGeoGebraCommands(rawCommands) {
+  if (!ggbApi) return;
+  const statusEl = document.getElementById("ggbStatusText");
+  try { ggbApi.reset(); } catch (e) {}
+  try {
+    ggbApi.setAxesVisible(true, true);
+    ggbApi.setGridVisible(true);
+  } catch (e) {}
+
+  const lines = parseGeoGebraLines(rawCommands);
+  if (!lines.length) {
+    if (statusEl) statusEl.textContent = "Bảng vẽ trống sẵn sàng — bạn có thể tự dựng hình bằng thanh công cụ phía trên.";
+    return;
+  }
+
+  let okCount = 0;
+  lines.forEach(cmd => {
+    try {
+      const ok = ggbApi.evalCommand(cmd);
+      if (ok !== false) okCount++;
+    } catch (e) {}
+  });
+  if (statusEl) {
+    statusEl.textContent = `Đã dựng xong ${okCount}/${lines.length} lệnh trên GeoGebra. Kéo thả điểm hoặc cuộn chuột để phóng to/thu nhỏ.`;
+  }
+}
+
+function openGeoGebraById(ggbId) {
+  const cmds = ggbScriptCache[ggbId] || "";
+  openGeoGebraModal(cmds);
+}
+
+function openGeoGebraModal(commands = "") {
+  closeAllPopovers();
+  pendingGgbCommands = String(commands || "").trim();
+  const cmdInput = document.getElementById("ggbCommandInput");
+  if (cmdInput) cmdInput.value = pendingGgbCommands;
+  document.getElementById("ggbModal").classList.add("open");
+
+  const loadingEl = document.getElementById("ggbLoading");
+  if (ggbApi) {
+    if (loadingEl) loadingEl.classList.remove("open");
+    executeGeoGebraCommands(pendingGgbCommands);
+    return;
+  }
+
+  if (loadingEl) {
+    loadingEl.innerHTML = `<span>⏳ Đang khởi tạo bảng vẽ GeoGebra Geometry...</span><span style="font-size:12px; font-weight:400; color:#475569;">Lần mở đầu tiên sẽ mất khoảng 1–2 giây để tải công cụ dựng hình.</span>`;
+    loadingEl.classList.add("open");
+  }
+
+  if (ggbInitializing) return;
+  ggbInitializing = true;
+
+  loadGeoGebraScript().then(() => {
+    const stage = document.getElementById("ggbStage");
+    const width = Math.max(300, Math.floor(stage.getBoundingClientRect().width || 780));
+    const height = window.innerWidth <= 768 ? 340 : 440;
+    const params = {
+      appName: "geometry",
+      width,
+      height,
+      showToolBar: true,
+      showAlgebraInput: false,
+      showMenuBar: false,
+      enableLabelDrags: true,
+      enableShiftDragZoom: true,
+      showZoomButtons: true,
+      language: "vi",
+      appletOnLoad: function(api) {
+        ggbApi = api;
+        ggbInitializing = false;
+        document.getElementById("ggbLoading")?.classList.remove("open");
+        executeGeoGebraCommands(pendingGgbCommands);
+      }
+    };
+    const applet = new window.GGBApplet(params, true);
+    applet.inject("ggbContainer");
+  }).catch(err => {
+    ggbInitializing = false;
+    if (loadingEl) {
+      loadingEl.innerHTML = `<span style="color:#b91c1c;">❌ ${escapeHtml(err.message)}</span>`;
+    }
+  });
+}
+
+function rerunGeoGebraFromEditor() {
+  const cmds = document.getElementById("ggbCommandInput")?.value || "";
+  pendingGgbCommands = cmds;
+  if (ggbApi) executeGeoGebraCommands(cmds);
+  else openGeoGebraModal(cmds);
+}
+
+function resetGeoGebraBoard() {
+  const cmdInput = document.getElementById("ggbCommandInput");
+  if (cmdInput) cmdInput.value = "";
+  pendingGgbCommands = "";
+  if (ggbApi) executeGeoGebraCommands("");
 }
 
 /* =========================================================================
@@ -1810,20 +2008,41 @@ function startNewChat() {
 }
 
 /* =========================================================================
-   7. MARKDOWN + BẢO VỆ LATEX & SVG, SYSTEM PROMPT & GỌI GEMINI ỔN ĐỊNH
+   7. MARKDOWN + BẢO VỆ LATEX, SVG & GEOGEBRA, SYSTEM PROMPT & GỌI GEMINI
    ========================================================================= */
 function renderSafeMarkdown(text) {
+  const ggbStore = [];
   const svgStore = [];
   const mathStore = [];
 
-  let cleaned = String(text || "").replace(/```(?:svg|xml|html)?\s*(<svg[\s\S]*?<\/svg>)\s*```/gi, "$1");
+  // 1. Tách khối lệnh GeoGebra (```geogebra ... ``` hoặc ```ggb ... ```)
+  let cleaned = String(text || "").replace(/```(?:geogebra|ggb)\s*([\s\S]*?)```/gi, (_, body) => {
+    const cmds = body.trim();
+    if (!cmds) return "";
+    const ggbId = "ggb_" + (++ggbSeq);
+    ggbScriptCache[ggbId] = cmds;
+    const lineCount = parseGeoGebraLines(cmds).length;
+    const cardHtml = `
+      <div class="ggb-launch-card">
+        <div class="ggb-launch-info">
+          <strong>📐 Hình vẽ tương tác GeoGebra Geometry</strong>
+          <span>Sẵn sàng ${lineCount} lệnh dựng hình — bấm để mở, kéo thả và phóng to.</span>
+        </div>
+        <button class="btn btn-primary" onclick="openGeoGebraById('${ggbId}')">▶ Mở trên GeoGebra</button>
+      </div>`;
+    return `\n\n@@GGB_${ggbStore.push(cardHtml) - 1}@@\n\n`;
+  });
 
+  // 2. Gỡ khung mã nếu AI lỡ bọc <svg> trong ```svg / ```xml / ```html
+  cleaned = cleaned.replace(/```(?:svg|xml|html)?\s*(<svg[\s\S]*?<\/svg>)\s*```/gi, "$1");
+
+  // 3. Tách và làm sạch toàn bộ khối <svg>...</svg> trước khi chạy Marked & KaTeX
   cleaned = cleaned.replace(/<svg[\s\S]*?<\/svg>/gi, (svgBlock) => {
     let safeSvg = svgBlock
       .replace(/<script[\s\S]*?<\/script>/gi, "")
-      .replace(/xmlns="\[[^\]]+\]\([^)]+\)"/gi, 'xmlns="http://www.w3.org/2000/svg"');
+      .replace(/xmlns="\[[^\]]+\]\([^)]+\)"/gi, 'xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)"');
     if (!/xmlns=/i.test(safeSvg)) {
-      safeSvg = safeSvg.replace(/<svg/i, '<svg xmlns="http://www.w3.org/2000/svg"');
+      safeSvg = safeSvg.replace(/<svg/i, '<svg xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)"');
     }
     safeSvg = safeSvg.replace(/<text([^>]*)>([\s\S]*?)<\/text>/gi, (m, attrs, inner) => {
       const fixedInner = inner
@@ -1840,11 +2059,19 @@ function renderSafeMarkdown(text) {
     return `\n\n@@SVG_${svgStore.push(safeSvg) - 1}@@\n\n`;
   });
 
+  // 4. Bảo vệ công thức LaTeX
   cleaned = cleaned.replace(/\$\$[\s\S]+?\$\$|\$[^\n$]+?\$/g, m => `@@MATH_${mathStore.push(m) - 1}@@`);
+
+  // 5. Chuyển Markdown sang HTML (hỗ trợ bảng GFM)
   let html = marked.parse(cleaned, { breaks: true, gfm: true });
+
+  // 6. Bọc bảng trong khung cuộn ngang
   html = html.replace(/<table[\s\S]*?<\/table>/gi, t => `<div class="table-wrap">${t}</div>`);
+
+  // 7. Khôi phục công thức, hình vẽ SVG và thẻ mở GeoGebra
   html = html.replace(/@@MATH_(\d+)@@/g, (_, i) => mathStore[Number(i)]);
   html = html.replace(/(?:<p>\s*)?@@SVG_(\d+)@@(?:\s*<\/p>)?/g, (_, i) => `<div class="svg-wrap">${svgStore[Number(i)]}</div>`);
+  html = html.replace(/(?:<p>\s*)?@@GGB_(\d+)@@(?:\s*<\/p>)?/g, (_, i) => ggbStore[Number(i)]);
   return html;
 }
 
@@ -1910,10 +2137,27 @@ QUY TẮC TRÌNH BÀY TOÁN HỌC & BẢNG:
 - Khi lập bảng so sánh, dùng bảng Markdown chuẩn (có dòng phân cách |---|---|).
 
 QUY TẮC VẼ HÌNH MINH HỌA & SƠ ĐỒ VẬT LÝ (LỚP 7–12):
-- Khi học sinh yêu cầu vẽ hình, sơ đồ lực, mạch điện, đường đi tia sáng, đường sức từ/điện trường hoặc đồ thị: TUYỆT ĐỐI KHÔNG vẽ bằng ký tự ASCII (---, +---+, ===).
-- Xuất trực tiếp thẻ <svg viewBox="0 0 460 280" width="460" height="280" xmlns="http://www.w3.org/2000/svg">...</svg> hoàn chỉnh (không bọc trong khối code markdown).
-- QUAN TRỌNG VỀ CHỮ TRONG SVG: TUYỆT ĐỐI KHÔNG dùng cú pháp LaTeX ($...$, \\vec{}, _{}) và KHÔNG dùng ký tự dấu mũi tên ghép Unicode bên trong thẻ <text> của SVG vì sẽ gây lỗi chữ. Chỉ ghi chữ cái Latin/Hy Lạp sạch (như P, N, F, v, a, x, y, α, θ) với font-family="Arial, sans-serif" font-weight="bold" và dùng <tspan baseline-shift="sub" font-size="11">ms</tspan> cho chỉ số dưới (ví dụ: F<tspan baseline-shift="sub" font-size="11">ms</tspan>).
-- Dùng nét vẽ rõ ràng (stroke-width="2.5"), định nghĩa đầu mũi tên trong <defs><marker> cho các vectơ, màu sắc phân biệt rõ (lực màu #dc2626, trục tọa độ màu #2563eb, vật/mặt phẳng màu #334155), đặt nhãn cách xa mũi tên để không bị đè chữ.
+- TUYỆT ĐỐI KHÔNG vẽ bằng ký tự ASCII (---, +---+, ===).
+- ƯU TIÊN DÙNG GEOGEBRA GEOMETRY cho hình học Vật lý (sơ đồ phân tích lực, mặt phẳng nghiêng, quỹ đạo ném ngang, tia sáng phản xạ/khúc xạ/thấu kính, tổng hợp vectơ, đồ thị): xuất 1 khối mã \`\`\`geogebra ... \`\`\` gồm các lệnh tiếng Anh chuẩn của GeoGebra (mỗi dòng 1 lệnh, KHÔNG viết chú thích, tên biến ASCII không dấu, tọa độ gọn trong vùng x từ -5 đến 5, y từ -4 đến 4).
+  Ví dụ mẫu hợp lệ:
+  \`\`\`geogebra
+  A = (-4, -2)
+  B = (4, -2)
+  C = (4, 2)
+  mp = Polygon(A, B, C)
+  O = (0, 0)
+  vP = Vector(O, (0, -2.5))
+  SetColor(vP, 220, 38, 38)
+  SetCaption(vP, "P")
+  ShowLabel(vP, true)
+  SetLineThickness(vP, 6)
+  vN = Vector(O, (-1.1, 2.2))
+  SetColor(vN, 37, 99, 235)
+  SetCaption(vN, "N")
+  ShowLabel(vN, true)
+  SetLineThickness(vN, 6)
+  \`\`\`
+- Riêng với sơ đồ mạch điện hoặc hình minh họa có ký hiệu linh kiện đặc thù, có thể xuất trực tiếp thẻ <svg viewBox="0 0 460 280" width="460" height="280" xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)">...</svg> (không bọc trong khối code markdown, không dùng cú pháp LaTeX trong thẻ <text>, chỉ dùng chữ Latin/Hy Lạp sạch và <tspan baseline-shift="sub" font-size="11">...</tspan>).
 
 Ở dòng cuối cùng, luôn ghi nhãn phân loại phục vụ Khai phá dữ liệu:
 [LOAI_LOI: <chọn 1 nhãn: Không có lỗi / Hỏi lý thuyết | Quên đổi đơn vị | Nhầm dấu vectơ / Quy ước dấu | Sai điều kiện áp dụng công thức | Nhầm công thức | Hổng khái niệm bản chất>]
@@ -1972,7 +2216,7 @@ async function callGeminiWithAutoFallback(systemPrompt, contents, onStatus, exte
   defaultCandidates.forEach(m => { if (!candidates.includes(m)) candidates.push(m); });
 
   const tryCall = async (modelName, disableThinking = true) => {
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(state.apiKey)}`;
+    const url = `[https://generativelanguage.googleapis.com/v1beta/models/$](https://generativelanguage.googleapis.com/v1beta/models/$){encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(state.apiKey)}`;
     const genCfg = { temperature: 0.35, maxOutputTokens: 4096 };
     if (disableThinking && /2\.5-flash/i.test(modelName)) {
       genCfg.thinkingConfig = { thinkingBudget: 0 };
@@ -2045,7 +2289,7 @@ async function callGeminiWithAutoFallback(systemPrompt, contents, onStatus, exte
 
   if (lastResult && shouldFallback(lastResult)) {
     try {
-      const listRes = await fetchWithTimeout(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(state.apiKey)}`, {}, 10000, externalSignal);
+      const listRes = await fetchWithTimeout(`[https://generativelanguage.googleapis.com/v1beta/models?key=$](https://generativelanguage.googleapis.com/v1beta/models?key=$){encodeURIComponent(state.apiKey)}`, {}, 10000, externalSignal);
       const listData = await listRes.json();
       const extra = (listData.models || [])
         .filter(m => (m.supportedGenerationMethods || []).includes("generateContent"))
@@ -2098,10 +2342,10 @@ function showWelcomeCard() {
             <span>Phân biệt quãng đường và độ dịch chuyển bằng ví dụ thực tế</span>
           </div>
         </button>
-        <button class="prompt-card" onclick="selectMode('explain'); quickSend('Vẽ sơ đồ phân tích các lực tác dụng lên vật trên mặt phẳng nghiêng')">
+        <button class="prompt-card" onclick="selectMode('explain'); quickSend('Vẽ sơ đồ phân tích các lực tác dụng lên vật trên mặt phẳng nghiêng bằng GeoGebra')">
           <div class="prompt-card-icon" aria-hidden="true">📐</div>
           <div class="prompt-card-body">
-            <strong>Vẽ sơ đồ minh họa</strong>
+            <strong>Vẽ sơ đồ tương tác GeoGebra</strong>
             <span>Phân tích các lực tác dụng lên vật trên mặt phẳng nghiêng</span>
           </div>
         </button>
