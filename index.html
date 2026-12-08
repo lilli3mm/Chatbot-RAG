@@ -2319,7 +2319,7 @@ function sanitizeMarkedHtml(html) {
           return;
         }
       }
-      if (name === "style" && /expression\s*\(|javascript:|vbscript:|url\s*\(\s*["']?\s*(?:javascript:|data:text/html)/i.test(val)) {
+      if (name === "style" && /expression\s*\(|javascript:|vbscript:|url\s*\(\s*["']?\s*(?:javascript:|data:ttext\/html)/i.test(val)) {
         el.removeAttribute(attr.name);
       }
     });
@@ -2391,66 +2391,6 @@ function renderSafeMarkdown(text) {
 
   return html;
 }
-  
-  function renderSafeMarkdown(text) {
-    const ggbStore = [];
-    const svgStore = [];
-    const mathStore = [];
-
-    // 1. Tách khối lệnh GeoGebra (```geogebra ... ``` hoặc ```ggb ... ```)
-    let cleaned = String(text || "").replace(/```(?:geogebra|ggb)\s*([\s\S]*?)```/gi, (_, body) => {
-      const cmds = body.trim();
-      if (!cmds) return "";
-      const ggbId = "ggb_" + (++ggbSeq);
-      setBoundedCache(ggbScriptCache, ggbId, cmds);
-      const lineCount = parseGeoGebraLines(cmds).length;
-      const cardHtml = `
-        <div class="ggb-launch-card">
-          <div class="ggb-launch-info">
-            <strong>📐 Hình vẽ tương tác GeoGebra Geometry</strong>
-            <span>Sẵn sàng ${lineCount} lệnh dựng hình — bấm để mở, kéo thả và phóng to.</span>
-          </div>
-          <button class="btn btn-primary" onclick="openGeoGebraById('${ggbId}')">▶ Mở trên GeoGebra</button>
-        </div>`;
-      return `\n\n@@GGB_${ggbStore.push(cardHtml) - 1}@@\n\n`;
-    });
-
-    // 2. Gỡ khung mã nếu AI lỡ bọc <svg> trong ```svg / ```xml / ```html
-    cleaned = cleaned.replace(/```(?:svg|xml|html)?\s*(<svg[\s\S]*?<\/svg>)\s*```/gi, "$1");
-
-    // 3. Tách và làm sạch triệt để toàn bộ khối <svg>...</svg> trước khi chạy Marked & KaTeX
-    cleaned = cleaned.replace(/<svg[\s\S]*?<\/svg>/gi, (svgBlock) => {
-      const safeSvg = sanitizeSvg(svgBlock);
-      if (!safeSvg) return "";
-      return `\n\n@@SVG_${svgStore.push(safeSvg) - 1}@@\n\n`;
-    });
-
-    // 4. Bảo vệ công thức LaTeX
-    cleaned = cleaned.replace(/\$\$[\s\S]+?\$\$|\$[^\n$]+?\$/g, m => `@@MATH_${mathStore.push(m) - 1}@@`);
-
-    // 5. Chuyển Markdown sang HTML và làm sạch XSS đầu ra từ Marked
-    let html = marked.parse(cleaned, { breaks: true, gfm: true });
-    html = sanitizeMarkedHtml(html);
-
-    // 6. Bọc bảng trong khung cuộn ngang
-    html = html.replace(/<table[\s\S]*?<\/table>/gi, t => `<div class="table-wrap">${t}</div>`);
-
-    // 7. Khôi phục công thức, hình vẽ SVG đã làm sạch và thẻ mở GeoGebra
-    html = html.replace(/@@MATH_(\d+)@@/g, (_, i) => mathStore[Number(i)]);
-    html = html.replace(/(?:<p>\s*)?@@SVG_(\d+)@@(?:\s*<\/p>)?/g, (_, i) => {
-  const svgIdx = Number(i);
-  return `
-    <div class="svg-wrap">
-      ${svgStore[svgIdx]}
-      <div style="display:flex; justify-content:flex-end; gap:6px; margin-top:8px; padding-top:6px; border-top:1px dashed var(--border);">
-        <button type="button" class="chip-btn" onclick="downloadSvgAsPng(this)">Tải ảnh sơ đồ (.PNG)</button>
-        <button type="button" class="chip-btn" onclick="downloadSvgRaw(this)">Tải file vector (.SVG)</button>
-      </div>
-    </div>`;
-});
-    html = html.replace(/(?:<p>\s*)?@@GGB_(\d+)@@(?:\s*<\/p>)?/g, (_, i) => ggbStore[Number(i)]);
-    return html;
-  }
 
   function renderStreamingPreview(rawPartial) {
     const cleanPreview = String(rawPartial || "")
