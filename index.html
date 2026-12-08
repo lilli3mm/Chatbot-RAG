@@ -266,11 +266,11 @@
     .ggb-launch-info span { font-size: 12px; color: var(--muted); }
 
     .mcq-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
-    .mcq-btn {
+    .mcq-btn, .hint-btn {
       min-height: 36px; padding: 6px 15px; border-radius: 10px; font-weight: 600; font-size: 13px;
       border: 1px solid var(--primary); background: var(--primary-soft); color: var(--primary); cursor: pointer;
     }
-    .mcq-btn:hover { background: var(--primary); color: #fff; }
+    .mcq-btn:hover, .hint-btn:hover { background: var(--primary); color: #fff; }
 
     .bot-tools {
       margin-top: 11px; padding-top: 9px; border-top: 1px dashed var(--border);
@@ -611,7 +611,11 @@
               </button>
               <button class="mode-card" data-mode="diagnostic" onclick="selectMode('diagnostic'); closeAllPopovers();">
                 <div class="mode-icon" style="background:#d1fae5; color:#047857;" aria-hidden="true">✅</div>
-                <div class="mode-info"><strong>Chấm lỗi &amp; Phân tích</strong><span>Kiểm tra bài làm &amp; sửa lỗi sai 3 bước</span></div>
+                <div class="mode-info"><strong>Chấm lỗi &amp; Phân tích</strong><span>Sửa lỗi 3 bước kèm 3 nấc gợi ý tự lực</span></div>
+              </button>
+              <button class="mode-card" data-mode="feynman" onclick="selectMode('feynman'); closeAllPopovers();">
+                <div class="mode-icon" style="background:#ede9fe; color:#6d28d9;" aria-hidden="true">🧑‍🏫</div>
+                <div class="mode-info"><strong>Giảng lại cho AI (Feynman)</strong><span>Đảo vai giải thích cho bạn học &amp; chấm 3 ý bản chất</span></div>
               </button>
             </div>
           </div>
@@ -692,15 +696,15 @@
         <div class="principle-card">
           <div class="principle-num">1</div>
           <div>
-            <h4>Nghĩ trước, hỏi sau — Hỏi đúng chỗ đang vướng</h4>
-            <p>Hãy thử tự tóm tắt đề hoặc làm nháp vài dòng trước. Thay vì xin đáp án ngay, hãy hỏi rõ bước mình chưa hiểu để não ghi nhớ sâu hơn.</p>
+            <h4>Nghĩ trước, hỏi sau — Dùng gợi ý theo từng nấc</h4>
+            <p>Hãy thử tự tóm tắt đề hoặc làm nháp vài dòng trước. Nếu vướng ở chế độ Chấm lỗi, bấm theo thứ tự <strong>Gợi ý công thức → Chỉ chỗ sai → Lời giải chuẩn</strong> thay vì xem đáp án ngay.</p>
           </div>
         </div>
         <div class="principle-card">
           <div class="principle-num">2</div>
           <div>
-            <h4>Dùng chế độ "Chấm lỗi 3 bước" như gia sư thật</h4>
-            <p>Chọn <strong>✅ Chấm lỗi &amp; Phân tích</strong> rồi chụp hoặc dán bài giải của bạn. AI sẽ ghi nhận phần đúng, chỉ lỗi đổi đơn vị/dấu vectơ và gợi mở để bạn tự sửa ra kết quả đúng.</p>
+            <h4>Kiểm chứng độ hiểu bằng chế độ "Giảng lại cho AI"</h4>
+            <p>Chọn <strong>🧑‍🏫 Giảng lại cho AI (Feynman)</strong> để đóng vai người giải thích cho bạn học. Nếu bạn diễn đạt trôi chảy và đủ điều kiện áp dụng, nghĩa là bạn đã thật sự nắm vững bản chất.</p>
           </div>
         </div>
         <div class="principle-card">
@@ -715,8 +719,8 @@
       <div id="guide-tools" class="tab-pane">
         <div class="tool-guide-grid">
           <div class="tool-guide-item">
-            <strong>🎓 Khối lớp &amp; 💡 3 Chế độ</strong>
-            <p>Nằm gọn ngay phía trên ô nhập tin nhắn. Bấm vào để chọn lớp (7–12) và chuyển nhanh giữa <em>Hỏi đáp</em>, <em>Trắc nghiệm A/B/C/D</em>, hay <em>Chấm lỗi 3 bước</em>.</p>
+            <strong>🎓 Khối lớp &amp; 💡 4 Chế độ</strong>
+            <p>Nằm gọn ngay phía trên ô nhập tin nhắn. Chuyển nhanh giữa <em>Hỏi đáp</em>, <em>Trắc nghiệm A/B/C/D</em>, <em>Chấm lỗi 3 bước</em> (có 3 nấc gợi ý), và <em>Giảng lại (Feynman)</em>.</p>
           </div>
           <div class="tool-guide-item">
             <strong>＋ Gửi ảnh bài tập / Ctrl+V</strong>
@@ -876,6 +880,8 @@
         <div id="gradeBars"></div>
         <strong style="font-size:13.5px;">Phân cụm lỗi sai học sinh đã ghi nhận (Pattern Discovery):</strong>
         <div id="errorBars"></div>
+        <strong style="font-size:13.5px;">Mức độ tự lực (Nấc gợi ý &amp; Kiểm tra nền 10s):</strong>
+        <div id="hintStats" style="font-size:13px; color:var(--muted);"></div>
         <strong style="font-size:13.5px;">Điểm trung bình Rubric (Thang 5):</strong>
         <div id="rubricStats" style="font-size:13px;"></div>
       </div>
@@ -1325,6 +1331,7 @@ let stagedImage = null;
 let isCompressingImage = false;
 let imageProcessToken = 0;
 let isSending = false;
+let pendingHintLevel = 0;
 let currentAbortController = null;
 const botReplyCache = {};
 const ggbScriptCache = {};
@@ -1428,12 +1435,14 @@ function syncUIState() {
   const modeNames = {
     explain: "Hỏi đáp & Giải thích · SGK Cánh Diều",
     quiz: "Đánh giá trắc nghiệm · Luyện tập A/B/C/D",
-    diagnostic: "Chấm lỗi & Phân tích 3 bước · SGK Cánh Diều"
+    diagnostic: "Chấm lỗi & Phân tích 3 bước · SGK Cánh Diều",
+    feynman: "Giảng lại cho AI (Feynman) · Đảo vai luyện bản chất"
   };
   const modeShort = {
     explain: "💡 Hỏi đáp",
     quiz: "⚡ Trắc nghiệm",
-    diagnostic: "✅ Chấm lỗi 3 bước"
+    diagnostic: "✅ Chấm lỗi 3 bước",
+    feynman: "🧑‍🏫 Giảng lại (Feynman)"
   };
   document.querySelectorAll(".mode-card").forEach(card => {
     card.classList.toggle("active", card.dataset.mode === state.mode);
@@ -2065,7 +2074,8 @@ function loadConversation(id) {
           retrieved: m.retrieved || [],
           logIndex: m.logIndex,
           errorType: m.errorType || "Không có lỗi / Hỏi lý thuyết",
-          hasMcq: m.hasMcq
+          hasMcq: m.hasMcq,
+          hasHints: m.hasHints
         });
       }
     });
@@ -2309,6 +2319,7 @@ function renderSafeMarkdown(text) {
 function renderStreamingPreview(rawPartial) {
   const cleanPreview = String(rawPartial || "")
     .replace(/\[HAS_MCQ\]/gi, "")
+    .replace(/\[HAS_HINTS\]/gi, "")
     .replace(/\[LOAI_LOI:[^\]]*\]?/gi, "")
     .trimEnd();
   return `<div class="stream-preview">${escapeHtml(cleanPreview)}<span class="stream-cursor" aria-hidden="true"></span></div>`;
@@ -2327,7 +2338,32 @@ function typesetMath(el) {
   }
 }
 
-function buildSystemPrompt(retrievedChunks) {
+/* PHÁT HIỆN LỖI NỀN TẢNG LẶP LẠI TRONG 5 LƯỢT GẦN NHẤT (CK-12 FLEXI) */
+function detectRepeatedFoundationalWeakness() {
+  const prof = getActiveProfile();
+  const profilePrefix = `${prof.name} (`;
+  const profileLogs = dmLogs.filter(l => String(l.student_profile || "").startsWith(profilePrefix));
+  const recent = (profileLogs.length ? profileLogs : dmLogs).slice(-5);
+  if (recent.length < 2) return null;
+
+  const tracked = ["Quên đổi đơn vị", "Nhầm dấu vectơ / Quy ước dấu"];
+  const counts = {};
+  recent.forEach(l => {
+    if (tracked.includes(l.error_type)) {
+      counts[l.error_type] = (counts[l.error_type] || 0) + 1;
+    }
+  });
+
+  const repeated = Object.entries(counts)
+    .filter(([, count]) => count >= 2)
+    .sort((a, b) => b[1] - a[1]);
+
+  if (!repeated.length) return null;
+  return { errorType: repeated[0][0], count: repeated[0][1] };
+}
+
+function buildSystemPrompt(retrievedChunks, options = {}) {
+  const { hintLevel = 0, repeatedWeakness = null } = options;
   const contextText = retrievedChunks.map((item, i) =>
     `[${i + 1}] (${item.doc.id} | Lớp ${item.doc.grade} - ${item.doc.chapter} | Cosine=${item.score.toFixed(3)}):
 - Tiêu đề: ${item.doc.title}
@@ -2348,18 +2384,41 @@ function buildSystemPrompt(retrievedChunks) {
 
   let modeInstruction = "";
   if (state.mode === "diagnostic") {
-    modeInstruction = `CHẾ ĐỘ CHẤM LỖI & PHÂN TÍCH 3 BƯỚC (tham khảo Kestin & Miller và CS50 Duck):
+    modeInstruction = `CHẾ ĐỘ CHẤM LỖI & PHÂN TÍCH 3 BƯỚC + GỢI Ý THEO NẤC (tham khảo Kestin & Miller, CS50 Duck & Khanmigo):
 - Khi học sinh gửi lời giải hoặc đáp án (chữ hoặc ảnh), BẮT BUỘC trả lời theo 3 bước:
   **Bước 1 — Xác nhận điểm đúng:** Ghi nhận phần công thức, đổi đơn vị hoặc tư duy đúng của học sinh.
   **Bước 2 — Chẩn đoán lỗ hổng:** Chỉ rõ bước bị sai, lỗi đổi đơn vị, nhầm dấu vectơ hay sai điều kiện áp dụng công thức.
-  **Bước 3 — Gợi mở tự sửa:** Đặt 1 câu hỏi gợi mở nhỏ để học sinh tự tính lại; KHÔNG giải trọn gói ngay từ lượt đầu.`;
+  **Bước 3 — Gợi mở tự sửa:** Đặt 1 câu hỏi gợi mở nhỏ để học sinh tự tính lại; KHÔNG giải trọn gói ngay từ lượt đầu.
+- Kèm dòng ẩn [HAS_HINTS] (ngay trước dòng [LOAI_LOI: ...]) khi bài vẫn đang ở bước gợi mở chưa chốt đáp số cuối, để giao diện hiển thị 3 nút gợi ý theo nấc.
+- Phản ứng chuẩn khi học sinh bấm từng nấc gợi ý:
+  * Nếu tin nhắn mở đầu bằng [GỢI Ý NẤC 1]: Chỉ nêu đúng công thức SGK Cánh Diều cần dùng và điều kiện/đơn vị chuẩn, CHƯA thay số hay tính kết quả; vẫn gắn [HAS_HINTS].
+  * Nếu tin nhắn mở đầu bằng [GỢI Ý NẤC 2]: Chỉ chính xác dòng/bước sai cụ thể và hướng biến đổi kế tiếp để học sinh tự tính bước cuối, CHƯA chốt đáp số; vẫn gắn [HAS_HINTS].
+  * Nếu tin nhắn mở đầu bằng [GỢI Ý NẤC 3]: Trình bày lời giải mẫu hoàn chỉnh, rõ ràng từng bước theo SGK Cánh Diều và chốt đáp số; KHÔNG gắn [HAS_HINTS] nữa.`;
   } else if (state.mode === "quiz") {
     modeInstruction = `CHẾ ĐỘ ĐÁNH GIÁ TRẮC NGHIỆM:
 - Nếu học sinh yêu cầu luyện tập hoặc vừa làm xong câu trước, hãy ra 1 câu hỏi trắc nghiệm 4 lựa chọn (A., B., C., D.) bám sát SGK Cánh Diều ${gradeNote}, kèm dòng ẩn [HAS_MCQ] ở cuối để hiện nút chọn nhanh; CHƯA lộ đáp án ngay.
 - Nếu học sinh vừa chọn A/B/C/D, nhận xét đúng/sai, giải thích ngắn gọn và hỏi có muốn làm câu tiếp theo không.`;
+  } else if (state.mode === "feynman") {
+    modeInstruction = `CHẾ ĐỘ GIẢNG LẠI CHO AI — FEYNMAN TECHNIQUE (ĐẢO VAI):
+- Bạn đóng vai một **bạn học cùng lớp tò mò** đang ôn Vật lý Cánh Diều (${gradeNote}), còn học sinh là người giảng bài cho bạn.
+- Nếu học sinh mới bắt đầu, đề nghị chọn chủ đề hoặc nhắn ngắn gọn như "bắt đầu": Hãy đưa ra **1 câu hỏi bản chất** (có thể kèm 1 hiểu nhầm thực tế thường gặp của học sinh) rồi nhờ học sinh giải thích lại bằng ngôn ngữ của mình; TUYỆT ĐỐI chưa tự giảng hộ.
+- Khi học sinh đã gửi lời giải thích của mình: Tạm rời vai để chấm độ chính xác của cách diễn đạt theo đúng **3 ý rõ ràng**:
+  **1. Đúng bản chất:** Ghi nhận phần học sinh giải thích đúng, rõ ràng và có tư duy Vật lý tốt.
+  **2. Thiếu điều kiện / Điểm cần chỉnh:** Chỉ cụ thể điều kiện áp dụng, quy ước dấu, đơn vị hoặc từ khóa SGK Cánh Diều bị thiếu hay dễ gây hiểu nhầm.
+  **3. Câu hỏi mở rộng:** Đặt 1 câu hỏi tình huống ngắn để kiểm chứng thêm (hoặc hỏi học sinh có muốn chuyển sang hiện tượng khác không).`;
   } else {
     modeInstruction = `CHẾ ĐỘ HỎI ĐÁP & GIẢI THÍCH:
 - Giải thích mạch lạc khái niệm, công thức, đơn vị SI, điều kiện áp dụng và phương pháp giải phù hợp trình độ ${prof.level}.`;
+  }
+
+  let prereqInstruction = "";
+  if (repeatedWeakness && (state.mode === "explain" || state.mode === "diagnostic") && hintLevel < 3) {
+    const drillExample = repeatedWeakness.errorType === "Quên đổi đơn vị"
+      ? "đổi đơn vị nhanh (ví dụ: km/h ↔ m/s, cm² ↔ m², phút ↔ giây, °C ↔ K, μC ↔ C)"
+      : "xác định dấu vectơ / quy ước dấu (ví dụ: chiếu vectơ ngược chiều dương, dấu gia tốc khi chậm dần đều, quy ước dấu A và Q trong Nhiệt động lực học)";
+    prereqInstruction = `\nKIỂM TRA KIẾN THỨC NỀN 10 GIÂY (CK-12 Flexi — KÍCH HOẠT TỰ ĐỘNG):
+- Hệ thống ghi nhận học sinh đã lặp lỗi "${repeatedWeakness.errorType}" (${repeatedWeakness.count} lần trong 5 lượt gần nhất).
+- Hãy lồng ghép một mục nhỏ nổi bật **⚡ Khởi động nhanh 10 giây** (1 câu hỏi siêu ngắn về ${drillExample} gắn với bài đang hỏi) trước hoặc ở cuối phản hồi để giúp học sinh rèn phản xạ nền tảng, tránh lặp lại lỗi cũ.`;
   }
 
   return `Bạn là Gia sư AI Vật lý chuyên biệt cho Chương trình GDPT 2018 (bộ sách Cánh Diều, ${gradeNote}).
@@ -2369,7 +2428,7 @@ KỸ THUẬT RÀNG BUỘC TÀI LIỆU (hệ thống Ethel):
 - Chỉ sử dụng kiến thức, ký hiệu và quy ước của SGK Vật lý Cánh Diều (độ dịch chuyển $d$, công suất $\\mathcal{P}$, định luật I NĐLH $\\Delta U = A + Q$ với nhận > 0).
 - Nếu câu hỏi không liên quan Vật lý/KHTN, từ chối lịch sự và dẫn học sinh quay lại bài học Vật lý.
 
-${modeInstruction}
+${modeInstruction}${prereqInstruction}
 
 QUY TẮC TRÌNH BÀY TOÁN HỌC & BẢNG:
 - Trong phần văn bản và bảng Markdown, dùng LaTeX ($...$ hoặc $$...$$) cho công thức.
@@ -2396,7 +2455,7 @@ QUY TẮC VẼ HÌNH MINH HỌA & SƠ ĐỒ VẬT LÝ (LỚP 7–12):
   ShowLabel(vN, true)
   SetLineThickness(vN, 6)
   \`\`\`
-- Riêng với sơ đồ mạch điện hoặc hình minh họa có ký hiệu linh kiện đặc thù, có thể xuất trực tiếp thẻ <svg viewBox="0 0 460 280" width="460" height="280" xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)">...</svg> (không bọc trong khối code markdown, không dùng cú pháp LaTeX trong thẻ <text>, chỉ dùng chữ Latin/Hy Lạp sạch và <tspan baseline-shift="sub" font-size="11">...</tspan>).
+- Riêng với sơ đồ mạch điện hoặc hình minh họa có ký hiệu linh kiện đặc thù, có thể xuất trực tiếp thẻ <svg viewBox="0 0 460 280" width="460" height="280" xmlns="http://www.w3.org/2000/svg">...</svg> (không bọc trong khối code markdown, không dùng cú pháp LaTeX trong thẻ <text>, chỉ dùng chữ Latin/Hy Lạp sạch và <tspan baseline-shift="sub" font-size="11">...</tspan>).
 
 Ở dòng cuối cùng, luôn ghi nhãn phân loại phục vụ Khai phá dữ liệu:
 [LOAI_LOI: <chọn 1 nhãn: Không có lỗi / Hỏi lý thuyết | Quên đổi đơn vị | Nhầm dấu vectơ / Quy ước dấu | Sai điều kiện áp dụng công thức | Nhầm công thức | Hổng khái niệm bản chất>]
@@ -2467,7 +2526,7 @@ async function callGeminiWithAutoFallback(systemPrompt, contents, onStatus, exte
   };
 
   const tryStreamCall = async (modelName, disableThinking = true) => {
-    const url = `[https://generativelanguage.googleapis.com/v1beta/models/$](https://generativelanguage.googleapis.com/v1beta/models/$){encodeURIComponent(modelName)}:streamGenerateContent?alt=sse&key=${encodeURIComponent(state.apiKey)}`;
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:streamGenerateContent?alt=sse&key=${encodeURIComponent(state.apiKey)}`;
     const controller = new AbortController();
     let timedOut = false;
     let inactivityTimer = null;
@@ -2596,7 +2655,7 @@ async function callGeminiWithAutoFallback(systemPrompt, contents, onStatus, exte
   };
 
   const tryCall = async (modelName, disableThinking = true) => {
-    const url = `[https://generativelanguage.googleapis.com/v1beta/models/$](https://generativelanguage.googleapis.com/v1beta/models/$){encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(state.apiKey)}`;
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(state.apiKey)}`;
     try {
       const res = await fetchWithTimeout(url, {
         method: "POST",
@@ -2689,7 +2748,7 @@ async function callGeminiWithAutoFallback(systemPrompt, contents, onStatus, exte
 
   if (lastResult && shouldFallback(lastResult)) {
     try {
-      const listRes = await fetchWithTimeout(`[https://generativelanguage.googleapis.com/v1beta/models?key=$](https://generativelanguage.googleapis.com/v1beta/models?key=$){encodeURIComponent(state.apiKey)}`, {}, 10000, externalSignal);
+      const listRes = await fetchWithTimeout(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(state.apiKey)}`, {}, 10000, externalSignal);
       const listData = await listRes.json();
       const extra = (listData.models || [])
         .filter(m => (m.supportedGenerationMethods || []).includes("generateContent"))
@@ -2723,7 +2782,7 @@ async function callGeminiWithAutoFallback(systemPrompt, contents, onStatus, exte
 }
 
 /* =========================================================================
-8. HIỂN THỊ & GỬI TIN NHẮN (CUỘN THÔNG MINH, STREAMING, NÚT DỪNG)
+8. HIỂN THỊ & GỬI TIN NHẮN (CUỘN THÔNG MINH, STREAMING, GỢI Ý 3 NẤC)
    ========================================================================= */
 function isNearBottom(box, threshold = 120) {
   if (!box) return true;
@@ -2754,23 +2813,30 @@ function showWelcomeCard() {
             <span>Phân tích các lực tác dụng lên vật trên mặt phẳng nghiêng</span>
           </div>
         </button>
-        <button class="prompt-card" onclick="selectMode('quiz'); quickSend('Cho em 1 câu trắc nghiệm Vật lý để tự kiểm tra kiến thức')">
-          <div class="prompt-card-icon" aria-hidden="true">⚡</div>
+        <button class="prompt-card" onclick="selectMode('feynman'); quickSend('Bắt đầu chế độ giảng lại cho AI: Hãy đóng vai bạn cùng lớp và hỏi mình 1 hiện tượng Vật lý để mình giải thích nhé!')">
+          <div class="prompt-card-icon" aria-hidden="true">🧑‍🏫</div>
           <div class="prompt-card-body">
-            <strong>Luyện trắc nghiệm nhanh</strong>
-            <span>Thử sức với 1 câu hỏi A/B/C/D bám sát SGK Cánh Diều</span>
+            <strong>Đảo vai giảng lại cho AI</strong>
+            <span>Luyện kỹ thuật Feynman: tự giải thích hiện tượng &amp; nhận chấm 3 ý</span>
           </div>
         </button>
         <button class="prompt-card" onclick="selectMode('diagnostic'); quickSend('Kiểm tra giúp em bài làm này: Một vật rơi tự do từ độ cao 20m (g = 10 m/s²), em tính thời gian rơi t = 20/10 = 2s có đúng không?')">
           <div class="prompt-card-icon" aria-hidden="true">✅</div>
           <div class="prompt-card-body">
             <strong>Chấm lỗi bài giải 3 bước</strong>
-            <span>Thử kiểm tra một bài giải mẫu — hoặc dán/chụp bài của bạn</span>
+            <span>Sửa lỗi bài mẫu kèm 3 nút gợi ý theo nấc — hoặc dán bài của bạn</span>
           </div>
         </button>
       </div>
       <button class="welcome-guide-btn" onclick="openModal('guideModal')">📘 Cách học Vật lý hiệu quả với Gia sư AI</button>
     </div>`;
+}
+
+function requestHintLevel(level, promptText) {
+  if (isSending || isCompressingImage) return;
+  pendingHintLevel = level;
+  document.getElementById("chatInput").value = promptText;
+  sendMessage();
 }
 
 function appendMessage(role, contentHtml, meta = null, options = { autoScroll: true }) {
@@ -2792,6 +2858,16 @@ function appendMessage(role, contentHtml, meta = null, options = { autoScroll: t
       mcqHtml = `<div class="mcq-bar">${["A","B","C","D"].map(opt =>
         `<button class="mcq-btn" onclick="quickSend('Em chọn đáp án ${opt}')">Chọn ${opt}</button>`
       ).join("")}</div>`;
+    }
+
+    let hintHtml = "";
+    if (meta?.hasHints) {
+      hintHtml = `
+        <div class="mcq-bar" aria-label="Gợi ý theo từng nấc">
+          <button class="hint-btn" onclick="requestHintLevel(1, '[GỢI Ý NẤC 1] Hãy gợi ý cho em công thức và đơn vị cần dùng cho bài này, chưa thay số.')">💡 Gợi ý công thức</button>
+          <button class="hint-btn" onclick="requestHintLevel(2, '[GỢI Ý NẤC 2] Hãy chỉ rõ dòng/bước sai cụ thể trong bài làm của em và gợi ý bước sửa tiếp theo, chưa đưa đáp số cuối.')">🔍 Chỉ rõ chỗ sai</button>
+          <button class="hint-btn" onclick="requestHintLevel(3, '[GỢI Ý NẤC 3] Hãy trình bày lời giải chuẩn từng bước theo SGK Cánh Diều cho bài này.')">📝 Lời giải chuẩn</button>
+        </div>`;
     }
 
     let toolsHtml = "";
@@ -2834,6 +2910,7 @@ function appendMessage(role, contentHtml, meta = null, options = { autoScroll: t
       <div class="bubble">
         <div class="bot-content">${contentHtml}</div>
         ${mcqHtml}
+        ${hintHtml}
         ${toolsHtml}
       </div>`;
   }
@@ -2902,6 +2979,7 @@ function handleSendOrStop() {
 
 function quickSend(txt) {
   if (isSending || isCompressingImage) return;
+  pendingHintLevel = 0;
   document.getElementById("chatInput").value = txt;
   sendMessage();
 }
@@ -2910,12 +2988,19 @@ async function sendMessage() {
   if (isSending || isCompressingImage) return;
   const input = document.getElementById("chatInput");
   const text = input.value.trim();
-  if (!text && !stagedImage) return;
+  if (!text && !stagedImage) {
+    pendingHintLevel = 0;
+    return;
+  }
 
   if (!state.apiKey) {
+    pendingHintLevel = 0;
     openModal("settingsModal");
     return;
   }
+
+  const currentHintLevel = pendingHintLevel;
+  pendingHintLevel = 0;
 
   let loadingEl = null;
   const box = document.getElementById("chatBox");
@@ -2943,7 +3028,9 @@ async function sendMessage() {
     clearImage();
 
     const retrieved = retrieveTopK(queryForRag, state.grade, 3);
-    const systemPrompt = buildSystemPrompt(retrieved);
+    const repeatedWeakness = detectRepeatedFoundationalWeakness();
+    const prereqTriggered = !!(repeatedWeakness && (state.mode === "explain" || state.mode === "diagnostic") && currentHintLevel < 3);
+    const systemPrompt = buildSystemPrompt(retrieved, { hintLevel: currentHintLevel, repeatedWeakness });
     loadingEl = appendMessage("bot", `<span style="color:var(--muted);">⏳ Gia sư đang phân tích kiến thức SGK để trả lời bạn...</span>`);
 
     const userParts = [];
@@ -2978,6 +3065,9 @@ async function sendMessage() {
     const hasMcq = /\[HAS_MCQ\]/i.test(rawReply);
     rawReply = rawReply.replace(/\[HAS_MCQ\]/gi, "").trim();
 
+    let hasHints = /\[HAS_HINTS\]/i.test(rawReply);
+    rawReply = rawReply.replace(/\[HAS_HINTS\]/gi, "").trim();
+
     let detectedError = "Không có lỗi / Hỏi lý thuyết";
     const matchErr = rawReply.match(/\[LOAI_LOI:\s*([^\]]+)\]/i);
     if (matchErr) {
@@ -2987,12 +3077,22 @@ async function sendMessage() {
       rawReply = rawReply.replace(/\[LOAI_LOI:\s*[^\]]+\]/gi, "").trim();
     }
 
+    // Tự động hiển thị 3 nấc gợi ý ở chế độ diagnostic khi chưa tới Nấc 3
+    if (state.mode === "diagnostic") {
+      if (currentHintLevel === 3) hasHints = false;
+      else if (!hasHints && (detectedError !== "Không có lỗi / Hỏi lý thuyết" || currentHintLevel === 1 || currentHintLevel === 2)) {
+        hasHints = true;
+      }
+    }
+
     const prof = getActiveProfile();
     const logIndex = dmLogs.push({
       timestamp: new Date().toISOString(),
       student_profile: `${prof.name} (${prof.level})`,
       grade_setting: state.grade,
       tutor_mode: state.mode,
+      hint_level: currentHintLevel,
+      prereq_check: prereqTriggered ? repeatedWeakness.errorType : "Không",
       query: text || "[Ảnh bài tập]",
       top1_id: retrieved[0]?.doc.id || "",
       top1_cosine: Number((retrieved[0]?.score || 0).toFixed(4)),
@@ -3006,7 +3106,7 @@ async function sendMessage() {
       doc: { id: r.doc.id, grade: r.doc.grade, chapter: r.doc.chapter, title: r.doc.title },
       score: r.score
     }));
-    conv.messages.push({ role: "bot", rawReply, retrieved: compactRetrieved, logIndex, errorType: detectedError, hasMcq });
+    conv.messages.push({ role: "bot", rawReply, retrieved: compactRetrieved, logIndex, errorType: detectedError, hasMcq, hasHints });
     conv.apiHistory.push({ role: "user", parts: [{ text: text || "[Ảnh bài tập]" }] });
     conv.apiHistory.push({ role: "model", parts: [{ text: rawReply }] });
     conv.updatedAt = new Date().toISOString();
@@ -3018,7 +3118,7 @@ async function sendMessage() {
     appendMessage(
       "bot",
       renderSafeMarkdown(rawReply),
-      { rawReply, query: text, retrieved: compactRetrieved, logIndex, errorType: detectedError, hasMcq },
+      { rawReply, query: text, retrieved: compactRetrieved, logIndex, errorType: detectedError, hasMcq, hasHints },
       { autoScroll: wasNearBottom }
     );
   } catch (err) {
@@ -3232,6 +3332,21 @@ function renderDataMiningModal() {
         return `<div class="bar-row"><span style="width:210px;">${cat}</span><div class="bar-track"><div class="bar-fill" style="width:${(c/maxE)*100}%; background:#f59e0b;"></div></div><span style="width:28px;text-align:right;">${c}</span></div>`;
       }).join("");
 
+  const hintEl = document.getElementById("hintStats");
+  if (hintEl) {
+    if (!dmLogs.length) {
+      hintEl.textContent = "Chưa có dữ liệu về nấc gợi ý và chế độ Feynman.";
+    } else {
+      const h1 = dmLogs.filter(l => Number(l.hint_level) === 1).length;
+      const h2 = dmLogs.filter(l => Number(l.hint_level) === 2).length;
+      const h3 = dmLogs.filter(l => Number(l.hint_level) === 3).length;
+      const feynmanCount = dmLogs.filter(l => l.tutor_mode === "feynman").length;
+      const prereqCount = dmLogs.filter(l => l.prereq_check && l.prereq_check !== "Không").length;
+      hintEl.innerHTML =
+        `Gợi ý Nấc 1: <strong>${h1}</strong> · Nấc 2: <strong>${h2}</strong> · Nấc 3 (xem giải): <strong>${h3}</strong> | Chế độ Feynman: <strong>${feynmanCount}</strong> lượt | Kích hoạt kiểm tra nền 10s: <strong>${prereqCount}</strong> lượt`;
+    }
+  }
+
   const rated = dmLogs.filter(l => l.r_accuracy !== "");
   if (!rated.length) {
     document.getElementById("rubricStats").textContent = "Chưa có lượt đánh giá Rubric nào.";
@@ -3246,12 +3361,14 @@ function renderDataMiningModal() {
     wrap.innerHTML = `<p style="font-size:12.5px; color:var(--muted);">Chưa có bản ghi nào.</p>`;
   } else {
     wrap.innerHTML = `<table class="eval-table">
-      <thead><tr><th>Thời gian</th><th>Hồ sơ</th><th>Câu hỏi / Bài làm</th><th>Top-1 RAG</th><th>Cosine</th><th>Nhãn lỗi sai</th><th>Rubric</th></tr></thead>
+      <thead><tr><th>Thời gian</th><th>Hồ sơ</th><th>Chế độ</th><th>Nấc</th><th>Câu hỏi / Bài làm</th><th>Top-1 RAG</th><th>Cosine</th><th>Nhãn lỗi sai</th><th>Rubric</th></tr></thead>
       <tbody>${dmLogs.slice().reverse().map(l => `
         <tr>
           <td>${formatDateTimeVN(l.timestamp)}</td>
           <td>${escapeHtml((l.student_profile || "").split(" (")[0])}</td>
-          <td>${escapeHtml(l.query.slice(0, 45))}</td>
+          <td>${escapeHtml(l.tutor_mode || "explain")}</td>
+          <td>${Number(l.hint_level) ? `Nấc ${l.hint_level}` : "0"}</td>
+          <td>${escapeHtml(l.query.slice(0, 42))}</td>
           <td>${l.top1_id}</td>
           <td>${l.top1_cosine}</td>
           <td>${escapeHtml(l.error_type)}</td>
@@ -3293,7 +3410,7 @@ function runIRBenchmark() {
 
 function exportLogsCSV() {
   if (!dmLogs.length) { alert("Chưa có dữ liệu nhật ký để xuất!"); return; }
-  const headers = ["timestamp","student_profile","grade_setting","tutor_mode","query","top1_id","top1_cosine","top3_ids","error_type","r_accuracy","r_curriculum","r_pedagogy"];
+  const headers = ["timestamp","student_profile","grade_setting","tutor_mode","hint_level","prereq_check","query","top1_id","top1_cosine","top3_ids","error_type","r_accuracy","r_curriculum","r_pedagogy"];
   const esc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
   const csv = "\uFEFF" + [headers.join(","), ...dmLogs.map(r => headers.map(h => esc(r[h])).join(","))].join("\n");
   downloadBlob(csv, "nhat_ky_kpdl_vatly.csv", "text/csv;charset=utf-8;");
