@@ -334,6 +334,16 @@
       background: var(--surface-2);
       font-weight: 700;
     }
+    .bubble svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 10px auto;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+    }
 
     .mcq-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
     .mcq-btn {
@@ -1783,6 +1793,12 @@ KỸ THUẬT RÀNG BUỘC TÀI LIỆU (hệ thống Ethel):
 ${modeInstruction}
 
 Luôn dùng LaTeX ($...$ hoặc $$...$$) cho công thức.
+
+QUY TẮC VẼ HÌNH MINH HỌA & SƠ ĐỒ VẬT LÝ (LỚP 7–12):
+- Khi học sinh yêu cầu vẽ hình, sơ đồ lực, mạch điện, đường đi tia sáng, đường sức từ/điện trường hoặc đồ thị: TUYỆT ĐỐI KHÔNG vẽ bằng ký tự ASCII (---, +---+, ===).
+- Thay vào đó, hãy xuất trực tiếp mã đồ họa vectơ <svg viewBox="0 0 420 240" xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)">...</svg> hoàn chỉnh (xuất trực tiếp thẻ svg, không bọc trong khối mã markdown).
+- Quy chuẩn vẽ SVG: dùng nền sáng, nét vẽ rõ ràng (stroke-width="2"), định nghĩa mũi tên bằng <marker> cho các vectơ lực/vận tốc/điện trường, ghi nhãn ký hiệu rõ ràng bằng thẻ <text> và đảm bảo các chữ không đè lên nhau.
+
 Ở dòng cuối cùng, luôn ghi nhãn phân loại phục vụ Khai phá dữ liệu:
 [LOAI_LOI: <chọn 1 nhãn: Không có lỗi / Hỏi lý thuyết | Quên đổi đơn vị | Nhầm dấu vectơ / Quy ước dấu | Sai điều kiện áp dụng công thức | Nhầm công thức | Hổng khái niệm bản chất>]
 
