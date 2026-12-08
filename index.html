@@ -2292,6 +2292,45 @@
     img.src = url;
   }
 
+  function sanitizeMarkedHtml(html) {
+  const tpl = document.createElement("template");
+  tpl.innerHTML = String(html || "");
+  const forbiddenTags = new Set([
+    "script", "iframe", "object", "embed", "link", "meta", "base", "style", "form", "svg", "math"
+  ]);
+  const nodes = Array.from(tpl.content.querySelectorAll("*"));
+  nodes.forEach(el => {
+    if (!el.parentNode) return;
+    const tag = el.tagName.toLowerCase();
+    if (forbiddenTags.has(tag)) {
+      el.remove();
+      return;
+    }
+    Array.from(el.attributes).forEach(attr => {
+      const name = attr.name.toLowerCase();
+      const val = attr.value || "";
+      if (name.startsWith("on")) {
+        el.removeAttribute(attr.name);
+        return;
+      }
+      if (["href", "src", "xlink:href", "action", "formaction", "poster"].includes(name)) {
+        if (isUnsafeUrl(val)) {
+          el.removeAttribute(attr.name);
+          return;
+        }
+      }
+      if (name === "style" && /expression\s*\(|javascript:|vbscript:|url\s*\(\s*["']?\s*(?:javascript:|data:text/html)/i.test(val)) {
+        el.removeAttribute(attr.name);
+      }
+    });
+    if (tag === "a" && el.hasAttribute("href")) {
+      el.setAttribute("rel", "noopener noreferrer");
+      el.setAttribute("target", "_blank");
+    }
+  });
+  return tpl.innerHTML;
+}
+  
   function renderSafeMarkdown(text) {
     const ggbStore = [];
     const svgStore = [];
