@@ -1217,12 +1217,24 @@ function checkAutoImportKeyFromHash() {
       const decoded = JSON.parse(atob(decodeURIComponent(window.location.hash.slice(3))));
       if (decoded.apiKey) {
         state.apiKey = decoded.apiKey;
-        if (decoded.model) state.model = decoded.model;
+        state.model = "gemini-2.5-flash";
         persistState();
         history.replaceState(null, "", window.location.pathname + window.location.search);
       }
     } catch (e) {}
   }
+}
+
+function copyAutoKeyShareLink() {
+  const key = document.getElementById("cfgKey").value.trim() || state.apiKey;
+  if (!key) { alert("Vui lòng dán Gemini API Key trước khi tạo link chia sẻ."); return; }
+  const payload = encodeURIComponent(btoa(JSON.stringify({ apiKey: key })));
+  const shareUrl = `${window.location.origin}${window.location.pathname}#k=${payload}`;
+  navigator.clipboard.writeText(shareUrl).then(() => {
+    alert("Đã sao chép link tự nạp Key! Gửi riêng qua Zalo cho thành viên nhóm hoặc giảng viên bấm vào là dùng ngay.");
+  }).catch(() => {
+    prompt("Sao chép link tự nạp Key bên dưới:", shareUrl);
+  });
 }
 
 function copyAutoKeyShareLink() {
@@ -1767,13 +1779,12 @@ NGỮ CẢNH TRUY XUẤT TF-IDF + COSINE SIMILARITY:
 ${contextText}`;
 }
 
-/* Tự động gọi Gemini & âm thầm đổi sang model khả dụng nếu gặp lỗi 404 */
 async function callGeminiWithAutoFallback(systemPrompt, contents) {
   const isBadModel = (name) => !name || /tts|audio|image|live|embed|veo|imagen|robotics/i.test(name);
-  if (isBadModel(state.model)) {
-    state.model = "gemini-2.5-flash";
-    persistState();
-  }
+  const defaultCandidates = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash", "gemini-2.0-flash-lite"];
+  const candidates = [];
+  if (!isBadModel(state.model)) candidates.push(state.model);
+  defaultCandidates.forEach(m => { if (!candidates.includes(m)) candidates.push(m); });
 
   const tryCall = async (modelName) => {
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(state.apiKey)}`;
@@ -1790,47 +1801,58 @@ async function callGeminiWithAutoFallback(systemPrompt, contents) {
     return { ok: res.ok, status: res.status, data };
   };
 
-  let result = await tryCall(state.model);
-  if (!result.ok && (result.status === 404 || result.status === 400 || /not found|not supported|modalities/i.test(result.data?.error?.message || ""))) {
-    const listRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(state.apiKey)}`);
-    const listData = await listRes.json();
-    const valid = (listData.models || [])
-      .filter(m => (m.supportedGenerationMethods || []).includes("generateContent"))
-      .map(m => m.name.replace("models/", ""))
-      .filter(name => /flash/i.test(name) && !isBadModel(name));
+  const isAuthError = (res) =>
+    [401, 403].includes(res.status) ||
+    /api key not valid|api_key_invalid|permission denied/i.test(res.data?.error?.message || "");
 
-    valid.sort((a, b) => (/preview|exp/i.test(a) ? 1 : 0) - (/preview|exp/i.test(b) ? 1 : 0));
+  const shouldFallback = (res) =>
+    !isAuthError(res) && (
+      [400, 404, 429, 500, 503].includes(res.status) ||
+      /high demand|overloaded|unavailable|quota|rate|not found|not supported|modalities/i.test(res.data?.error?.message || "")
+    );
 
-    if (valid.length) {
-      state.model = valid[0];
+  const tried = new Set();
+  let lastResult = null;
+
+  for (const modelName of candidates) {
+    tried.add(modelName);
+    lastResult = await tryCall(modelName);
+    if (lastResult.ok) {
+      state.model = modelName;
       persistState();
-      result = await tryCall(state.model);
+      return lastResult.data;
     }
+    if (!shouldFallback(lastResult)) break;
   }
-  if (!result.ok) throw new Error(result.data?.error?.message || `HTTP ${result.status}`);
-  return result.data;
-}
 
-/* =========================================================================
-   8. HIỂN THỊ & GỬI TIN NHẮN
-   ========================================================================= */
-function showWelcomeCard() {
-  const box = document.getElementById("chatBox");
-  box.innerHTML = `
-    <div class="welcome-card">
-      <div class="welcome-head">
-        <div class="welcome-icon">📖</div>
-        <div>
-          <h3>Hướng dẫn sử dụng</h3>
-          <p>Gia sư AI học tập &amp; đánh giá kiến thức Vật lý SGK Cánh Diều (Lớp 7–12)</p>
-        </div>
-      </div>
-      <ul>
-        <li>Chọn <strong>Khối lớp</strong> và <strong>Chế độ gia sư</strong> ở thanh bên trái; lịch sử trò chuyện tự động lưu theo ngày giờ.</li>
-        <li>Bấm <strong>📖 Sổ tay</strong> trên thanh công cụ để ôn Lý thuyết – Công thức theo chương và lưu riêng những phần bạn còn yếu vào <strong>Sổ tay cá nhân</strong>.</li>
-        <li>Bấm <strong>📷 Máy ảnh</strong> / <strong>🖼️ Ảnh</strong> (hoặc dán <code>Ctrl+V</code>) để gửi bài tập, bấm <strong>Σ Gõ nhanh</strong> để chèn nhanh công thức theo lớp.</li>
-      </ul>
-    </div>`;
+  if (lastResult && shouldFallback(lastResult)) {
+    try {
+      const listRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(state.apiKey)}`);
+      const listData = await listRes.json();
+      const extra = (listData.models || [])
+        .filter(m => (m.supportedGenerationMethods || []).includes("generateContent"))
+        .map(m => m.name.replace("models/", ""))
+        .filter(name => /flash/i.test(name) && !isBadModel(name) && !tried.has(name));
+
+      extra.sort((a, b) => (/preview|exp/i.test(a) ? 1 : 0) - (/preview|exp/i.test(b) ? 1 : 0));
+
+      for (const modelName of extra.slice(0, 3)) {
+        lastResult = await tryCall(modelName);
+        if (lastResult.ok) {
+          state.model = modelName;
+          persistState();
+          return lastResult.data;
+        }
+        if (!shouldFallback(lastResult)) break;
+      }
+    } catch (e) {}
+  }
+
+  const errMsg = lastResult?.data?.error?.message || `HTTP ${lastResult?.status || "lỗi mạng"}`;
+  if (/high demand|overloaded|unavailable/i.test(errMsg) || lastResult?.status === 503) {
+    throw new Error("Máy chủ Gemini đang quá tải tạm thời, vui lòng gửi lại sau vài giây.");
+  }
+  throw new Error(errMsg);
 }
 
 function appendMessage(role, contentHtml, meta = null) {
@@ -1957,7 +1979,7 @@ async function sendMessage() {
 
   const retrieved = retrieveTopK(queryForRag, state.grade, 3);
   const systemPrompt = buildSystemPrompt(retrieved);
-  const loadingEl = appendMessage("bot", `<span style="color:var(--muted);">⏳ Đang truy xuất TF-IDF &amp; đối chiếu SGK Cánh Diều...</span>`);
+  const loadingEl = appendMessage("bot", `<span style="color:var(--muted);">⏳ Đang suy nghĩ để trả lời câu hỏi...</span>`);
 
   const userParts = [];
   if (text) userParts.push({ text });
