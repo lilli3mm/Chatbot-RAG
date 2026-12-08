@@ -1769,6 +1769,12 @@ ${contextText}`;
 
 /* Tự động gọi Gemini & âm thầm đổi sang model khả dụng nếu gặp lỗi 404 */
 async function callGeminiWithAutoFallback(systemPrompt, contents) {
+  const isBadModel = (name) => !name || /tts|audio|image|live|embed|veo|imagen|robotics/i.test(name);
+  if (isBadModel(state.model)) {
+    state.model = "gemini-2.5-flash";
+    persistState();
+  }
+
   const tryCall = async (modelName) => {
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(state.apiKey)}`;
     const res = await fetch(url, {
@@ -1784,13 +1790,17 @@ async function callGeminiWithAutoFallback(systemPrompt, contents) {
     return { ok: res.ok, status: res.status, data };
   };
 
-  let result = await tryCall(state.model || "gemini-2.5-flash");
-  if (!result.ok && (result.status === 404 || /not found|not supported/i.test(result.data?.error?.message || ""))) {
+  let result = await tryCall(state.model);
+  if (!result.ok && (result.status === 404 || result.status === 400 || /not found|not supported|modalities/i.test(result.data?.error?.message || ""))) {
     const listRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(state.apiKey)}`);
     const listData = await listRes.json();
     const valid = (listData.models || [])
-      .filter(m => (m.supportedGenerationMethods || []).includes("generateContent") && m.name.includes("flash"))
-      .map(m => m.name.replace("models/", ""));
+      .filter(m => (m.supportedGenerationMethods || []).includes("generateContent"))
+      .map(m => m.name.replace("models/", ""))
+      .filter(name => /flash/i.test(name) && !isBadModel(name));
+
+    valid.sort((a, b) => (/preview|exp/i.test(a) ? 1 : 0) - (/preview|exp/i.test(b) ? 1 : 0));
+
     if (valid.length) {
       state.model = valid[0];
       persistState();
