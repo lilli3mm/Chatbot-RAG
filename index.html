@@ -26,7 +26,7 @@
       --user-bubble: #1d63ed;
       --bot-bubble: #ffffff;
       --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
-      --sidebar-w: 276px;
+      --sidebar-w: 288px;
     }
 
     body.dark {
@@ -97,7 +97,7 @@
 
     .btn {
       background: var(--surface); border: 1px solid var(--border); color: var(--text);
-      padding: 7px 12px; border-radius: 10px; font-size: 13px; font-weight: 500;
+      padding: 7px 11px; border-radius: 10px; font-size: 13px; font-weight: 500;
       cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
       transition: all 0.15s;
     }
@@ -105,7 +105,7 @@
     .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
     .btn-primary:hover { background: var(--primary-hover); color: #fff; }
 
-    /* WORKSPACE LAYOUT (SIDEBAR + CHAT) */
+    /* WORKSPACE LAYOUT */
     .workspace {
       flex: 1;
       display: flex;
@@ -121,7 +121,7 @@
       display: flex;
       flex-direction: column;
       padding: 14px;
-      gap: 16px;
+      gap: 14px;
       overflow-y: auto;
       flex-shrink: 0;
       transition: margin-left 0.2s ease;
@@ -131,39 +131,39 @@
 
     .new-chat-btn {
       width: 100%;
-      padding: 11px 14px;
+      padding: 10px 14px;
       border-radius: 12px;
       background: var(--primary);
       color: #fff;
       border: none;
       font-weight: 600;
-      font-size: 14px;
+      font-size: 13.5px;
       cursor: pointer;
       display: flex; align-items: center; justify-content: center; gap: 8px;
-      box-shadow: 0 2px 6px rgba(29, 99, 237, 0.25);
+      box-shadow: 0 2px 6px rgba(29, 99, 237, 0.22);
+      flex-shrink: 0;
     }
     .new-chat-btn:hover { background: var(--primary-hover); }
 
     .side-section-title {
       font-size: 11px; font-weight: 700; letter-spacing: 0.04em;
-      color: var(--muted); text-transform: uppercase; margin-bottom: 8px;
+      color: var(--muted); text-transform: uppercase; margin-bottom: 7px;
+      display: flex; justify-content: space-between; align-items: center;
     }
 
     .grade-all-btn {
-      width: 100%; padding: 9px 12px; border-radius: 10px;
-      border: 1px solid var(--border); background: var(--surface);
-      color: var(--text); font-weight: 600; font-size: 13px;
-      cursor: pointer; margin-bottom: 8px; transition: all 0.15s;
-    }
-    .grade-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
-    }
-    .grade-btn {
-      padding: 8px 4px; border-radius: 10px;
+      width: 100%; padding: 8px 10px; border-radius: 10px;
       border: 1px solid var(--border); background: var(--surface);
       color: var(--text); font-weight: 600; font-size: 12.5px;
+      cursor: pointer; margin-bottom: 7px; transition: all 0.15s;
+    }
+    .grade-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+    }
+    .grade-btn {
+      padding: 7px 4px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--text); font-weight: 600; font-size: 12px;
       cursor: pointer; text-align: center; transition: all 0.15s;
     }
     .grade-all-btn:hover, .grade-btn:hover { border-color: var(--primary); }
@@ -171,10 +171,10 @@
       background: var(--primary); border-color: var(--primary); color: #fff;
     }
 
-    .mode-list { display: flex; flex-direction: column; gap: 8px; }
+    .mode-list { display: flex; flex-direction: column; gap: 7px; }
     .mode-card {
-      display: flex; align-items: flex-start; gap: 10px;
-      padding: 10px 11px; border-radius: 12px;
+      display: flex; align-items: flex-start; gap: 9px;
+      padding: 9px 10px; border-radius: 11px;
       border: 1px solid var(--border); background: var(--surface);
       cursor: pointer; text-align: left; transition: all 0.15s;
     }
@@ -184,27 +184,59 @@
       border-color: rgba(29, 99, 237, 0.45);
     }
     .mode-icon {
-      width: 30px; height: 30px; border-radius: 8px; flex-shrink: 0;
-      display: grid; place-items: center; font-size: 15px;
+      width: 28px; height: 28px; border-radius: 8px; flex-shrink: 0;
+      display: grid; place-items: center; font-size: 14px;
     }
-    .mode-info strong { display: block; font-size: 13px; color: var(--text); margin-bottom: 2px; }
+    .mode-info strong { display: block; font-size: 12.5px; color: var(--text); margin-bottom: 1px; }
     .mode-card.active .mode-info strong { color: var(--primary); }
-    .mode-info span { display: block; font-size: 11.5px; color: var(--muted); line-height: 1.35; }
+    .mode-info span { display: block; font-size: 11px; color: var(--muted); line-height: 1.3; }
+
+    /* CHAT HISTORY SECTION (LIKE GEMINI) */
+    .history-wrap {
+      display: flex; flex-direction: column; gap: 5px;
+      max-height: 210px; overflow-y: auto; padding-right: 2px;
+    }
+    .history-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 8px 10px; border-radius: 10px;
+      border: 1px solid transparent; background: var(--surface-2);
+      cursor: pointer; transition: all 0.15s;
+    }
+    .history-item:hover { border-color: var(--border); }
+    .history-item.active {
+      background: var(--primary-soft);
+      border-color: rgba(29, 99, 237, 0.4);
+    }
+    .history-meta { min-width: 0; flex: 1; }
+    .history-title {
+      font-size: 12.5px; font-weight: 600; color: var(--text);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .history-time {
+      font-size: 10.5px; color: var(--muted); margin-top: 2px;
+    }
+    .history-del {
+      background: transparent; border: none; color: var(--muted);
+      cursor: pointer; font-size: 13px; padding: 3px 5px; border-radius: 6px;
+      opacity: 0.65;
+    }
+    .history-del:hover { color: #dc2626; background: rgba(239,68,68,0.12); opacity: 1; }
 
     .profile-box {
       margin-top: auto;
-      padding: 11px 12px;
+      padding: 10px 12px;
       border-radius: 12px;
       background: var(--surface-2);
       border: 1px solid var(--border);
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
       cursor: pointer;
+      flex-shrink: 0;
     }
     .profile-box:hover { border-color: var(--primary); }
     .profile-box small { display: block; font-size: 10.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
     .profile-box strong { display: block; font-size: 12.5px; color: var(--text); margin-top: 2px; }
 
-    /* MAIN CHAT CONTAINER */
+    /* MAIN CHAT AREA */
     .chat-area {
       flex: 1;
       display: flex;
@@ -216,16 +248,15 @@
     #chatBox {
       flex: 1;
       overflow-y: auto;
-      padding: 22px 20px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
       gap: 16px;
-      max-width: 880px;
+      max-width: 890px;
       width: 100%;
       margin: 0 auto;
     }
 
-    /* Welcome Card matching original UI */
     .welcome-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -243,7 +274,7 @@
     .welcome-head p { font-size: 12.5px; color: var(--muted); }
     .welcome-card ul { padding-left: 18px; color: var(--text); font-size: 13.5px; line-height: 1.7; }
 
-    /* Messages */
+    /* MESSAGES */
     .msg { display: flex; gap: 10px; max-width: 100%; }
     .msg.user { justify-content: flex-end; }
     .avatar {
@@ -278,7 +309,6 @@
       display: block; margin-bottom: 8px;
     }
 
-    /* Quick MCQ buttons for Quiz Mode */
     .mcq-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
     .mcq-btn {
       padding: 6px 14px; border-radius: 10px; font-weight: 600; font-size: 13px;
@@ -287,7 +317,6 @@
     }
     .mcq-btn:hover { background: var(--primary); color: #fff; }
 
-    /* RAG & Rubric Footer under Bot Bubble */
     .bot-tools {
       margin-top: 10px; padding-top: 8px;
       border-top: 1px dashed var(--border);
@@ -295,10 +324,10 @@
     }
     .chip-btn {
       background: var(--surface-2); color: var(--muted);
-      border: 1px solid var(--border); padding: 3px 9px;
-      border-radius: 999px; cursor: pointer; font-size: 11.5px;
+      border: 1px solid var(--border); padding: 4px 10px;
+      border-radius: 999px; cursor: pointer; font-size: 11.5px; font-weight: 500;
     }
-    .chip-btn:hover, .chip-btn.active { color: var(--primary); border-color: var(--primary); }
+    .chip-btn:hover, .chip-btn.active { color: var(--primary); border-color: var(--primary); background: var(--primary-soft); }
 
     .sub-panel {
       margin-top: 8px; padding: 10px 12px; border-radius: 10px;
@@ -323,10 +352,10 @@
       background: var(--surface); color: var(--text); border: 1px solid var(--border); font-size: 12px;
     }
 
-    /* INPUT FOOTER & QUICK FORMULA PALETTE */
+    /* INPUT FOOTER & GRADE-ORGANIZED QUICK FORMULA PALETTE */
     .composer-wrap {
       padding: 10px 20px 16px;
-      max-width: 880px;
+      max-width: 890px;
       width: 100%;
       margin: 0 auto;
       display: flex;
@@ -338,15 +367,25 @@
     .formula-palette {
       display: none;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 10px 12px;
+      padding: 11px 13px;
       box-shadow: var(--shadow);
     }
     .formula-palette.open { display: flex; }
-    .palette-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); }
+    .palette-top {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 6px; font-size: 12px; color: var(--muted);
+    }
+    .palette-tabs { display: flex; flex-wrap: wrap; gap: 5px; }
+    .pal-tab {
+      padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--muted); font-size: 11.5px;
+      font-weight: 600; cursor: pointer;
+    }
+    .pal-tab.active { background: var(--primary); border-color: var(--primary); color: #fff; }
     .symbol-grid { display: flex; flex-wrap: wrap; gap: 6px; }
     .sym-btn {
       padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border);
@@ -406,7 +445,7 @@
     .modal-backdrop.open { display: flex; }
     .modal {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: 16px; width: 100%; max-width: 720px; max-height: 86vh;
+      border-radius: 16px; width: 100%; max-width: 780px; max-height: 88vh;
       display: flex; flex-direction: column; overflow: hidden;
       box-shadow: 0 12px 32px rgba(0,0,0,0.2);
     }
@@ -431,13 +470,26 @@
     .tab-pane { display: none; flex-direction: column; gap: 12px; }
     .tab-pane.active { display: flex; }
 
+    /* HANDBOOK (THEORY + FORMULA BY CHAPTER) */
+    .chapter-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chapter-group-title {
+      font-size: 13.5px; font-weight: 700; color: var(--primary);
+      padding: 6px 10px; background: var(--primary-soft); border-radius: 8px;
+      margin-top: 6px;
+    }
     .formula-card {
       background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 10px; padding: 11px 13px;
+      border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px;
     }
-    .formula-card h4 { font-size: 13.5px; margin-bottom: 4px; color: var(--primary); }
-    .formula-card .meta { font-size: 11.5px; color: var(--muted); margin-bottom: 6px; }
-    .formula-card .cond { font-size: 12.5px; color: var(--muted); margin-top: 5px; }
+    .formula-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
+    .formula-card h4 { font-size: 14px; color: var(--text); }
+    .formula-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 9px; padding: 8px 12px; overflow-x: auto;
+    }
+    .theory-text { font-size: 13px; line-height: 1.55; color: var(--text); }
+    .cond { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+    .card-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
 
     .bar-row { display: flex; align-items: center; gap: 10px; font-size: 12.5px; margin-bottom: 6px; }
     .bar-track { flex: 1; height: 9px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
@@ -472,6 +524,7 @@
   </div>
   <div class="header-right">
     <span id="apiStatus" class="status-badge status-warn" onclick="openModal('settingsModal')">✕ Chưa nhập Key</span>
+    <button class="btn" onclick="openModal('formulaModal')">📖 Sổ tay</button>
     <button class="btn" onclick="openModal('dmModal')">📊 KPDL</button>
     <button class="btn" onclick="openModal('settingsModal')">⚙️ Hồ sơ</button>
     <button class="btn" onclick="toggleTheme()" title="Đổi giao diện Sáng/Tối">🌙</button>
@@ -525,6 +578,15 @@
       </div>
     </div>
 
+    <!-- MỤC 3: LỊCH SỬ TRÒ CHUYỆN THEO NGÀY GIỜ -->
+    <div>
+      <div class="side-section-title">
+        <span>3. Lịch sử trò chuyện</span>
+        <button class="chip-btn" style="padding:2px 7px; font-size:10.5px;" onclick="clearAllHistory()">Xóa hết</button>
+      </div>
+      <div class="history-wrap" id="historyList"></div>
+    </div>
+
     <div class="profile-box" onclick="openModal('settingsModal')" title="Chuyển hoặc chỉnh sửa hồ sơ học sinh">
       <div>
         <small>Hồ sơ đang dùng</small>
@@ -539,12 +601,12 @@
     <main id="chatBox"></main>
 
     <div class="composer-wrap">
-      <!-- BẢNG CHÈN NHANH CÔNG THỨC & TRA CỨU -->
+      <!-- BẢNG GÕ NHANH CÔNG THỨC CHIA THEO LỚP -->
       <div id="formulaPalette" class="formula-palette">
         <div class="palette-top">
-          <span><strong>Chèn nhanh ký hiệu Vật lý</strong> (bấm để chèn vào ô nhập):</span>
+          <div class="palette-tabs" id="paletteTabs"></div>
           <div style="display:flex; gap:6px;">
-            <button class="chip-btn" onclick="openModal('formulaModal')">📖 Mở sổ công thức 7–12</button>
+            <button class="chip-btn" onclick="openModal('formulaModal')">📖 Sổ tay Lý thuyết &amp; Công thức</button>
             <button class="chip-btn" onclick="toggleFormulaPalette()">✕ Đóng</button>
           </div>
         </div>
@@ -565,7 +627,7 @@
 
         <button class="tool-icon" onclick="document.getElementById('cameraInput').click()" title="Chụp trực tiếp đề bài bằng Máy ảnh">📷</button>
         <button class="tool-icon" onclick="document.getElementById('galleryInput').click()" title="Chọn ảnh từ thư viện (hoặc dán Ctrl+V)">🖼️</button>
-        <button id="formulaToggleBtn" class="formula-pill-btn" onclick="toggleFormulaPalette()">Σ Công thức</button>
+        <button id="formulaToggleBtn" class="formula-pill-btn" onclick="toggleFormulaPalette()">Σ Gõ nhanh</button>
 
         <input id="chatInput" type="text" placeholder="Nhập câu hỏi Vật lý hoặc dán bài làm cần chấm..." onkeydown="if(event.key==='Enter') sendMessage()" />
         <button id="sendBtn" class="send-btn" onclick="sendMessage()" title="Gửi">↑</button>
@@ -574,16 +636,16 @@
   </div>
 </div>
 
-<!-- MODAL 1: QUẢN LÝ HỒ SƠ HỌC SINH & API KEY -->
+<!-- MODAL 1: HỒ SƠ HỌC SINH & API KEY -->
 <div id="settingsModal" class="modal-backdrop">
-  <div class="modal" style="max-width:540px;">
+  <div class="modal" style="max-width:560px;">
     <div class="modal-header">
       <strong>⚙️ Hồ sơ học sinh &amp; Cấu hình Gemini API</strong>
       <button class="tool-icon" onclick="closeModal('settingsModal')">✕</button>
     </div>
     <div class="modal-body">
       <div class="form-group">
-        <label>Gemini API Key (lưu cục bộ trên trình duyệt của bạn)</label>
+        <label>Gemini API Key (chỉ cần nhập 1 lần — tự lưu trên trình duyệt này)</label>
         <input type="password" id="cfgKey" placeholder="Dán mã AIzaSy... vào đây" />
       </div>
       <div class="form-group">
@@ -597,7 +659,14 @@
           <option value="gemini-3.5-flash-lite"></option>
           <option value="gemini-3.8-flash"></option>
         </datalist>
-        <small id="modelHint" style="color:var(--muted); font-size:11.5px;">Bấm "Kiểm tra model" nếu báo lỗi 404 để tự lấy model hoạt động trên Key của bạn.</small>
+        <small id="modelHint" style="color:var(--muted); font-size:11.5px;">Bấm "Kiểm tra model" nếu gặp lỗi 404 để tự lấy model đang mở trên Key của bạn.</small>
+      </div>
+
+      <div style="background:var(--surface-2); border:1px solid var(--border); padding:10px 12px; border-radius:10px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+        <div style="font-size:12px; color:var(--muted); flex:1; min-width:220px;">
+          <strong>Chia sẻ nhanh cho nhóm / giảng viên lúc demo:</strong> Tạo link tự nạp Key vào trình duyệt người nhận mà không cần gõ tay (chỉ gửi riêng, không đăng công khai).
+        </div>
+        <button class="btn" onclick="copyAutoKeyShareLink()">🔗 Tạo link tự nạp Key</button>
       </div>
 
       <hr style="border:none; border-top:1px solid var(--border);" />
@@ -633,15 +702,19 @@
   </div>
 </div>
 
-<!-- MODAL 2: SỔ TAY CÔNG THỨC LỚP 7-12 -->
+<!-- MODAL 2: SỔ TAY LÝ THUYẾT & CÔNG THỨC TRỌNG TÂM THEO LỚP & CHƯƠNG -->
 <div id="formulaModal" class="modal-backdrop">
   <div class="modal">
     <div class="modal-header">
-      <strong>Σ Sổ tay công thức chuẩn hóa SGK Cánh Diều (Lớp 7–12)</strong>
+      <strong>📖 Sổ tay Lý thuyết &amp; Công thức trọng tâm (Cánh Diều 7–12)</strong>
       <button class="tool-icon" onclick="closeModal('formulaModal')">✕</button>
     </div>
     <div class="modal-body">
       <div class="tabs" id="gradeTabs"></div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <input type="text" id="handbookSearch" placeholder="Tìm nhanh chương, tên định luật, công thức..." oninput="renderFormulaCards()" style="flex:1; min-width:200px; background:var(--surface-2); color:var(--text); border:1px solid var(--border); border-radius:9px; padding:7px 11px; font-size:13px; outline:none;" />
+      </div>
+      <div class="chapter-pills" id="chapterPills"></div>
       <div id="formulaList" style="display:flex; flex-direction:column; gap:10px;"></div>
     </div>
   </div>
@@ -695,177 +768,280 @@
 
 <script>
 /* =========================================================================
-   1. KHO DỮ LIỆU CHUẨN HÓA SGK CÁNH DIỀU (LỚP 7-12)
+   1. SỔ TAY LÝ THUYẾT & CÔNG THỨC TRỌNG TÂM SGK CÁNH DIỀU (LỚP 7 - 12)
    ========================================================================= */
 const KNOWLEDGE_BASE = [
+  // --- LỚP 7 (KHTN CÁNH DIỀU) ---
   {
-    id: "L7-C1-01", grade: "7", chapter: "Tốc độ", type: "Công thức",
-    title: "Tốc độ chuyển động",
-    formula: "$$v = \\frac{s}{t}$$",
-    content: "Tốc độ cho biết mức độ nhanh hay chậm của chuyển động, xác định bằng quãng đường đi được trong một đơn vị thời gian. Đơn vị chuẩn SI là m/s; đơn vị thường dùng là km/h (1 m/s = 3,6 km/h).",
-    conditions: "Đổi đồng nhất đơn vị giữa quãng đường s và thời gian t trước khi thay số.",
-    common_errors: "Quên đổi đơn vị từ phút sang giờ hoặc từ km/h sang m/s."
+    id: "L7-C1-01", grade: "7", chapter: "Chương 1: Tốc độ", type: "Lý thuyết & Công thức",
+    title: "Tốc độ chuyển động và Đồ thị quãng đường – thời gian",
+    theory: "Tốc độ cho biết mức độ nhanh hay chậm của chuyển động, bằng quãng đường đi được trong một đơn vị thời gian. Trên đồ thị quãng đường – thời gian (s–t), chuyển động đều là đường thẳng xiên góc; độ dốc càng lớn thì tốc độ càng lớn; đoạn nằm ngang chứng tỏ vật đứng yên.",
+    formula: "$$v = \\frac{s}{t} \\quad ; \\quad 1\\text{ m/s} = 3{,}6\\text{ km/h}$$",
+    insertText: "v = s/t",
+    conditions: "Đổi đồng nhất đơn vị (s tính bằng m và t bằng s $\\rightarrow$ v tính bằng m/s; hoặc km và h $\\rightarrow$ km/h).",
+    common_errors: "Quên đổi phút sang giờ (chia 60) hoặc đổi ngược hệ số 3,6 giữa m/s và km/h."
   },
   {
-    id: "L7-C2-01", grade: "7", chapter: "Âm thanh", type: "Khái niệm",
-    title: "Tần số và độ cao của âm",
-    formula: "$$f = \\frac{n}{t}$$",
-    content: "Tần số là số dao động thực hiện trong 1 giây, đơn vị là Héc (Hz). Âm phát ra càng cao (bổng) khi tần số dao động càng lớn; âm càng to khi biên độ dao động càng lớn.",
-    conditions: "Thời gian t phải tính bằng giây (s).",
-    common_errors: "Nhầm lẫn giữa độ cao (phụ thuộc tần số) và độ to (phụ thuộc biên độ)."
+    id: "L7-C2-01", grade: "7", chapter: "Chương 2: Âm thanh", type: "Lý thuyết & Công thức",
+    title: "Tần số, Độ cao và Độ to của âm",
+    theory: "Nguồn âm đều dao động. Sóng âm truyền được trong chất rắn, lỏng, khí (nhanh nhất trong chất rắn) và KHÔNG truyền được trong chân không. Tần số càng lớn thì âm càng cao (bổng); biên độ dao động càng lớn thì âm càng to (đơn vị dB).",
+    formula: "$$f = \\frac{n}{t} \\text{ (Hz)}$$",
+    insertText: "f = n/t",
+    conditions: "Thời gian t phải đổi về giây (s), n là số dao động toàn phần.",
+    common_errors: "Nhầm độ cao (do tần số quyết định) với độ to (do biên độ quyết định)."
   },
   {
-    id: "L8-C1-01", grade: "8", chapter: "Khối lượng riêng và Áp suất", type: "Công thức",
+    id: "L7-C3-01", grade: "7", chapter: "Chương 3: Ánh sáng", type: "Định luật",
+    title: "Định luật phản xạ ánh sáng và Gương phẳng",
+    theory: "Tia phản xạ nằm trong mặt phẳng tới và góc phản xạ bằng góc tới. Ảnh của một vật tạo bởi gương phẳng là ảnh ảo, không hứng được trên màn chắn, có kích thước bằng vật và đối xứng với vật qua gương.",
+    formula: "$$i' = i$$",
+    insertText: "i' = i",
+    conditions: "Góc tới i là góc hợp bởi tia tới và PHÁP TUYẾN tại điểm tới (không phải góc hợp với mặt gương).",
+    common_errors: "Lấy nhầm góc hợp bởi tia tới và mặt gương làm góc tới i (quên lấy 90° trừ đi)."
+  },
+
+  // --- LỚP 8 (KHTN CÁNH DIỀU) ---
+  {
+    id: "L8-C1-01", grade: "8", chapter: "Chương 1: Khối lượng riêng & Áp suất", type: "Lý thuyết & Công thức",
     title: "Khối lượng riêng và Áp suất trên bề mặt",
-    formula: "$$D = \\frac{m}{V} \\quad ; \\quad p = \\frac{F}{S}$$",
-    content: "Khối lượng riêng D tính bằng kg/m^3. Áp suất p là độ lớn áp lực F tác dụng vuông góc trên một đơn vị diện tích bị ép S, đơn vị Pascal (Pa = N/m^2).",
-    conditions: "Lực F phải có phương vuông góc với mặt bị ép; diện tích S đổi về m^2.",
-    common_errors: "Quên đổi cm^2 sang m^2 (1 m^2 = 10^4 cm^2)."
+    theory: "Khối lượng riêng của một chất là khối lượng của một đơn vị thể tích chất đó. Áp suất đặc trưng cho tác dụng làm biến dạng của áp lực vuông góc lên một đơn vị diện tích bị ép; tăng áp suất bằng cách tăng áp lực hoặc giảm diện tích bị ép.",
+    formula: "$$D = \\frac{m}{V} \\quad ; \\quad p = \\frac{F}{S} \\text{ (Pa = N/m}^2\\text{)}$$",
+    insertText: "D = m/V; p = F/S",
+    conditions: "Lực F vuông góc với mặt bị ép; diện tích S đổi về $\\text{m}^2$ ($1\\text{ m}^2 = 10^4\\text{ cm}^2$).",
+    common_errors: "Quên đổi $\\text{cm}^2$ sang $\\text{m}^2$ hoặc nhầm khối lượng riêng D ($\\text{kg/m}^3$) với trọng lượng riêng d ($\\text{N/m}^3$, $d = 10D$)."
   },
   {
-    id: "L8-C1-02", grade: "8", chapter: "Khối lượng riêng và Áp suất", type: "Công thức",
-    title: "Lực đẩy Archimedes",
+    id: "L8-C1-02", grade: "8", chapter: "Chương 1: Khối lượng riêng & Áp suất", type: "Định luật",
+    title: "Lực đẩy Archimedes và Điều kiện nổi",
+    theory: "Vật nhúng trong chất lỏng chịu lực đẩy hướng thẳng đứng từ dưới lên có độ lớn bằng trọng lượng phần chất lỏng bị vật chiếm chỗ. Vật chìm khi $D_{\\text{vật}} > D_{\\text{lỏng}}$, nổi khi $D_{\\text{vật}} < D_{\\text{lỏng}}$.",
     formula: "$$F_A = d \\cdot V$$",
-    content: "Vật nhúng trong chất lỏng chịu lực đẩy hướng thẳng đứng từ dưới lên có độ lớn bằng trọng lượng phần chất lỏng bị vật chiếm chỗ, với d là trọng lượng riêng chất lỏng (N/m^3) và V là thể tích phần chìm (m^3).",
-    conditions: "V là thể tích phần vật chìm trong chất lỏng, không phải lúc nào cũng là toàn bộ thể tích vật.",
-    common_errors: "Dùng trọng lượng riêng của vật thay vì của chất lỏng, hoặc dùng toàn bộ thể tích khi vật nổi một phần."
+    insertText: "F_A = d·V",
+    conditions: "d là trọng lượng riêng của CHẤT LỎNG; V là thể tích phần vật CHÌM trong chất lỏng.",
+    common_errors: "Lấy trọng lượng riêng của vật thay vì của chất lỏng, hoặc thay toàn bộ thể tích khi vật chỉ chìm một phần."
   },
   {
-    id: "L9-C1-01", grade: "9", chapter: "Năng lượng cơ học", type: "Công thức",
-    title: "Động năng, Thế năng và Công cơ học",
-    formula: "$$W_đ = \\frac{1}{2}mv^2 \\quad ; \\quad W_t = P \\cdot h \\quad ; \\quad A = F \\cdot s$$",
-    content: "Động năng phụ thuộc khối lượng m (kg) và tốc độ v (m/s). Thế năng trọng trường tính theo độ cao h so với mốc thế năng. Công cơ học A tính bằng Jun (J) khi lực F cùng hướng dịch chuyển s.",
-    conditions: "Khối lượng đổi về kg, tốc độ đổi về m/s, độ cao đổi về m.",
-    common_errors: "Quên bình phương tốc độ v hoặc quên hệ số 1/2 trong công thức động năng."
+    id: "L8-C2-01", grade: "8", chapter: "Chương 2: Tác dụng làm quay của lực", type: "Khái niệm",
+    title: "Moment lực và Đòn bẩy",
+    theory: "Tác dụng làm quay của lực quanh một trục cố định được đặc trưng bằng moment lực. Lực càng lớn và khoảng cách từ trục quay đến giá của lực (cánh tay đòn) càng lớn thì moment lực càng lớn.",
+    formula: "$$M = F \\cdot d \\text{ (N}\\cdot\\text{m)}$$",
+    insertText: "M = F·d",
+    conditions: "d là khoảng cách vuông góc từ trục quay đến giá của lực, đơn vị mét (m).",
+    common_errors: "Lấy độ dài thanh làm cánh tay đòn d khi lực tác dụng không vuông góc với thanh."
+  },
+
+  // --- LỚP 9 (KHTN CÁNH DIỀU) ---
+  {
+    id: "L9-C1-01", grade: "9", chapter: "Chương 1: Năng lượng cơ học", type: "Lý thuyết & Công thức",
+    title: "Động năng, Thế năng, Cơ năng và Công suất",
+    theory: "Cơ năng bằng tổng động năng và thế năng trọng trường. Công cơ học sinh ra khi lực tác dụng làm vật dịch chuyển theo hướng của lực; công suất đo tốc độ thực hiện công trong một đơn vị thời gian.",
+    formula: "$$W_đ = \\frac{1}{2}mv^2 \\quad ; \\quad W_t = P \\cdot h \\quad ; \\quad A = F \\cdot s \\quad ; \\quad \\mathcal{P} = \\frac{A}{t}$$",
+    insertText: "W_đ = (1/2)mv^2; W_t = P·h",
+    conditions: "m (kg), v (m/s), h (m), t (s) $\\rightarrow$ năng lượng tính bằng Jun (J), công suất bằng Oát (W).",
+    common_errors: "Quên bình phương v hoặc quên hệ số 1/2 trong công thức động năng; không đổi km/h sang m/s."
   },
   {
-    id: "L9-C2-01", grade: "9", chapter: "Điện học", type: "Công thức",
-    title: "Định luật Ohm và Công suất điện",
-    formula: "$$I = \\frac{U}{R} \\quad ; \\quad \\mathcal{P} = U \\cdot I$$",
-    content: "Cường độ dòng điện chạy qua đoạn mạch tỉ lệ thuận với hiệu điện thế hai đầu đoạn mạch và tỉ lệ nghịch với điện trở. Đoạn mạch nối tiếp có R_tđ = R_1 + R_2; song song có 1/R_tđ = 1/R_1 + 1/R_2.",
-    conditions: "Áp dụng cho đoạn mạch chỉ chứa điện trở ở nhiệt độ không đổi.",
-    common_errors: "Cộng trực tiếp điện trở trong mạch song song hoặc quên nghịch đảo kết quả 1/R_tđ."
+    id: "L9-C2-01", grade: "9", chapter: "Chương 2: Ánh sáng", type: "Định luật",
+    title: "Khúc xạ ánh sáng và Thấu kính mỏng",
+    theory: "Khúc xạ là hiện tượng tia sáng bị gãy khúc tại mặt phân cách giữa hai môi trường trong suốt khác nhau. Thấu kính hội tụ (rìa mỏng) cho ảnh thật ngược chiều khi $d > f$ và ảnh ảo lớn hơn vật khi $d < f$; thấu kính phân kì luôn cho ảnh ảo nhỏ hơn vật.",
+    formula: "$$n_1 \\sin i = n_2 \\sin r \\quad ; \\quad n = \\frac{c}{v}$$",
+    insertText: "n_1·sin(i) = n_2·sin(r)",
+    conditions: "Góc tới i và góc khúc xạ r đo so với pháp tuyến; phản xạ toàn phần xảy ra khi ánh sáng đi từ môi trường chiết quang hơn sang kém hơn ($n_1 > n_2$) và $i \\ge i_{th}$.",
+    common_errors: "Quên điều kiện $n_1 > n_2$ khi xét hiện tượng phản xạ toàn phần."
   },
   {
-    id: "L10-C1-01", grade: "10", chapter: "Động học", type: "Công thức",
-    title: "Chuyển động thẳng biến đổi đều",
+    id: "L9-C3-01", grade: "9", chapter: "Chương 3: Điện học", type: "Lý thuyết & Công thức",
+    title: "Định luật Ohm, Đoạn mạch và Công suất điện",
+    theory: "Cường độ dòng điện chạy qua dây dẫn tỉ lệ thuận với hiệu điện thế hai đầu dây và tỉ lệ nghịch với điện trở. Trong mạch nối tiếp dòng điện bằng nhau ở mọi điểm ($R_{tđ} = R_1 + R_2$); trong mạch song song hiệu điện thế bằng nhau ($\\frac{1}{R_{tđ}} = \\frac{1}{R_1} + \\frac{1}{R_2}$).",
+    formula: "$$I = \\frac{U}{R} \\quad ; \\quad R = \\rho \\frac{l}{S} \\quad ; \\quad \\mathcal{P} = U I = I^2 R \\quad ; \\quad W = U I t$$",
+    insertText: "I = U/R; P = U·I",
+    conditions: "Áp dụng cho đoạn mạch chỉ có điện trở ở nhiệt độ không đổi; tiết diện S đổi sang $\\text{m}^2$.",
+    common_errors: "Cộng trực tiếp điện trở trong mạch song song hoặc tính ra $1/R_{tđ}$ mà quên nghịch đảo lại."
+  },
+
+  // --- LỚP 10 (VẬT LÝ CÁNH DIỀU) ---
+  {
+    id: "L10-C1-01", grade: "10", chapter: "Chủ đề 1: Mô tả chuyển động", type: "Lý thuyết & Công thức",
+    title: "Độ dịch chuyển, Vận tốc và Chuyển động biến đổi đều",
+    theory: "Độ dịch chuyển $\\vec{d}$ là đại lượng vectơ nối vị trí đầu và cuối (khác quãng đường s luôn dương). Gia tốc $\\vec{a}$ đặc trưng cho sự biến thiên nhanh hay chậm của vận tốc. Chuyển động nhanh dần đều khi $a \\cdot v > 0$, chậm dần đều khi $a \\cdot v < 0$.",
     formula: "$$v = v_0 + a t \\quad ; \\quad d = v_0 t + \\frac{1}{2} a t^2 \\quad ; \\quad v^2 - v_0^2 = 2 a d$$",
-    content: "Trong chương trình GDPT 2018 (Cánh Diều), độ dịch chuyển ký hiệu là d, gia tốc a = Δv/Δt. Chuyển động nhanh dần đều khi a và v cùng dấu (a·v > 0); chậm dần đều khi a và v trái dấu (a·v < 0).",
-    conditions: "Chỉ áp dụng khi gia tốc a không đổi trên cả đoạn chuyển động và đã chọn rõ chiều dương.",
-    common_errors: "Nhầm dấu gia tốc a khi vật chuyển động chậm dần đều; nhầm giữa quãng đường s và độ dịch chuyển d khi vật đổi chiều."
+    insertText: "d = v_0·t + (1/2)a·t^2",
+    conditions: "Chỉ dùng khi gia tốc a không đổi trên cả đoạn đường và phải chọn trục tọa độ, chiều dương rõ ràng.",
+    common_errors: "Nhầm dấu gia tốc a khi vật chậm dần đều; nhầm quãng đường đi được với độ dịch chuyển khi vật đổi chiều."
   },
   {
-    id: "L10-C1-02", grade: "10", chapter: "Động học", type: "Công thức",
+    id: "L10-C1-02", grade: "10", chapter: "Chủ đề 1: Mô tả chuyển động", type: "Lý thuyết & Công thức",
     title: "Rơi tự do và Chuyển động ném ngang",
-    formula: "$$v = g t \\quad ; \\quad h = \\frac{1}{2} g t^2 \\quad ; \\quad L = v_0 \\sqrt{\\frac{2h}{g}}$$",
-    content: "Rơi tự do là chuyển động thẳng nhanh dần đều theo phương thẳng đứng, vận tốc ban đầu bằng 0, gia tốc rơi tự do g. Chuyển động ném ngang có tầm bay xa L phụ thuộc vận tốc ném ngang v_0 và độ cao h.",
-    conditions: "Bỏ qua sức cản không khí; ném ngang có vận tốc ban đầu nằm hoàn toàn theo phương ngang.",
-    common_errors: "Dùng công thức rơi tự do cho vật bị ném thẳng đứng xuống dưới có v_0 khác 0."
+    theory: "Rơi tự do là sự rơi chỉ dưới tác dụng của trọng lực ($v_0 = 0$, gia tốc $g$). Chuyển động ném ngang phân tích thành chuyển động thẳng đều theo phương ngang ($x = v_0 t$) và rơi tự do theo phương thẳng đứng ($y = \\frac{1}{2}gt^2$).",
+    formula: "$$v = g t \\quad ; \\quad h = \\frac{1}{2} g t^2 \\quad ; \\quad t = \\sqrt{\\frac{2h}{g}} \\quad ; \\quad L = v_0 \\sqrt{\\frac{2h}{g}}$$",
+    insertText: "L = v_0·√(2h/g)",
+    conditions: "Bỏ qua lực cản không khí; ném ngang có vận tốc ban đầu hoàn toàn nằm ngang.",
+    common_errors: "Áp dụng công thức rơi tự do cho vật bị ném thẳng đứng xuống dưới ($v_0 \\neq 0$)."
   },
   {
-    id: "L10-C2-01", grade: "10", chapter: "Động lực học", type: "Định luật",
-    title: "Định luật II Newton và Lực ma sát trượt",
-    formula: "$$\\vec{a} = \\frac{\\vec{F}}{m} \\quad ; \\quad F_{ms} = \\mu N$$",
-    content: "Gia tốc của một vật cùng hướng với lực tổng hợp tác dụng lên vật, độ lớn tỉ lệ thuận với độ lớn hợp lực và tỉ lệ nghịch với khối lượng. Lực ma sát trượt tỉ lệ với độ lớn áp lực N (phản lực pháp tuyến).",
-    conditions: "Phải chiếu phương trình vectơ lên hai trục tọa độ Ox, Oy. Trên mặt phẳng nghiêng góc α, áp lực N = mg·cos(α), không phải mg.",
-    common_errors: "Luôn lấy N = mg trên mặt phẳng nghiêng hoặc khi có lực kéo xiên góc; quên dấu trừ của lực cản khi chiếu lên chiều chuyển động."
+    id: "L10-C2-01", grade: "10", chapter: "Chủ đề 2: Lực và chuyển động", type: "Định luật",
+    title: "Ba định luật Newton và Lực ma sát trượt",
+    theory: "Định luật I: Vật giữ nguyên trạng thái đứng yên hoặc thẳng đều nếu hợp lực bằng 0 (quán tính). Định luật II: Gia tốc cùng hướng hợp lực và tỉ lệ nghịch khối lượng. Định luật III: Lực và phản lực luôn cùng giá, cùng độ lớn, ngược chiều, đặt vào 2 vật khác nhau.",
+    formula: "$$\\vec{a} = \\frac{\\vec{F}_{\\text{hl}}}{m} \\quad ; \\quad \\vec{F}_{AB} = -\\vec{F}_{BA} \\quad ; \\quad F_{ms} = \\mu N$$",
+    insertText: "F = m·a; F_ms = μ·N",
+    conditions: "Luôn chiếu phương trình vectơ lên hai trục Ox, Oy. Trên mặt phẳng nghiêng góc $\\alpha$, áp lực $N = mg\\cos\\alpha$.",
+    common_errors: "Mặc định $N = mg$ trên mặt phẳng nghiêng hoặc khi có lực kéo xiên góc; quên dấu trừ của lực ma sát khi chiếu lên Ox."
   },
   {
-    id: "L10-C3-01", grade: "10", chapter: "Năng lượng và Động lượng", type: "Định luật",
-    title: "Động lượng và Định luật bảo toàn động lượng",
-    formula: "$$\\vec{p} = m \\vec{v} \\quad ; \\quad \\vec{p}_1 + \\vec{p}_2 = \\vec{p}'_1 + \\vec{p}'_2$$",
-    content: "Động lượng là đại lượng vectơ cùng hướng với vận tốc. Trong một hệ kín (cô lập), tổng động lượng của hệ được bảo toàn.",
-    conditions: "Hệ phải kín (tổng ngoại lực bằng 0 hoặc nội lực rất lớn so với ngoại lực trong thời gian tương tác ngắn). Phải chiếu vectơ lên chiều dương trước khi tính đại số.",
+    id: "L10-C3-01", grade: "10", chapter: "Chủ đề 3 & 4: Năng lượng & Động lượng", type: "Định luật",
+    title: "Công cơ học, Cơ năng và Bảo toàn động lượng",
+    theory: "Khi chỉ chịu tác dụng của trọng lực (lực thế), cơ năng của vật được bảo toàn. Động lượng $\\vec{p} = m\\vec{v}$ là đại lượng vectơ; trong hệ kín (tổng ngoại lực bằng 0), tổng động lượng của hệ bảo toàn qua mọi va chạm.",
+    formula: "$$A = F d \\cos\\theta \\quad ; \\quad W = \\frac{1}{2}mv^2 + mgh = \\text{hằng số} \\quad ; \\quad \\vec{p}_1 + \\vec{p}_2 = \\vec{p}'_1 + \\vec{p}'_2$$",
+    insertText: "p_1 + p_2 = p'_1 + p'_2",
+    conditions: "Cơ năng chỉ bảo toàn khi không có lực ma sát/lực cản; bảo toàn động lượng phải chiếu vectơ lên chiều dương.",
     common_errors: "Bỏ dấu vectơ và cộng đại số vận tốc khi hai vật chuyển động ngược chiều nhau."
   },
+
+  // --- LỚP 11 (VẬT LÝ CÁNH DIỀU) ---
   {
-    id: "L11-C1-01", grade: "11", chapter: "Dao động", type: "Công thức",
-    title: "Phương trình dao động điều hòa và Hệ thức độc lập",
-    formula: "$$x = A \\cos(\\omega t + \\varphi) \\quad ; \\quad A^2 = x^2 + \\frac{v^2}{\\omega^2} \\quad ; \\quad a = -\\omega^2 x$$",
-    content: "Dao động điều hòa có li độ x biến thiên theo hàm cosin của thời gian. Tần số góc ω = 2π/T = 2πf (rad/s). Vận tốc sớm pha π/2 so với li độ; gia tốc ngược pha với li độ.",
-    conditions: "Góc pha (ωt + φ) tính bằng radian (rad); đơn vị của x, A và v phải đồng nhất (cm và cm/s, hoặc m và m/s).",
-    common_errors: "Quên chuyển máy tính sang chế độ Radian; quên dấu trừ trong a = -ω^2 x; dùng nhầm đơn vị cm với m/s."
+    id: "L11-C1-01", grade: "11", chapter: "Chủ đề 1: Dao động", type: "Lý thuyết & Công thức",
+    title: "Dao động điều hòa, Vận tốc, Gia tốc & Năng lượng",
+    theory: "Dao động điều hòa có li độ x biến thiên theo hàm cosin của thời gian. Vận tốc sớm pha $\\pi/2$ so với li độ, gia tốc ngược pha với li độ và luôn hướng về vị trí cân bằng. Động năng và thế năng biến thiên tuần hoàn với chu kì $T/2$, cơ năng $W = \\frac{1}{2}m\\omega^2 A^2$ không đổi.",
+    formula: "$$x = A\\cos(\\omega t + \\varphi) \\quad ; \\quad a = -\\omega^2 x \\quad ; \\quad A^2 = x^2 + \\frac{v^2}{\\omega^2}$$",
+    insertText: "x = A·cos(ωt + φ); A^2 = x^2 + v^2/ω^2",
+    conditions: "Góc pha tính bằng radian (rad); đồng nhất đơn vị giữa x, A và v (cm và cm/s hoặc m và m/s).",
+    common_errors: "Để máy tính ở chế độ Degree thay vì Radian; quên dấu trừ trong $a = -\\omega^2 x$."
   },
   {
-    id: "L11-C2-01", grade: "11", chapter: "Sóng", type: "Công thức",
-    title: "Bước sóng và Giao thoa sóng ánh sáng",
-    formula: "$$\\lambda = v T = \\frac{v}{f} \\quad ; \\quad i = \\frac{\\lambda D}{a}$$",
-    content: "Bước sóng λ là quãng đường sóng truyền đi trong một chu kì. Trong thí nghiệm Young về giao thoa ánh sáng, khoảng vân i là khoảng cách giữa hai vân sáng liên tiếp.",
-    conditions: "Đổi đồng nhất đơn vị (hoặc dùng hệ đơn vị tiện lợi: λ theo μm, D theo m, a theo mm thì i ra mm).",
-    common_errors: "Đổi sai đơn vị giữa μm, mm và m trong công thức khoảng vân."
+    id: "L11-C2-01", grade: "11", chapter: "Chủ đề 2: Sóng", type: "Lý thuyết & Công thức",
+    title: "Bước sóng, Giao thoa ánh sáng & Sóng dừng",
+    theory: "Sóng cơ là sự lan truyền dao động trong môi trường vật chất (phần tử chỉ dao động tại chỗ, không truyền theo sóng). Giao thoa hai nguồn cùng pha có cực đại khi $d_2 - d_1 = k\\lambda$. Trong sóng dừng trên dây hai đầu cố định, $l = k\\frac{\\lambda}{2}$.",
+    formula: "$$\\lambda = v T = \\frac{v}{f} \\quad ; \\quad i = \\frac{\\lambda D}{a} \\quad ; \\quad x_s = k i$$",
+    insertText: "λ = v/f; i = λD/a",
+    conditions: "Dùng hệ đơn vị tiện lợi cho giao thoa ánh sáng: $\\lambda\\ (\\mu\\text{m}),\\ D\\ (\\text{m}),\\ a\\ (\\text{mm}) \\Rightarrow i\\ (\\text{mm})$.",
+    common_errors: "Đổi sai bậc lũy thừa giữa $\\mu\\text{m},\\ \\text{mm},\\ \\text{m}$; nhầm khoảng cách 2 nút liên tiếp là $\\lambda$ (đúng là $\\lambda/2$)."
   },
   {
-    id: "L11-C3-01", grade: "11", chapter: "Trường tĩnh điện & Dòng điện", type: "Công thức",
-    title: "Định luật Coulomb và Định luật Ohm cho toàn mạch",
-    formula: "$$F = k \\frac{|q_1 q_2|}{r^2} \\quad ; \\quad I = \\frac{\\mathcal{E}}{R + r}$$",
-    content: "Lực tương tác tĩnh điện trong chân không có k = 9×10^9 N·m^2/C^2. Đối với mạch kín gồm nguồn có suất điện động E và điện trở trong r, hiệu điện thế mạch ngoài U = E - I·r.",
-    conditions: "Khoảng cách r đổi sang mét (m), điện tích q đổi sang Culông (C). Hai điện tích phải là điện tích điểm đặt trong chân không/không khí.",
-    common_errors: "Quên bình phương khoảng cách r; quên cộng điện trở trong r vào điện trở toàn mạch."
+    id: "L11-C3-01", grade: "11", chapter: "Chủ đề 3: Trường tĩnh điện", type: "Lý thuyết & Công thức",
+    title: "Định luật Coulomb, Điện trường và Tụ điện",
+    theory: "Hai điện tích cùng dấu đẩy nhau, trái dấu hút nhau. Cường độ điện trường $E$ tại một điểm không phụ thuộc điện tích thử $q$. Điện dung $C$ đặc trưng cho khả năng tích điện của tụ điện; năng lượng tụ điện tỉ lệ bình phương hiệu điện thế.",
+    formula: "$$F = k\\frac{|q_1 q_2|}{\\varepsilon r^2} \\quad ; \\quad E = \\frac{F}{|q|} = \\frac{U}{d} \\quad ; \\quad Q = C U \\quad ; \\quad W = \\frac{1}{2} C U^2$$",
+    insertText: "F = k|q_1 q_2|/r^2; Q = C·U",
+    conditions: "$k = 9\\times 10^9\\text{ N}\\cdot\\text{m}^2/\\text{C}^2$; $E = U/d$ chỉ áp dụng cho điện trường đều với d là hình chiếu độ dịch chuyển lên đường sức.",
+    common_errors: "Quên bình phương khoảng cách r; quên đổi $\\mu\\text{C},\\ \\text{nC},\\ \\mu\\text{F}$ về đơn vị chuẩn."
   },
   {
-    id: "L12-C1-01", grade: "12", chapter: "Vật lý nhiệt", type: "Công thức",
-    title: "Định luật I Nhiệt động lực học và Nhiệt lượng",
-    formula: "$$\\Delta U = A + Q \\quad ; \\quad Q = m c \\Delta T \\quad ; \\quad Q_{nc} = \\lambda m$$",
-    content: "Độ biến thiên nội năng ΔU bằng tổng công A và nhiệt lượng Q vật nhận được. Quy ước dấu Cánh Diều: nhận vào (> 0), truyền ra/thực hiện (< 0). Nhiệt nóng chảy riêng λ và nhiệt hóa hơi riêng L dùng khi chất chuyển thể ở nhiệt độ không đổi.",
-    conditions: "Xác định đúng dấu của A và Q theo quy ước vật nhận hay truyền; khi chất chuyển thể thì nhiệt độ không đổi nên không dùng Q = mcΔT.",
-    common_errors: "Sai dấu công A khi khí giãn nở (thực hiện công => A < 0) hay bị nén (nhận công => A > 0)."
+    id: "L11-C4-01", grade: "11", chapter: "Chủ đề 4: Dòng điện & Mạch điện", type: "Định luật",
+    title: "Suất điện động và Định luật Ohm cho toàn mạch",
+    theory: "Suất điện động $\\mathcal{E}$ của nguồn đặc trưng cho khả năng thực hiện công của lực lạ dịch chuyển điện tích dương ngược chiều điện trường bên trong nguồn. Khi mạch kín, một phần hiệu điện thế bị sụt trên điện trở trong $r$ của nguồn.",
+    formula: "$$I = \\frac{\\mathcal{E}}{R_N + r} \\quad ; \\quad U_N = \\mathcal{E} - I r \\quad ; \\quad H = \\frac{U_N}{\\mathcal{E}}$$",
+    insertText: "I = E/(R + r); U = E - I·r",
+    conditions: "Áp dụng cho mạch kín chỉ có điện trở thuần $R_N$ và nguồn điện không đổi.",
+    common_errors: "Quên cộng điện trở trong r vào tổng trở toàn mạch; nhầm suất điện động $\\mathcal{E}$ với hiệu điện thế mạch ngoài $U_N$."
+  },
+
+  // --- LỚP 12 (VẬT LÝ CÁNH DIỀU) ---
+  {
+    id: "L12-C1-01", grade: "12", chapter: "Chủ đề 1: Vật lý nhiệt", type: "Lý thuyết & Công thức",
+    title: "Định luật I Nhiệt động lực học và Chuyển thể",
+    theory: "Nội năng là tổng động năng và thế năng của các phân tử cấu tạo nên vật, có thể thay đổi bằng truyền nhiệt hoặc thực hiện công. Quy ước dấu SGK Cánh Diều: vật NHẬN nhiệt/công thì $Q > 0,\\ A > 0$; vật TRUYỀN nhiệt/THỰC HIỆN công thì $Q < 0,\\ A < 0$. Khi nóng chảy hoặc hóa hơi, nhiệt độ chất tinh khiết không đổi.",
+    formula: "$$\\Delta U = A + Q \\quad ; \\quad Q = m c \\Delta T \\quad ; \\quad Q_{nc} = \\lambda m \\quad ; \\quad Q_{hh} = L m$$",
+    insertText: "ΔU = A + Q; Q = m·c·ΔT",
+    conditions: "Không dùng $Q = mc\\Delta T$ trong giai đoạn chuyển thể; đổi khối lượng m sang kg.",
+    common_errors: "Xác định sai dấu công A khi chất khí giãn nở (khí sinh công $\\Rightarrow A < 0$) hoặc bị nén ($A > 0$)."
   },
   {
-    id: "L12-C2-01", grade: "12", chapter: "Khí lý tưởng", type: "Công thức",
-    title: "Phương trình trạng thái khí lý tưởng",
-    formula: "$$\\frac{p_1 V_1}{T_1} = \\frac{p_2 V_2}{T_2} \\quad ; \\quad pV = nRT$$",
-    content: "Mô tả mối liên hệ giữa áp suất p, thể tích V và nhiệt độ tuyệt đối T (Kelvin) của một lượng khí xác định, với T(K) = t(°C) + 273.",
-    conditions: "Khối lượng khí không đổi; nhiệt độ BẮT BUỘC đổi sang độ Kelvin (K).",
-    common_errors: "Thay trực tiếp độ Celsius (°C) thay vì đổi sang Kelvin (K)."
+    id: "L12-C2-01", grade: "12", chapter: "Chủ đề 2: Khí lý tưởng", type: "Lý thuyết & Công thức",
+    title: "Phương trình trạng thái khí lý tưởng & Động học phân tử",
+    theory: "Khí lý tưởng gồm các phân tử coi như chất điểm, chỉ tương tác khi va chạm đàn hồi. Ba quá trình đẳng nhiệt ($pV = \\text{const}$), đẳng áp ($V/T = \\text{const}$), đẳng tích ($p/T = \\text{const}$) đều suy ra từ phương trình trạng thái. Động năng tịnh tiến trung bình của phân tử chỉ phụ thuộc nhiệt độ tuyệt đối $T$.",
+    formula: "$$\\frac{p_1 V_1}{T_1} = \\frac{p_2 V_2}{T_2} \\quad ; \\quad p V = n R T \\quad ; \\quad \\overline{E_đ} = \\frac{3}{2} k_B T$$",
+    insertText: "p_1·V_1/T_1 = p_2·V_2/T_2; pV = nRT",
+    conditions: "Khối lượng khí xác định (số mol $n$ không đổi); nhiệt độ BẮT BUỘC đổi sang Kelvin: $T(\\text{K}) = t(^\\circ\\text{C}) + 273$.",
+    common_errors: "Thay trực tiếp nhiệt độ độ C ($^\\circ\\text{C}$) vào phương trình mà quên cộng 273 để đổi sang Kelvin."
   },
   {
-    id: "L12-C3-01", grade: "12", chapter: "Từ trường & Vật lý hạt nhân", type: "Công thức",
-    title: "Lực từ và Định luật phóng xạ",
-    formula: "$$F = B I L \\sin\\theta \\quad ; \\quad N = N_0 \\cdot 2^{-t/T}$$",
-    content: "Lực từ tác dụng lên đoạn dây dẫn mang dòng điện phụ thuộc góc θ giữa chiều dòng điện và cảm ứng từ B. Số hạt nhân phóng xạ còn lại N giảm theo hàm mũ với chu kì bán rã T.",
-    conditions: "Xác định đúng góc θ giữa dòng điện và vectơ B; phân biệt số hạt còn lại N và số hạt đã bị phân rã ΔN = N_0 - N.",
-    common_errors: "Nhầm giữa số hạt nhân còn lại N với số hạt nhân đã bị phân rã ΔN."
+    id: "L12-C3-01", grade: "12", chapter: "Chủ đề 3: Từ trường", type: "Lý thuyết & Công thức",
+    title: "Lực từ, Cảm ứng điện từ và Dòng điện xoay chiều",
+    theory: "Lực từ tác dụng lên đoạn dây mang dòng điện vuông góc với cả dây dẫn và vectơ cảm ứng từ $\\vec{B}$ (xác định chiều theo quy tắc bàn tay trái). Khi từ thông qua khung dây biến thiên, trong khung xuất hiện suất điện động cảm ứng tỉ lệ tốc độ biến thiên từ thông.",
+    formula: "$$F = B I L \\sin\\theta \\quad ; \\quad \\Phi = N B S \\cos\\alpha \\quad ; \\quad e_c = -\\frac{\\Delta \\Phi}{\\Delta t}$$",
+    insertText: "F = B·I·L·sin(θ); Φ = NBS·cos(α)",
+    conditions: "$\\theta$ là góc giữa dòng điện và $\\vec{B}$; $\\alpha$ là góc giữa PHÁP TUYẾN mặt khung dây và $\\vec{B}$.",
+    common_errors: "Nhầm góc $\\alpha$ với góc hợp bởi mặt phẳng khung dây và đường sức từ (phải lấy $90^\\circ - \\beta$)."
+  },
+  {
+    id: "L12-C4-01", grade: "12", chapter: "Chủ đề 4: Vật lý hạt nhân", type: "Lý thuyết & Công thức",
+    title: "Năng lượng liên kết và Định luật phóng xạ",
+    theory: "Khối lượng hạt nhân luôn nhỏ hơn tổng khối lượng các nucleon tạo thành (độ hụt khối $\\Delta m$). Hạt nhân có năng lượng liên kết riêng $E_{lkr} = E_{lk}/A$ càng lớn thì càng bền vững. Quá trình phóng xạ có tính tự phát và ngẫu nhiên, không phụ thuộc các yếu tố bên ngoài.",
+    formula: "$$E_{lk} = \\Delta m \\cdot c^2 \\quad ; \\quad N = N_0 \\cdot 2^{-t/T} \\quad ; \\quad \\Delta N = N_0(1 - 2^{-t/T})$$",
+    insertText: "E_lk = Δm·c^2; N = N_0·2^(-t/T)",
+    conditions: "$1\\text{ amu}\\cdot c^2 \\approx 931{,}5\\text{ MeV}$; phân biệt rõ số hạt CÒN LẠI $N$ và số hạt ĐÃ PHÂN RÃ $\\Delta N$.",
+    common_errors: "Tính nhầm số hạt còn lại $N$ khi đề bài hỏi số hạt nhân đã bị phân rã $\\Delta N$."
   }
 ];
 
-const QUICK_SYMBOLS = [
-  { label: "v = s/t", insert: "v = s/t " },
-  { label: "d = v₀t + ½at²", insert: "d = v_0 t + \\frac{1}{2}at^2 " },
-  { label: "v² - v₀² = 2ad", insert: "v^2 - v_0^2 = 2ad " },
-  { label: "F = m·a", insert: "\\vec{F} = m\\vec{a} " },
-  { label: "F_ms = μN", insert: "F_{ms} = \\mu N " },
-  { label: "W_đ = ½mv²", insert: "W_đ = \\frac{1}{2}mv^2 " },
-  { label: "x = A·cos(ωt+φ)", insert: "x = A\\cos(\\omega t + \\varphi) " },
-  { label: "λ = v/f", insert: "\\lambda = \\frac{v}{f} " },
-  { label: "I = E/(R+r)", insert: "I = \\frac{\\mathcal{E}}{R+r} " },
-  { label: "ΔU = A + Q", insert: "\\Delta U = A + Q " },
-  { label: "pV/T = const", insert: "\\frac{p_1 V_1}{T_1} = \\frac{p_2 V_2}{T_2} " },
-  { label: "Δ", insert: "Δ" },
-  { label: "ω", insert: "ω" },
-  { label: "λ", insert: "λ" },
-  { label: "μ", insert: "μ" },
-  { label: "α", insert: "α" },
-  { label: "π", insert: "π" },
-  { label: "×10^", insert: "\\times 10^{}" }
-];
+/* BỘ GÕ NHANH CÔNG THỨC & KÝ HIỆU CHIA THEO LỚP */
+const QUICK_PALETTE_BY_GRADE = {
+  "common": [
+    { label: "Δ", insert: "Δ" }, { label: "ω", insert: "ω" }, { label: "λ", insert: "λ" },
+    { label: "μ", insert: "μ" }, { label: "α", insert: "α" }, { label: "θ", insert: "θ" },
+    { label: "φ", insert: "φ" }, { label: "π", insert: "π" }, { label: "Ω", insert: "Ω" },
+    { label: "→", insert: "→ " }, { label: "±", insert: "±" }, { label: "°C", insert: "°C " },
+    { label: "×10^", insert: "\\times 10^{}" }, { label: "√()", insert: "\\sqrt{}" },
+    { label: "a/b", insert: "\\frac{a}{b}" }, { label: "v⃗", insert: "\\vec{v}" }, { label: "F⃗", insert: "\\vec{F}" }
+  ],
+  "7": [
+    { label: "v = s/t", insert: "v = s/t " }, { label: "s = v·t", insert: "s = v·t " },
+    { label: "1 m/s = 3,6 km/h", insert: "1 m/s = 3,6 km/h " },
+    { label: "f = n/t (Hz)", insert: "f = n/t " }, { label: "i' = i", insert: "i' = i " }
+  ],
+  "8": [
+    { label: "D = m/V", insert: "D = m/V " }, { label: "d = 10D", insert: "d = 10D " },
+    { label: "p = F/S", insert: "p = F/S " }, { label: "F_A = d·V", insert: "F_A = d·V " },
+    { label: "M = F·d", insert: "M = F·d " }, { label: "1 m² = 10⁴ cm²", insert: "1 m^2 = 10^4 cm^2 " }
+  ],
+  "9": [
+    { label: "W_đ = ½mv²", insert: "W_đ = (1/2)mv^2 " }, { label: "W_t = P·h", insert: "W_t = P·h " },
+    { label: "A = F·s", insert: "A = F·s " }, { label: "P = A/t", insert: "P = A/t " },
+    { label: "n₁sin(i) = n₂sin(r)", insert: "n_1·sin(i) = n_2·sin(r) " },
+    { label: "I = U/R", insert: "I = U/R " }, { label: "P = U·I", insert: "P = U·I " }, { label: "R = ρ·l/S", insert: "R = ρ·l/S " }
+  ],
+  "10": [
+    { label: "v = v₀ + at", insert: "v = v_0 + at " }, { label: "d = v₀t + ½at²", insert: "d = v_0·t + (1/2)at^2 " },
+    { label: "v² - v₀² = 2ad", insert: "v^2 - v_0^2 = 2ad " }, { label: "L = v₀√(2h/g)", insert: "L = v_0·√(2h/g) " },
+    { label: "F⃗ = m·a⃗", insert: "\\vec{F} = m\\vec{a} " }, { label: "F_ms = μN", insert: "F_{ms} = μN " },
+    { label: "A = F·d·cosθ", insert: "A = F·d·cosθ " }, { label: "p⃗ = m·v⃗", insert: "\\vec{p} = m\\vec{v} " }
+  ],
+  "11": [
+    { label: "x = A·cos(ωt+φ)", insert: "x = A·cos(ωt + φ) " }, { label: "a = -ω²x", insert: "a = -ω^2·x " },
+    { label: "A² = x² + v²/ω²", insert: "A^2 = x^2 + v^2/ω^2 " }, { label: "λ = vT = v/f", insert: "λ = v/f " },
+    { label: "i = λD/a", insert: "i = λD/a " }, { label: "F = k|q₁q₂|/r²", insert: "F = k|q_1 q_2|/r^2 " },
+    { label: "Q = C·U", insert: "Q = C·U " }, { label: "I = E/(R+r)", insert: "I = E/(R + r) " }
+  ],
+  "12": [
+    { label: "ΔU = A + Q", insert: "ΔU = A + Q " }, { label: "Q = m·c·ΔT", insert: "Q = m·c·ΔT " },
+    { label: "Q_nc = λm", insert: "Q_{nc} = λm " }, { label: "p₁V₁/T₁ = p₂V₂/T₂", insert: "p_1·V_1/T_1 = p_2·V_2/T_2 " },
+    { label: "pV = nRT", insert: "pV = nRT " }, { label: "T(K) = t(°C)+273", insert: "T(K) = t(°C) + 273 " },
+    { label: "F = BIL·sinθ", insert: "F = BIL·sinθ " }, { label: "Φ = NBS·cosα", insert: "Φ = NBS·cosα " },
+    { label: "N = N₀·2^(-t/T)", insert: "N = N_0·2^(-t/T) " }
+  ]
+};
 
 const BENCHMARK_QUERIES = [
-  { query: "công thức tính tốc độ đổi km/h sang m/s", expectedId: "L7-C1-01" },
-  { query: "tần số dao động độ cao của âm thanh", expectedId: "L7-C2-01" },
-  { query: "áp suất tác dụng vuông góc diện tích bị ép", expectedId: "L8-C1-01" },
-  { query: "lực đẩy Archimedes thể tích phần chìm", expectedId: "L8-C1-02" },
-  { query: "tính động năng thế năng trọng trường", expectedId: "L9-C1-01" },
-  { query: "định luật ôm điện trở mắc song song", expectedId: "L9-C2-01" },
+  { query: "công thức tính tốc độ đổi km/h sang m/s đồ thị s-t", expectedId: "L7-C1-01" },
+  { query: "tần số dao động độ cao độ to của âm thanh", expectedId: "L7-C2-01" },
+  { query: "định luật phản xạ ánh sáng góc tới pháp tuyến gương phẳng", expectedId: "L7-C3-01" },
+  { query: "áp suất tác dụng vuông góc diện tích khối lượng riêng", expectedId: "L8-C1-01" },
+  { query: "lực đẩy Archimedes thể tích phần chìm điều kiện nổi", expectedId: "L8-C1-02" },
+  { query: "moment lực cánh tay đòn tác dụng làm quay", expectedId: "L8-C2-01" },
+  { query: "tính động năng thế năng trọng trường công suất cơ học", expectedId: "L9-C1-01" },
+  { query: "khúc xạ ánh sáng phản xạ toàn phần thấu kính hội tụ", expectedId: "L9-C2-01" },
+  { query: "định luật ôm điện trở mắc song song công suất điện", expectedId: "L9-C3-01" },
   { query: "chuyển động thẳng chậm dần đều dấu gia tốc độ dịch chuyển", expectedId: "L10-C1-01" },
   { query: "tầm bay xa chuyển động ném ngang rơi tự do", expectedId: "L10-C1-02" },
   { query: "định luật 2 newton lực ma sát trên mặt phẳng nghiêng", expectedId: "L10-C2-01" },
-  { query: "bảo toàn động lượng hệ kín va chạm ngược chiều", expectedId: "L10-C3-01" },
+  { query: "bảo toàn động lượng hệ kín va chạm ngược chiều cơ năng", expectedId: "L10-C3-01" },
   { query: "dao động điều hòa hệ thức độc lập thời gian radian", expectedId: "L11-C1-01" },
-  { query: "khoảng vân giao thoa ánh sáng bước sóng", expectedId: "L11-C2-01" },
-  { query: "định luật culong định luật ôm toàn mạch điện trở trong", expectedId: "L11-C3-01" },
-  { query: "định luật 1 nhiệt động lực học khí giãn nở nhận nhiệt", expectedId: "L12-C1-01" },
+  { query: "khoảng vân giao thoa ánh sáng bước sóng sóng dừng", expectedId: "L11-C2-01" },
+  { query: "định luật culong điện trường tụ điện điện dung", expectedId: "L11-C3-01" },
+  { query: "suất điện động định luật ôm toàn mạch điện trở trong", expectedId: "L11-C4-01" },
+  { query: "định luật 1 nhiệt động lực học khí giãn nở nóng chảy", expectedId: "L12-C1-01" },
   { query: "phương trình trạng thái khí lý tưởng đổi độ kelvin", expectedId: "L12-C2-01" },
-  { query: "định luật phóng xạ chu kì bán rã số hạt bị phân rã", expectedId: "L12-C3-01" }
+  { query: "lực từ cảm ứng từ từ thông suất điện động cảm ứng", expectedId: "L12-C3-01" },
+  { query: "định luật phóng xạ chu kì bán rã độ hụt khối năng lượng liên kết", expectedId: "L12-C4-01" }
 ];
 
 const ERROR_CATEGORIES = [
@@ -892,7 +1068,7 @@ function normalizeAndTokenize(text) {
 
 const TFIDF_INDEX = (() => {
   const docsTokens = KNOWLEDGE_BASE.map(doc =>
-    normalizeAndTokenize(`${doc.title} ${doc.title} ${doc.chapter} lớp ${doc.grade} ${doc.content} ${doc.conditions} ${doc.common_errors}`)
+    normalizeAndTokenize(`${doc.title} ${doc.title} ${doc.chapter} lớp ${doc.grade} ${doc.theory} ${doc.conditions} ${doc.common_errors}`)
   );
   const df = {};
   docsTokens.forEach(tokens => new Set(tokens).forEach(t => { df[t] = (df[t] || 0) + 1; }));
@@ -945,11 +1121,9 @@ function retrieveTopK(query, gradeFilter = "all", k = 3) {
 }
 
 /* =========================================================================
-   3. QUẢN LÝ HỒ SƠ ĐA HỌC SINH, KHỐI LỚP & CHẾ ĐỘ GIA SƯ
+   3. QUẢN LÝ TRẠNG THÁI, HỒ SƠ, LỊCH SỬ TRÒ CHUYỆN & LINK TỰ NẠP KEY
    ========================================================================= */
-const DEFAULT_PROFILES = [
-  { id: "p_default", name: "Học sinh mặc định", level: "Mức Khá" }
-];
+const DEFAULT_PROFILES = [{ id: "p_default", name: "Học sinh mặc định", level: "Mức Khá" }];
 
 let state = JSON.parse(localStorage.getItem("phys_app_state") || "{}");
 state = {
@@ -961,12 +1135,60 @@ state = {
   activeProfileId: state.activeProfileId || "p_default"
 };
 
-let chatHistory = [];
+let conversations = JSON.parse(localStorage.getItem("phys_conversations") || "[]");
+let activeConvId = null;
 let dmLogs = JSON.parse(localStorage.getItem("phys_dm_logs") || "[]");
 let stagedImage = null;
 
-function persistState() {
-  localStorage.setItem("phys_app_state", JSON.stringify(state));
+// Trạng thái tab đang chọn trong thanh gõ nhanh & Sổ tay
+let activePaletteTab = state.grade === "all" ? "common" : state.grade;
+let activeHandbookGrade = state.grade === "all" ? "10" : state.grade;
+let activeHandbookChapter = "all";
+
+function persistState() { localStorage.setItem("phys_app_state", JSON.stringify(state)); }
+function persistConversations() {
+  // Giữ tối đa 40 phiên chat gần nhất để nhẹ bộ nhớ trình duyệt
+  if (conversations.length > 40) conversations = conversations.slice(0, 40);
+  localStorage.setItem("phys_conversations", JSON.stringify(conversations));
+}
+
+function escapeHtml(str) {
+  return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function formatDateTimeVN(isoStr) {
+  const d = new Date(isoStr);
+  const pad = n => String(n).padStart(2, "0");
+  return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} · ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
+/* Kiểm tra Link tự nạp Key (#k=...) khi mở trang */
+function checkAutoImportKeyFromHash() {
+  if (window.location.hash && window.location.hash.startsWith("#k=")) {
+    try {
+      const decoded = JSON.parse(atob(decodeURIComponent(window.location.hash.slice(3))));
+      if (decoded.apiKey) {
+        state.apiKey = decoded.apiKey;
+        if (decoded.model) state.model = decoded.model;
+        persistState();
+        // Xóa hash khỏi thanh địa chỉ ngay lập tức để gọn & an toàn hơn
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
+    } catch (e) { /* bỏ qua nếu hash không hợp lệ */ }
+  }
+}
+
+function copyAutoKeyShareLink() {
+  const key = document.getElementById("cfgKey").value.trim() || state.apiKey;
+  const model = document.getElementById("cfgModel").value.trim() || state.model;
+  if (!key) { alert("Vui lòng dán Gemini API Key trước khi tạo link chia sẻ."); return; }
+  const payload = encodeURIComponent(btoa(JSON.stringify({ apiKey: key, model })));
+  const shareUrl = `${window.location.origin}${window.location.pathname}#k=${payload}`;
+  navigator.clipboard.writeText(shareUrl).then(() => {
+    alert("Đã sao chép đường dẫn tự nạp Key! Gửi riêng qua Zalo cho thành viên nhóm hoặc giảng viên bấm vào là dùng ngay.");
+  }).catch(() => {
+    prompt("Sao chép đường dẫn tự nạp Key bên dưới:", shareUrl);
+  });
 }
 
 function getActiveProfile() {
@@ -974,24 +1196,21 @@ function getActiveProfile() {
 }
 
 function syncUIState() {
-  // Status pill
   const statusEl = document.getElementById("apiStatus");
   if (state.apiKey.trim()) {
     statusEl.className = "status-badge status-ok";
     statusEl.textContent = "✅ Sẵn sàng";
   } else {
     statusEl.className = "status-badge status-warn";
-    statusEl.textContent = "✕ Chưa nhập Key";
+    statusEl.textContent = "✕ Nhập Key";
   }
 
-  // Grade buttons & header badge
   document.querySelectorAll(".grade-all-btn, .grade-btn").forEach(btn => {
     btn.classList.toggle("active", btn.dataset.grade === state.grade);
   });
   document.getElementById("headerGradeBadge").textContent =
     state.grade === "all" ? "Lớp 7–12" : `Lớp ${state.grade}`;
 
-  // Tutor mode cards & header sub
   const modeNames = {
     explain: "Hỏi đáp & Giải thích · SGK Cánh Diều",
     quiz: "Đánh giá trắc nghiệm · Luyện tập A/B/C/D",
@@ -1002,7 +1221,6 @@ function syncUIState() {
   });
   document.getElementById("headerModeSub").textContent = modeNames[state.mode] || modeNames.explain;
 
-  // Sidebar profile text
   const prof = getActiveProfile();
   document.getElementById("sidebarProfileText").textContent = `${prof.name} • ${prof.level}`;
 }
@@ -1011,6 +1229,13 @@ function selectGrade(g) {
   state.grade = g;
   persistState();
   syncUIState();
+  // Tự động đồng bộ tab gõ nhanh & sổ tay theo khối lớp vừa chọn
+  activePaletteTab = g === "all" ? "common" : g;
+  if (g !== "all") {
+    activeHandbookGrade = g;
+    activeHandbookChapter = "all";
+  }
+  renderQuickPalette();
 }
 
 function selectMode(m) {
@@ -1019,18 +1244,46 @@ function selectMode(m) {
   syncUIState();
 }
 
-function toggleSidebar() {
-  document.getElementById("sidebar").classList.toggle("collapsed");
-}
+function toggleSidebar() { document.getElementById("sidebar").classList.toggle("collapsed"); }
 
+/* =========================================================================
+   4. THANH GÕ NHANH CHIA THEO LỚP
+   ========================================================================= */
 function toggleFormulaPalette() {
   const p = document.getElementById("formulaPalette");
   const btn = document.getElementById("formulaToggleBtn");
   p.classList.toggle("open");
   btn.classList.toggle("active", p.classList.contains("open"));
+  if (p.classList.contains("open")) renderQuickPalette();
 }
 
-function insertSymbol(str) {
+function renderQuickPalette() {
+  const tabs = [
+    { key: "common", label: "Ký hiệu" },
+    { key: "7", label: "Lớp 7" }, { key: "8", label: "Lớp 8" }, { key: "9", label: "Lớp 9" },
+    { key: "10", label: "Lớp 10" }, { key: "11", label: "Lớp 11" }, { key: "12", label: "Lớp 12" }
+  ];
+  document.getElementById("paletteTabs").innerHTML = tabs.map(t =>
+    `<button class="pal-tab ${t.key === activePaletteTab ? "active" : ""}" onclick="switchPaletteTab('${t.key}')">${t.label}</button>`
+  ).join("");
+
+  const list = QUICK_PALETTE_BY_GRADE[activePaletteTab] || QUICK_PALETTE_BY_GRADE.common;
+  document.getElementById("symbolGrid").innerHTML = list.map((s, idx) =>
+    `<button class="sym-btn" onclick="insertQuickSymbol('${activePaletteTab}', ${idx})">${escapeHtml(s.label)}</button>`
+  ).join("");
+}
+
+function switchPaletteTab(key) {
+  activePaletteTab = key;
+  renderQuickPalette();
+}
+
+function insertQuickSymbol(tabKey, idx) {
+  const item = (QUICK_PALETTE_BY_GRADE[tabKey] || [])[idx];
+  if (item) insertTextIntoInput(item.insert);
+}
+
+function insertTextIntoInput(str) {
   const inp = document.getElementById("chatInput");
   const start = inp.selectionStart ?? inp.value.length;
   const end = inp.selectionEnd ?? inp.value.length;
@@ -1039,80 +1292,193 @@ function insertSymbol(str) {
   inp.selectionStart = inp.selectionEnd = start + str.length;
 }
 
-/* Profile Modal Handlers */
-function renderProfileModalFields() {
-  document.getElementById("cfgKey").value = state.apiKey;
-  document.getElementById("cfgModel").value = state.model;
-  const sel = document.getElementById("profileSelector");
-  sel.innerHTML = state.profiles.map(p =>
-    `<option value="${p.id}" ${p.id === state.activeProfileId ? "selected" : ""}>${p.name} (${p.level})</option>`
+/* =========================================================================
+   5. SỔ TAY LÝ THUYẾT & CÔNG THỨC TRỌNG TÂM THEO LỚP -> CHƯƠNG
+   ========================================================================= */
+function renderFormulaModal(selectedGrade = activeHandbookGrade) {
+  activeHandbookGrade = selectedGrade;
+  activeHandbookChapter = "all";
+  const grades = ["7", "8", "9", "10", "11", "12"];
+  document.getElementById("gradeTabs").innerHTML = grades.map(g =>
+    `<button class="tab-btn ${g === activeHandbookGrade ? "active" : ""}" onclick="renderFormulaModal('${g}')">Lớp ${g}</button>`
   ).join("");
-  const cur = getActiveProfile();
-  document.getElementById("profName").value = cur.name;
-  document.getElementById("profLevel").value = cur.level;
+
+  const chapters = [...new Set(KNOWLEDGE_BASE.filter(k => k.grade === activeHandbookGrade).map(k => k.chapter))];
+  document.getElementById("chapterPills").innerHTML =
+    `<button class="chip-btn active" data-chap="all" onclick="selectHandbookChapter('all', this)">Tất cả chương</button>` +
+    chapters.map(c => `<button class="chip-btn" data-chap="${escapeHtml(c)}" onclick="selectHandbookChapter(this.dataset.chap, this)">${escapeHtml(c)}</button>`).join("");
+
+  renderFormulaCards();
 }
 
-function loadSelectedProfile() {
-  state.activeProfileId = document.getElementById("profileSelector").value;
-  const cur = getActiveProfile();
-  document.getElementById("profName").value = cur.name;
-  document.getElementById("profLevel").value = cur.level;
+function selectHandbookChapter(chap, btn) {
+  activeHandbookChapter = chap;
+  document.querySelectorAll("#chapterPills .chip-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderFormulaCards();
 }
 
-function createNewProfile() {
-  const newId = "p_" + Date.now();
-  state.profiles.push({ id: newId, name: `Học sinh ${state.profiles.length + 1}`, level: "Mức Khá" });
-  state.activeProfileId = newId;
-  renderProfileModalFields();
-}
+function renderFormulaCards() {
+  const kw = (document.getElementById("handbookSearch")?.value || "").trim().toLowerCase();
+  let items = KNOWLEDGE_BASE.filter(k => k.grade === activeHandbookGrade);
+  if (activeHandbookChapter !== "all") items = items.filter(k => k.chapter === activeHandbookChapter);
+  if (kw) {
+    items = items.filter(k =>
+      `${k.title} ${k.chapter} ${k.theory} ${k.conditions}`.toLowerCase().includes(kw)
+    );
+  }
 
-function deleteCurrentProfile() {
-  if (state.profiles.length <= 1) {
-    alert("Cần giữ lại ít nhất 1 hồ sơ học sinh.");
+  const listEl = document.getElementById("formulaList");
+  if (!items.length) {
+    listEl.innerHTML = `<p style="font-size:13px; color:var(--muted);">Không tìm thấy mục kiến thức phù hợp.</p>`;
     return;
   }
-  state.profiles = state.profiles.filter(p => p.id !== state.activeProfileId);
-  state.activeProfileId = state.profiles[0].id;
-  renderProfileModalFields();
+
+  // Nhóm theo từng Chương
+  const grouped = {};
+  items.forEach(item => {
+    if (!grouped[item.chapter]) grouped[item.chapter] = [];
+    grouped[item.chapter].push(item);
+  });
+
+  let html = "";
+  Object.keys(grouped).forEach(chap => {
+    html += `<div class="chapter-group-title">${escapeHtml(chap)}</div>`;
+    grouped[chap].forEach(k => {
+      html += `
+        <div class="formula-card">
+          <div class="formula-card-head">
+            <h4>${escapeHtml(k.title)}</h4>
+            <span class="grade-pill">${k.id} · ${escapeHtml(k.type)}</span>
+          </div>
+          <div class="theory-text"><strong>Lý thuyết trọng tâm:</strong> ${escapeHtml(k.theory)}</div>
+          <div class="formula-box">${k.formula}</div>
+          <div class="cond"><strong>Điều kiện &amp; đơn vị:</strong> ${k.conditions}</div>
+          <div class="cond"><strong>Lỗi sai thường gặp:</strong> ${k.common_errors}</div>
+          <div class="card-actions">
+            <button class="chip-btn" onclick="insertFormulaById('${k.id}')">➕ Chèn công thức vào ô chat</button>
+            <button class="chip-btn" onclick="askTopicById('${k.id}')">💬 Hỏi AI ví dụ phần này</button>
+          </div>
+        </div>`;
+    });
+  });
+
+  listEl.innerHTML = html;
+  typesetMath(listEl);
 }
 
-function saveSettingsAndProfile() {
-  state.apiKey = document.getElementById("cfgKey").value.trim();
-  state.model = document.getElementById("cfgModel").value.trim() || "gemini-2.5-flash";
-  const cur = getActiveProfile();
-  cur.name = document.getElementById("profName").value.trim() || "Học sinh mặc định";
-  cur.level = document.getElementById("profLevel").value;
-  persistState();
-  syncUIState();
-  closeModal("settingsModal");
+function insertFormulaById(id) {
+  const item = KNOWLEDGE_BASE.find(k => k.id === id);
+  if (!item) return;
+  closeModal("formulaModal");
+  insertTextIntoInput((item.insertText || item.title) + " ");
 }
 
-async function fetchAvailableModels() {
-  const key = document.getElementById("cfgKey").value.trim() || state.apiKey;
-  const hint = document.getElementById("modelHint");
-  if (!key) { hint.textContent = "Hãy nhập API Key trước khi kiểm tra."; return; }
-  hint.textContent = "Đang kiểm tra danh sách model...";
-  try {
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`);
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error?.message || "Lỗi API Key");
-    const valid = (data.models || [])
-      .filter(m => (m.supportedGenerationMethods || []).includes("generateContent") && m.name.includes("flash"))
-      .map(m => m.name.replace("models/", ""));
-    document.getElementById("modelSuggestions").innerHTML = valid.map(m => `<option value="${m}"></option>`).join("");
-    if (valid.length) {
-      document.getElementById("cfgModel").value = valid[0];
-      hint.textContent = `Tìm thấy ${valid.length} model Flash khả dụng (đã chọn: ${valid[0]}).`;
-    } else {
-      hint.textContent = "Không thấy model Flash nào khả dụng.";
-    }
-  } catch (e) {
-    hint.textContent = "Lỗi: " + e.message;
-  }
+function askTopicById(id) {
+  const item = KNOWLEDGE_BASE.find(k => k.id === id);
+  if (!item) return;
+  closeModal("formulaModal");
+  selectGrade(item.grade);
+  document.getElementById("chatInput").value = `Giải thích rõ bản chất và cho 1 ví dụ áp dụng bài "${item.title}" (Lớp ${item.grade}).`;
+  sendMessage();
 }
 
 /* =========================================================================
-   4. MARKDOWN + BẢO VỆ LATEX
+   6. QUẢN LÝ LỊCH SỬ TRÒ CHUYỆN (GHI THEO NGÀY THÁNG GIỜ)
+   ========================================================================= */
+function renderHistorySidebar() {
+  const el = document.getElementById("historyList");
+  if (!conversations.length) {
+    el.innerHTML = `<div style="font-size:12px; color:var(--muted); padding:6px 4px;">Chưa có cuộc trò chuyện nào được lưu.</div>`;
+    return;
+  }
+  el.innerHTML = conversations.map(c => `
+    <div class="history-item ${c.id === activeConvId ? "active" : ""}" onclick="loadConversation('${c.id}')">
+      <div class="history-meta">
+        <div class="history-title">${escapeHtml(c.title)}</div>
+        <div class="history-time">🕒 ${formatDateTimeVN(c.updatedAt)} · ${c.grade === "all" ? "7–12" : "L" + c.grade}</div>
+      </div>
+      <button class="history-del" title="Xóa cuộc trò chuyện" onclick="event.stopPropagation(); deleteConversation('${c.id}')">✕</button>
+    </div>
+  `).join("");
+}
+
+function getOrCreateActiveConversation(firstUserText) {
+  let conv = conversations.find(c => c.id === activeConvId);
+  if (!conv) {
+    const now = new Date().toISOString();
+    conv = {
+      id: "conv_" + Date.now(),
+      title: (firstUserText || "Ảnh bài tập Vật lý").slice(0, 42),
+      createdAt: now,
+      updatedAt: now,
+      grade: state.grade,
+      mode: state.mode,
+      messages: [],
+      apiHistory: []
+    };
+    conversations.unshift(conv);
+    activeConvId = conv.id;
+  } else {
+    conv.updatedAt = new Date().toISOString();
+    // Đẩy cuộc trò chuyện vừa tương tác lên đầu danh sách
+    conversations = [conv, ...conversations.filter(c => c.id !== conv.id)];
+  }
+  persistConversations();
+  renderHistorySidebar();
+  return conv;
+}
+
+function loadConversation(id) {
+  const conv = conversations.find(c => c.id === id);
+  if (!conv) return;
+  activeConvId = conv.id;
+  const box = document.getElementById("chatBox");
+  box.innerHTML = "";
+  if (!conv.messages.length) {
+    showWelcomeCard();
+  } else {
+    conv.messages.forEach(m => {
+      if (m.role === "user") {
+        const imgNote = m.hasImg ? `<div style="font-size:12px; opacity:0.85; margin-bottom:4px;">🖼️ [Đã đính kèm ảnh bài tập]</div>` : "";
+        appendMessage("user", `${imgNote}<div>${escapeHtml(m.text)}</div>`);
+      } else {
+        appendMessage("bot", renderSafeMarkdown(m.rawReply), {
+          retrieved: m.retrieved || [],
+          logIndex: m.logIndex,
+          errorType: m.errorType || "Không có lỗi / Hỏi lý thuyết",
+          hasMcq: m.hasMcq
+        });
+      }
+    });
+  }
+  renderHistorySidebar();
+}
+
+function deleteConversation(id) {
+  conversations = conversations.filter(c => c.id !== id);
+  persistConversations();
+  if (activeConvId === id) startNewChat();
+  else renderHistorySidebar();
+}
+
+function clearAllHistory() {
+  if (!conversations.length) return;
+  if (confirm("Xóa toàn bộ lịch sử trò chuyện đã lưu trên trình duyệt này?")) {
+    conversations = [];
+    persistConversations();
+    startNewChat();
+  }
+}
+
+function startNewChat() {
+  activeConvId = null;
+  showWelcomeCard();
+  renderHistorySidebar();
+}
+
+/* =========================================================================
+   7. MARKDOWN + BẢO VỆ LATEX & SYSTEM PROMPT
    ========================================================================= */
 function renderSafeMarkdown(text) {
   const mathStore = [];
@@ -1133,15 +1499,12 @@ function typesetMath(el) {
   }
 }
 
-/* =========================================================================
-   5. SYSTEM PROMPT THEO 3 CHẾ ĐỘ GIA SƯ + RÀNG BUỘC SGK CÁNH DIỀU
-   ========================================================================= */
 function buildSystemPrompt(retrievedChunks) {
   const contextText = retrievedChunks.map((item, i) =>
     `[${i + 1}] (${item.doc.id} | Lớp ${item.doc.grade} - ${item.doc.chapter} | Cosine=${item.score.toFixed(3)}):
     - Tiêu đề: ${item.doc.title}
+    - Lý thuyết: ${item.doc.theory}
     - Công thức chuẩn: ${item.doc.formula}
-    - Kiến thức: ${item.doc.content}
     - Điều kiện áp dụng: ${item.doc.conditions}
     - Lỗi học sinh thường gặp: ${item.doc.common_errors}`
   ).join("\n\n");
@@ -1158,19 +1521,19 @@ function buildSystemPrompt(retrievedChunks) {
   **Bước 3 — Gợi mở tự sửa:** Đặt 1 câu hỏi gợi mở nhỏ để học sinh tự tính lại; KHÔNG giải trọn gói ngay từ lượt đầu.`;
   } else if (state.mode === "quiz") {
     modeInstruction = `CHẾ ĐỘ ĐÁNH GIÁ TRẮC NGHIỆM:
-- Nếu học sinh yêu cầu luyện tập hoặc vừa trả lời xong câu trước, hãy ra 1 câu hỏi trắc nghiệm 4 lựa chọn (A., B., C., D.) bám sát SGK Cánh Diều ${gradeNote}, kèm dòng ẩn [HAS_MCQ] ở cuối để hiện nút chọn nhanh; CHƯA lộ đáp án ngay.
-- Nếu học sinh vừa chọn A/B/C/D, hãy nhận xét đúng/sai, giải thích ngắn gọn và hỏi xem có muốn làm câu tiếp theo không.`;
+- Nếu học sinh yêu cầu luyện tập hoặc vừa làm xong câu trước, hãy ra 1 câu hỏi trắc nghiệm 4 lựa chọn (A., B., C., D.) bám sát SGK Cánh Diều ${gradeNote}, kèm dòng ẩn [HAS_MCQ] ở cuối để hiện nút chọn nhanh; CHƯA lộ đáp án ngay.
+- Nếu học sinh vừa chọn A/B/C/D, nhận xét đúng/sai, giải thích ngắn gọn và hỏi có muốn làm câu tiếp theo không.`;
   } else {
     modeInstruction = `CHẾ ĐỘ HỎI ĐÁP & GIẢI THÍCH:
-- Giải thích rõ ràng khái niệm, công thức, đơn vị SI, điều kiện áp dụng và phương pháp giải theo đúng trình độ ${prof.level} của học sinh.`;
+- Giải thích mạch lạc khái niệm, công thức, đơn vị SI, điều kiện áp dụng và phương pháp giải phù hợp trình độ ${prof.level}.`;
   }
 
   return `Bạn là Gia sư AI Vật lý chuyên biệt cho Chương trình GDPT 2018 (bộ sách Cánh Diều, ${gradeNote}).
-Hồ sơ học sinh hiện tại: ${prof.name} (${prof.level}). Điều chỉnh độ sâu giải thích phù hợp với ${prof.level}.
+Hồ sơ học sinh hiện tại: ${prof.name} (${prof.level}).
 
 KỸ THUẬT RÀNG BUỘC TÀI LIỆU (hệ thống Ethel):
 - Chỉ sử dụng kiến thức, ký hiệu và quy ước của SGK Vật lý Cánh Diều (độ dịch chuyển $d$, công suất $\\mathcal{P}$, định luật I NĐLH $\\Delta U = A + Q$ với nhận > 0).
-- Nếu câu hỏi không liên quan Vật lý/KHTN, từ chối lịch sự và hướng học sinh quay lại nội dung Vật lý.
+- Nếu câu hỏi không liên quan Vật lý/KHTN, từ chối lịch sự và dẫn học sinh quay lại bài học Vật lý.
 
 ${modeInstruction}
 
@@ -1183,7 +1546,7 @@ ${contextText}`;
 }
 
 /* =========================================================================
-   6. GỬI & HIỂN THỊ HỘI THOẠI
+   8. GỬI & HIỂN THỊ TIN NHẮN
    ========================================================================= */
 function showWelcomeCard() {
   const box = document.getElementById("chatBox");
@@ -1193,20 +1556,15 @@ function showWelcomeCard() {
         <div class="welcome-icon">📖</div>
         <div>
           <h3>Hướng dẫn sử dụng</h3>
-          <p>Gia sư AI học tập &amp; đánh giá kiến thức Vật lý SGK Cánh Diều</p>
+          <p>Gia sư AI học tập &amp; đánh giá kiến thức Vật lý SGK Cánh Diều (Lớp 7–12)</p>
         </div>
       </div>
       <ul>
-        <li>Chọn <strong>Khối lớp (7–12)</strong> và <strong>Chế độ gia sư</strong> ở thanh bên trái theo nhu cầu học tập.</li>
-        <li>Bấm biểu tượng <strong>Máy ảnh (📷)</strong> để chụp trực tiếp đề bài trong sách, bấm <strong>Ảnh (🖼️)</strong> để chọn hình, hoặc bấm <strong>Σ Công thức</strong> để chèn nhanh ký hiệu.</li>
-        <li>Bấm <strong>⚙️ Hồ sơ</strong> góc trên bên phải để nhập <strong>Gemini API Key</strong> và chuyển đổi hồ sơ từng học sinh; bấm <strong>📊 KPDL</strong> để xem thống kê và xuất dữ liệu CSV.</li>
+        <li>Chọn <strong>Khối lớp</strong> và <strong>Chế độ gia sư</strong> ở thanh bên trái; các phiên hỏi đáp tự động lưu theo ngày giờ tại mục <strong>Lịch sử trò chuyện</strong>.</li>
+        <li>Bấm <strong>Σ Gõ nhanh</strong> để chèn công thức theo từng lớp, hoặc bấm <strong>📖 Sổ tay</strong> để ôn lý thuyết và công thức trọng tâm của từng chương.</li>
+        <li>Bấm <strong>📷 Máy ảnh</strong> / <strong>🖼️ Ảnh</strong> (hoặc dán <code>Ctrl+V</code>) để gửi ảnh đề bài; bấm <strong>⚙️ Hồ sơ</strong> để nhập API Key 1 lần duy nhất.</li>
       </ul>
     </div>`;
-}
-
-function startNewChat() {
-  chatHistory = [];
-  showWelcomeCard();
 }
 
 function appendMessage(role, contentHtml, meta = null) {
@@ -1226,25 +1584,27 @@ function appendMessage(role, contentHtml, meta = null) {
     }
 
     let toolsHtml = "";
-    if (meta && meta.logIndex !== undefined) {
+    if (meta && meta.retrieved && meta.retrieved.length) {
       const ragList = meta.retrieved.map(r =>
         `<div class="rag-item">
-          <strong>${r.doc.id}</strong> (Lớp ${r.doc.grade} · ${r.doc.chapter}) — ${r.doc.title}
-          <span class="score-tag">Cosine: ${r.score.toFixed(3)}</span>
+          <strong>${r.doc.id}</strong> (Lớp ${r.doc.grade} · ${escapeHtml(r.doc.chapter)}) — ${escapeHtml(r.doc.title)}
+          <span class="score-tag">Cosine: ${Number(r.score || 0).toFixed(3)}</span>
         </div>`
       ).join("");
 
       const errOptions = ERROR_CATEGORIES.map(c =>
-        `<option value="${c}" ${c === meta.errorType ? "selected" : ""}>${c}</option>`
+        `<option value="${escapeHtml(c)}" ${c === meta.errorType ? "selected" : ""}>${escapeHtml(c)}</option>`
       ).join("");
 
+      const hasLog = meta.logIndex !== undefined && dmLogs[meta.logIndex];
       toolsHtml = `
         <div class="bot-tools">
-          <button class="chip-btn" onclick="toggleSubPanel('${msgId}_rag', this)">🔍 Nguồn RAG (${meta.retrieved[0]?.score.toFixed(2) || "0.00"})</button>
-          <button class="chip-btn" onclick="toggleSubPanel('${msgId}_rubric', this)">⭐ Đánh giá Rubric &amp; Nhãn lỗi</button>
-          <span style="color:var(--muted); margin-left:auto;">Nhãn: <strong id="${msgId}_errLabel">${meta.errorType}</strong></span>
+          <button class="chip-btn" onclick="toggleSubPanel('${msgId}_rag', this)">🔍 Nguồn RAG (${Number(meta.retrieved[0]?.score || 0).toFixed(2)})</button>
+          ${hasLog ? `<button class="chip-btn" onclick="toggleSubPanel('${msgId}_rubric', this)">⭐ Rubric &amp; Nhãn lỗi</button>` : ""}
+          <span style="color:var(--muted); margin-left:auto;">Nhãn: <strong id="${msgId}_errLabel">${escapeHtml(meta.errorType)}</strong></span>
         </div>
         <div id="${msgId}_rag" class="sub-panel">${ragList}</div>
+        ${hasLog ? `
         <div id="${msgId}_rubric" class="sub-panel">
           <div class="rubric-grid">
             <div><label>1. Chính xác Vật lý (1–5)</label><select id="${msgId}_r1">${[5,4,3,2,1].map(n => `<option value="${n}">${n} điểm</option>`).join("")}</select></div>
@@ -1254,7 +1614,7 @@ function appendMessage(role, contentHtml, meta = null) {
           </div>
           <button class="btn btn-primary" style="padding:5px 10px; font-size:12px;" onclick="saveRubric(${meta.logIndex}, '${msgId}')">💾 Lưu vào Log KPDL</button>
           <span id="${msgId}_saved" style="color:#059669; font-size:12px; margin-left:8px;"></span>
-        </div>`;
+        </div>` : ""}`;
     }
 
     wrap.innerHTML = `
@@ -1303,16 +1663,25 @@ async function sendMessage() {
     return;
   }
 
+  // Xóa thẻ hướng dẫn ban đầu khi bắt đầu chat
+  const welcome = document.querySelector("#chatBox .welcome-card");
+  if (welcome) welcome.remove();
+
   const sendBtn = document.getElementById("sendBtn");
   sendBtn.disabled = true;
 
+  const conv = getOrCreateActiveConversation(text);
+  const currentImg = stagedImage;
+
   let userHtml = "";
-  if (stagedImage) userHtml += `<img class="preview-img" src="${stagedImage.dataUrl}" alt="Ảnh bài tập" />`;
-  userHtml += `<div>${text ? text.replace(/</g, "&lt;") : "<em>[Đã gửi ảnh bài tập]</em>"}</div>`;
+  if (currentImg) userHtml += `<img class="preview-img" src="${currentImg.dataUrl}" alt="Ảnh bài tập" />`;
+  userHtml += `<div>${text ? escapeHtml(text) : "<em>[Đã gửi ảnh bài tập]</em>"}</div>`;
   appendMessage("user", userHtml);
 
+  conv.messages.push({ role: "user", text: text || "[Đã gửi ảnh bài tập]", hasImg: !!currentImg });
+  persistConversations();
+
   const queryForRag = text || "phân tích bài tập vật lý trong ảnh";
-  const currentImg = stagedImage;
   input.value = "";
   clearImage();
 
@@ -1323,7 +1692,7 @@ async function sendMessage() {
   const userParts = [];
   if (text) userParts.push({ text });
   if (currentImg) userParts.push({ inline_data: { mime_type: currentImg.mimeType, data: currentImg.base64 } });
-  const contents = [...chatHistory.slice(-6), { role: "user", parts: userParts }];
+  const contents = [...conv.apiHistory.slice(-6), { role: "user", parts: userParts }];
 
   try {
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(state.model)}:generateContent?key=${encodeURIComponent(state.apiKey)}`;
@@ -1353,9 +1722,6 @@ async function sendMessage() {
       rawReply = rawReply.replace(/\[LOAI_LOI:\s*[^\]]+\]/gi, "").trim();
     }
 
-    chatHistory.push({ role: "user", parts: [{ text: text || "[Ảnh bài tập]" }] });
-    chatHistory.push({ role: "model", parts: [{ text: rawReply }] });
-
     const prof = getActiveProfile();
     const logIndex = dmLogs.push({
       timestamp: new Date().toISOString(),
@@ -1371,19 +1737,99 @@ async function sendMessage() {
     }) - 1;
     localStorage.setItem("phys_dm_logs", JSON.stringify(dmLogs));
 
+    // Lưu gọn thông tin phản hồi vào lịch sử cuộc trò chuyện
+    const compactRetrieved = retrieved.map(r => ({
+      doc: { id: r.doc.id, grade: r.doc.grade, chapter: r.doc.chapter, title: r.doc.title },
+      score: r.score
+    }));
+    conv.messages.push({ role: "bot", rawReply, retrieved: compactRetrieved, logIndex, errorType: detectedError, hasMcq });
+    conv.apiHistory.push({ role: "user", parts: [{ text: text || "[Ảnh bài tập]" }] });
+    conv.apiHistory.push({ role: "model", parts: [{ text: rawReply }] });
+    conv.updatedAt = new Date().toISOString();
+    persistConversations();
+    renderHistorySidebar();
+
     loadingEl.remove();
-    appendMessage("bot", renderSafeMarkdown(rawReply), { retrieved, logIndex, errorType: detectedError, hasMcq });
+    appendMessage("bot", renderSafeMarkdown(rawReply), { retrieved: compactRetrieved, logIndex, errorType: detectedError, hasMcq });
   } catch (err) {
     loadingEl.remove();
-    appendMessage("bot", `<span style="color:#dc2626;">❌ Lỗi gọi Gemini API: ${err.message}. Hãy mở <strong>⚙️ Hồ sơ</strong> để kiểm tra API Key hoặc bấm <strong>Kiểm tra model</strong>.</span>`);
+    appendMessage("bot", `<span style="color:#dc2626;">❌ Lỗi gọi Gemini API: ${escapeHtml(err.message)}. Hãy mở <strong>⚙️ Hồ sơ</strong> để kiểm tra API Key hoặc bấm <strong>Kiểm tra model</strong>.</span>`);
   } finally {
     sendBtn.disabled = false;
   }
 }
 
 /* =========================================================================
-   7. XỬ LÝ ẢNH (CHỤP / CHỌN / DÁN CTRL+V) & CÔNG CỤ KPDL
+   9. HỒ SƠ, ẢNH & CÔNG CỤ KHAI PHÁ DỮ LIỆU
    ========================================================================= */
+function renderProfileModalFields() {
+  document.getElementById("cfgKey").value = state.apiKey;
+  document.getElementById("cfgModel").value = state.model;
+  const sel = document.getElementById("profileSelector");
+  sel.innerHTML = state.profiles.map(p =>
+    `<option value="${p.id}" ${p.id === state.activeProfileId ? "selected" : ""}>${escapeHtml(p.name)} (${escapeHtml(p.level)})</option>`
+  ).join("");
+  const cur = getActiveProfile();
+  document.getElementById("profName").value = cur.name;
+  document.getElementById("profLevel").value = cur.level;
+}
+
+function loadSelectedProfile() {
+  state.activeProfileId = document.getElementById("profileSelector").value;
+  const cur = getActiveProfile();
+  document.getElementById("profName").value = cur.name;
+  document.getElementById("profLevel").value = cur.level;
+}
+
+function createNewProfile() {
+  const newId = "p_" + Date.now();
+  state.profiles.push({ id: newId, name: `Học sinh ${state.profiles.length + 1}`, level: "Mức Khá" });
+  state.activeProfileId = newId;
+  renderProfileModalFields();
+}
+
+function deleteCurrentProfile() {
+  if (state.profiles.length <= 1) { alert("Cần giữ lại ít nhất 1 hồ sơ học sinh."); return; }
+  state.profiles = state.profiles.filter(p => p.id !== state.activeProfileId);
+  state.activeProfileId = state.profiles[0].id;
+  renderProfileModalFields();
+}
+
+function saveSettingsAndProfile() {
+  state.apiKey = document.getElementById("cfgKey").value.trim();
+  state.model = document.getElementById("cfgModel").value.trim() || "gemini-2.5-flash";
+  const cur = getActiveProfile();
+  cur.name = document.getElementById("profName").value.trim() || "Học sinh mặc định";
+  cur.level = document.getElementById("profLevel").value;
+  persistState();
+  syncUIState();
+  closeModal("settingsModal");
+}
+
+async function fetchAvailableModels() {
+  const key = document.getElementById("cfgKey").value.trim() || state.apiKey;
+  const hint = document.getElementById("modelHint");
+  if (!key) { hint.textContent = "Hãy nhập API Key trước khi kiểm tra."; return; }
+  hint.textContent = "Đang kiểm tra danh sách model...";
+  try {
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`);
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error?.message || "Lỗi API Key");
+    const valid = (data.models || [])
+      .filter(m => (m.supportedGenerationMethods || []).includes("generateContent") && m.name.includes("flash"))
+      .map(m => m.name.replace("models/", ""));
+    document.getElementById("modelSuggestions").innerHTML = valid.map(m => `<option value="${m}"></option>`).join("");
+    if (valid.length) {
+      document.getElementById("cfgModel").value = valid[0];
+      hint.textContent = `Tìm thấy ${valid.length} model Flash khả dụng (đã chọn: ${valid[0]}).`;
+    } else {
+      hint.textContent = "Không thấy model Flash nào khả dụng.";
+    }
+  } catch (e) {
+    hint.textContent = "Lỗi: " + e.message;
+  }
+}
+
 function processImageFile(file) {
   if (!file) return;
   const reader = new FileReader();
@@ -1396,38 +1842,16 @@ function processImageFile(file) {
   };
   reader.readAsDataURL(file);
 }
-
 function handleImageUpload(e) { processImageFile(e.target.files[0]); }
-
 document.addEventListener("paste", e => {
   const item = Array.from(e.clipboardData?.items || []).find(i => i.type.startsWith("image/"));
   if (item) processImageFile(item.getAsFile());
 });
-
 function clearImage() {
   stagedImage = null;
   document.getElementById("cameraInput").value = "";
   document.getElementById("galleryInput").value = "";
   document.getElementById("imgStaging").style.display = "none";
-}
-
-function renderFormulaModal(selectedGrade = "10") {
-  const grades = ["7", "8", "9", "10", "11", "12"];
-  document.getElementById("gradeTabs").innerHTML = grades.map(g =>
-    `<button class="tab-btn ${g === selectedGrade ? "active" : ""}" onclick="renderFormulaModal('${g}')">Lớp ${g}</button>`
-  ).join("");
-
-  const list = document.getElementById("formulaList");
-  list.innerHTML = KNOWLEDGE_BASE.filter(k => k.grade === selectedGrade).map(k => `
-    <div class="formula-card">
-      <h4>${k.title} <span class="grade-pill">${k.id}</span></h4>
-      <div class="meta">Chương: ${k.chapter} · Loại: ${k.type}</div>
-      <div>${k.formula}</div>
-      <div class="cond"><strong>Điều kiện:</strong> ${k.conditions}</div>
-      <div class="cond"><strong>Lỗi hay gặp:</strong> ${k.common_errors}</div>
-    </div>
-  `).join("");
-  typesetMath(list);
 }
 
 function renderDataMiningModal() {
@@ -1466,14 +1890,15 @@ function renderDataMiningModal() {
     wrap.innerHTML = `<p style="font-size:12.5px; color:var(--muted);">Chưa có bản ghi nào.</p>`;
   } else {
     wrap.innerHTML = `<table class="eval-table">
-      <thead><tr><th>Hồ sơ</th><th>Câu hỏi / Bài làm</th><th>Top-1 RAG</th><th>Cosine</th><th>Nhãn lỗi sai</th><th>Rubric</th></tr></thead>
+      <thead><tr><th>Thời gian</th><th>Hồ sơ</th><th>Câu hỏi / Bài làm</th><th>Top-1 RAG</th><th>Cosine</th><th>Nhãn lỗi sai</th><th>Rubric</th></tr></thead>
       <tbody>${dmLogs.slice().reverse().map(l => `
         <tr>
-          <td>${(l.student_profile || "").split(" (")[0]}</td>
-          <td>${l.query.slice(0, 50).replace(/</g, "&lt;")}</td>
+          <td>${formatDateTimeVN(l.timestamp)}</td>
+          <td>${escapeHtml((l.student_profile || "").split(" (")[0])}</td>
+          <td>${escapeHtml(l.query.slice(0, 45))}</td>
           <td>${l.top1_id}</td>
           <td>${l.top1_cosine}</td>
-          <td>${l.error_type}</td>
+          <td>${escapeHtml(l.error_type)}</td>
           <td>${l.r_accuracy ? `${l.r_accuracy}/${l.r_curriculum}/${l.r_pedagogy}` : "—"}</td>
         </tr>`).join("")}
       </tbody></table>`;
@@ -1489,7 +1914,7 @@ function runIRBenchmark() {
     if (rank > 0) { hitAt3 += 1; mrrSum += 1 / rank; }
     return `<tr>
       <td>${i + 1}</td>
-      <td>${item.query}</td>
+      <td>${escapeHtml(item.query)}</td>
       <td><strong>${item.expectedId}</strong></td>
       <td>${ids.join(", ")}</td>
       <td style="color:${rank > 0 ? "#059669" : "#dc2626"}; font-weight:600;">${rank > 0 ? `Top ${rank}` : "Trượt"}</td>
@@ -1519,7 +1944,7 @@ function exportLogsCSV() {
 }
 
 function exportDatasetJSON() {
-  downloadBlob(JSON.stringify(KNOWLEDGE_BASE, null, 2), "kho_kien_thuc_canh_dieu.json", "application/json");
+  downloadBlob(JSON.stringify(KNOWLEDGE_BASE, null, 2), "so_tay_ly_thuyet_cong_thuc_canh_dieu.json", "application/json");
 }
 
 function downloadBlob(content, filename, mime) {
@@ -1546,21 +1971,23 @@ function switchDmTab(name, btn) {
 
 function openModal(id) {
   if (id === "settingsModal") renderProfileModalFields();
-  else if (id === "formulaModal") renderFormulaModal(state.grade === "all" ? "10" : state.grade);
-  else if (id === "dmModal") renderDataMiningModal();
+  else if (id === "formulaModal") {
+    document.getElementById("handbookSearch").value = "";
+    renderFormulaModal(state.grade === "all" ? activeHandbookGrade : state.grade);
+  } else if (id === "dmModal") renderDataMiningModal();
   document.getElementById(id).classList.add("open");
 }
 
 function closeModal(id) { document.getElementById(id).classList.remove("open"); }
 function toggleTheme() { document.body.classList.toggle("dark"); }
 
-/* Khởi chạy */
-document.getElementById("symbolGrid").innerHTML = QUICK_SYMBOLS.map(s =>
-  `<button class="sym-btn" onclick="insertSymbol('${s.insert.replace(/\\/g, "\\\\")}')">${s.label}</button>`
-).join("");
-
+/* KHỞI CHẠY ỨNG DỤNG */
+checkAutoImportKeyFromHash();
 syncUIState();
+renderQuickPalette();
+renderHistorySidebar();
 showWelcomeCard();
+window.addEventListener("load", () => typesetMath(document.body));
 </script>
 </body>
 </html>
