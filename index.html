@@ -2471,19 +2471,19 @@
   - Khi lập bảng so sánh, dùng bảng Markdown chuẩn (có dòng phân cách |---|---|).
 
   QUY TẮC THIẾT KẾ BỘ THÍ NGHIỆM & VẼ HÌNH MINH HỌA (CHUẨN SGK CÁNH DIỀU):
-  1. KHI HỌC SINH YÊU CẦU THIẾT KẾ THÍ NGHIỆM HOẶC VẼ SƠ ĐỒ BỐ TRÍ DỤNG CỤ:
-    - Trình bày đủ 4 mục gọn gàng: (1) Mục đích & Cơ sở lý thuyết, (2) Bảng dụng cụ thí nghiệm, (3) Hình vẽ bố trí thí nghiệm trực quan (SVG), (4) Các bước tiến hành & Lưu ý giảm sai số.
-    - BẮT BUỘC dùng thẻ <svg viewBox="0 0 540 320" width="540" height="320" xmlns="http://www.w3.org/2000/svg">...</svg> (xuất trực tiếp, KHÔNG bọc trong ```svg```).
-    - Khai báo sẵn <defs> ở đầu thẻ <svg> gồm:
-      + Mũi tên vectơ lực/tia sáng: <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/></marker>
-      + Mũi tên trục/kích thước: <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/></marker>
-      + Nền tường/giá đỡ gạch chéo: <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.5"/></pattern>
-    - Quy chuẩn màu sắc & nét vẽ: Giá đỡ/khung thí nghiệm tô #475569; vật nặng/lò xo/chất lỏng tô màu phân biệt (#dbeafe, #fef3c7, #e2e8f0); vectơ lực dùng stroke="#dc2626" hoặc "#2563eb" kèm marker-end="url(#arr)"; đường gióng/pháp tuyến/quỹ đạo dùng stroke-dasharray="5,4"; nhãn chú thích rõ ràng bằng <text font-family="Arial, sans-serif" font-size="13" fill="#0f172a"> (không dùng LaTeX hay thẻ <style> bên trong SVG).
+1. KHI HỌC SINH YÊU CẦU THIẾT KẾ THÍ NGHIỆM HOẶC VẼ SƠ ĐỒ BỐ TRÍ DỤNG CỤ:
+   - Trình bày đủ 4 mục gọn gàng: (1) Mục đích & Cơ sở lý thuyết, (2) Bảng dụng cụ thí nghiệm, (3) Hình vẽ bố trí thí nghiệm trực quan (SVG), (4) Các bước tiến hành & Lưu ý giảm sai số.
+   - BẮT BUỘC dùng thẻ <svg viewBox="0 0 540 320" width="540" height="320" xmlns="http://www.w3.org/2000/svg">...</svg> (xuất trực tiếp, KHÔNG bọc trong khối mã markdown).
+   - Khai báo sẵn <defs> ở đầu thẻ <svg> gồm:
+     + Mũi tên vectơ lực/tia sáng: <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/></marker>
+     + Mũi tên trục/kích thước: <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/></marker>
+     + Nền tường/giá đỡ gạch chéo: <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.5"/></pattern>
+   - Quy chuẩn màu sắc & nét vẽ: Giá đỡ/khung thí nghiệm tô #475569; vật nặng/lò xo/chất lỏng tô màu phân biệt (#dbeafe, #fef3c7, #e2e8f0); vectơ lực dùng stroke="#dc2626" hoặc "#2563eb" kèm marker-end="url(#arr)"; đường gióng/pháp tuyến/quỹ đạo dùng stroke-dasharray="5,4"; nhãn chú thích rõ ràng bằng <text font-family="Arial, sans-serif" font-size="13" fill="#0f172a"> (không dùng LaTeX hay thẻ <style> bên trong SVG).
 
-  2. KHI CẦN DỰNG HÌNH TƯƠNG TÁC GEOGEBRA (```geogebra ... ```):
-    - Chỉ dùng cho hình học vectơ, mặt phẳng nghiêng, quỹ đạo ném, tia sáng thấu kính.
-    - CHỈ dùng các lệnh cơ bản: A = (x, y), Segment(A, B), Line(A, B), Ray(A, B), Circle(O, r), Polygon(A, B, C), Vector(O, (dx, dy)), SetColor(obj, r, g, b), SetCaption(obj, "nhan"), ShowLabel(obj, true), SetLineThickness(obj, 5), SetLineStyle(obj, 1).
-    - TUYỆT ĐỐI CẤM dùng Point(A) với A là điểm, CẤM Rename(), CẤM chú thích // hay # trong khối lệnh.
+2. KHI CẦN DỰNG HÌNH TƯƠNG TÁC GEOGEBRA (\`\`\`geogebra ... \`\`\`):
+   - Chỉ dùng cho hình học vectơ, mặt phẳng nghiêng, quỹ đạo ném, tia sáng thấu kính.
+   - CHỈ dùng các lệnh cơ bản: A = (x, y), Segment(A, B), Line(A, B), Ray(A, B), Circle(O, r), Polygon(A, B, C), Vector(O, (dx, dy)), SetColor(obj, r, g, b), SetCaption(obj, "nhan"), ShowLabel(obj, true), SetLineThickness(obj, 5), SetLineStyle(obj, 1).
+   - TUYỆT ĐỐI CẤM dùng Point(A) với A là điểm, CẤM Rename(), CẤM chú thích // hay # trong khối lệnh.
 
   Ở dòng cuối cùng, luôn ghi nhãn phân loại phục vụ Khai phá dữ liệu:
   [LOAI_LOI: <chọn 1 nhãn: Không có lỗi / Hỏi lý thuyết | Quên đổi đơn vị | Nhầm dấu vectơ / Quy ước dấu | Sai điều kiện áp dụng công thức | Nhầm công thức | Hổng khái niệm bản chất>]
