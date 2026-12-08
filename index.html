@@ -618,7 +618,7 @@
     <main id="chatBox"></main>
 
     <div class="composer-wrap">
-      <!-- BẢNG GÕ NHANH CÔNG THỨC CHIA THEO LỚP (ĐÃ GỠ NÚT SỔ TAY BỊ LẶP) -->
+      <!-- BẢNG GÕ NHANH CÔNG THỨC CHIA THEO LỚP -->
       <div id="formulaPalette" class="formula-palette">
         <div class="palette-top">
           <div class="palette-tabs" id="paletteTabs"></div>
@@ -650,7 +650,7 @@
   </div>
 </div>
 
-<!-- MODAL 1: HỒ SƠ HỌC SINH & API KEY (ĐÃ ẨN PHẦN CHỌN MODEL KỸ THUẬT) -->
+<!-- MODAL 1: HỒ SƠ HỌC SINH & API KEY -->
 <div id="settingsModal" class="modal-backdrop">
   <div class="modal" style="max-width:540px;">
     <div class="modal-header">
@@ -711,13 +711,12 @@
       <button class="tool-icon" onclick="closeModal('formulaModal')">✕</button>
     </div>
     <div class="modal-body">
-      <!-- 2 CHẾ ĐỘ CHÍNH TRONG SỔ TAY -->
       <div class="tabs">
         <button id="hbTabPersonal" class="tab-btn active" onclick="switchHandbookView('personal')">📌 Sổ tay của tôi (Phần cần ôn)</button>
         <button id="hbTabLibrary" class="tab-btn" onclick="switchHandbookView('library')">📚 Kho Lý thuyết &amp; Công thức (7–12)</button>
       </div>
 
-      <!-- VIEW 1: SỔ TAY CÁ NHÂN CỦA HỌC SINH ĐANG CHỌN -->
+      <!-- VIEW 1: SỔ TAY CÁ NHÂN -->
       <div id="hb-personal" class="tab-pane active">
         <div class="personal-banner">
           <div style="font-size:13px;">
@@ -1175,9 +1174,11 @@ let normalizedProfiles = (Array.isArray(rawState.profiles) && rawState.profiles.
   customNotes: Array.isArray(p.customNotes) ? p.customNotes : []
 }));
 
+const isUnsupportedModel = (name) => !name || /tts|audio|image|live|embed|veo|imagen|robotics/i.test(name);
+
 let state = {
   apiKey: rawState.apiKey || "",
-  model: rawState.model || "gemini-2.5-flash",
+  model: isUnsupportedModel(rawState.model) ? "gemini-2.5-flash" : rawState.model,
   grade: rawState.grade || "all",
   mode: rawState.mode || "explain",
   profiles: normalizedProfiles,
@@ -1188,7 +1189,8 @@ let conversations = JSON.parse(localStorage.getItem("phys_conversations") || "[]
 let activeConvId = null;
 let dmLogs = JSON.parse(localStorage.getItem("phys_dm_logs") || "[]");
 let stagedImage = null;
-const botReplyCache = {}; // Lưu tạm nội dung trả lời để bấm lưu vào Sổ tay cá nhân
+let isSending = false;
+const botReplyCache = {};
 
 let activePaletteTab = state.grade === "all" ? "common" : state.grade;
 let activeHandbookView = "personal";
@@ -1237,18 +1239,6 @@ function copyAutoKeyShareLink() {
   });
 }
 
-function copyAutoKeyShareLink() {
-  const key = document.getElementById("cfgKey").value.trim() || state.apiKey;
-  if (!key) { alert("Vui lòng dán Gemini API Key trước khi tạo link chia sẻ."); return; }
-  const payload = encodeURIComponent(btoa(JSON.stringify({ apiKey: key, model: state.model })));
-  const shareUrl = `${window.location.origin}${window.location.pathname}#k=${payload}`;
-  navigator.clipboard.writeText(shareUrl).then(() => {
-    alert("Đã sao chép link tự nạp Key! Gửi riêng qua Zalo cho thành viên nhóm hoặc giảng viên bấm vào là dùng ngay.");
-  }).catch(() => {
-    prompt("Sao chép link tự nạp Key bên dưới:", shareUrl);
-  });
-}
-
 function getActiveProfile() {
   return state.profiles.find(p => p.id === state.activeProfileId) || state.profiles[0];
 }
@@ -1282,7 +1272,6 @@ function syncUIState() {
   const prof = getActiveProfile();
   document.getElementById("sidebarProfileText").textContent = `${prof.name} • ${prof.level}`;
 
-  // Cập nhật số lượng mục cá nhân đã lưu lên nút Sổ tay ngoài màn hình chính
   const totalSaved = (prof.savedIds?.length || 0) + (prof.customNotes?.length || 0);
   document.getElementById("headerHandbookBtn").textContent = totalSaved > 0 ? `📖 Sổ tay (${totalSaved})` : "📖 Sổ tay";
 }
@@ -1706,7 +1695,7 @@ function startNewChat() {
 }
 
 /* =========================================================================
-   7. MARKDOWN + BẢO VỆ LATEX, SYSTEM PROMPT & GỌI GEMINI TỰ DÒ MODEL NGẦM
+   7. MARKDOWN + BẢO VỆ LATEX, SYSTEM PROMPT & GỌI GEMINI CÓ TIMEOUT + FALLBACK
    ========================================================================= */
 function renderSafeMarkdown(text) {
   const mathStore = [];
@@ -1730,11 +1719,11 @@ function typesetMath(el) {
 function buildSystemPrompt(retrievedChunks) {
   const contextText = retrievedChunks.map((item, i) =>
     `[${i + 1}] (${item.doc.id} | Lớp ${item.doc.grade} - ${item.doc.chapter} | Cosine=${item.score.toFixed(3)}):
-    - Tiêu đề: ${item.doc.title}
-    - Lý thuyết: ${item.doc.theory}
-    - Công thức chuẩn: ${item.doc.formula}
-    - Điều kiện áp dụng: ${item.doc.conditions}
-    - Lỗi học sinh thường gặp: ${item.doc.common_errors}`
+- Tiêu đề: ${item.doc.title}
+- Lý thuyết: ${item.doc.theory}
+- Công thức chuẩn: ${item.doc.formula}
+- Điều kiện áp dụng: ${item.doc.conditions}
+- Lỗi học sinh thường gặp: ${item.doc.common_errors}`
   ).join("\n\n");
 
   const prof = getActiveProfile();
@@ -1779,26 +1768,52 @@ NGỮ CẢNH TRUY XUẤT TF-IDF + COSINE SIMILARITY:
 ${contextText}`;
 }
 
-async function callGeminiWithAutoFallback(systemPrompt, contents) {
-  const isBadModel = (name) => !name || /tts|audio|image|live|embed|veo|imagen|robotics/i.test(name);
+async function fetchWithTimeout(url, options = {}, timeoutMs = 15000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, { ...options, signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function callGeminiWithAutoFallback(systemPrompt, contents, onStatus) {
   const defaultCandidates = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash", "gemini-2.0-flash-lite"];
   const candidates = [];
-  if (!isBadModel(state.model)) candidates.push(state.model);
+  if (!isUnsupportedModel(state.model)) candidates.push(state.model);
   defaultCandidates.forEach(m => { if (!candidates.includes(m)) candidates.push(m); });
 
-  const tryCall = async (modelName) => {
+  const tryCall = async (modelName, disableThinking = true) => {
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(state.apiKey)}`;
-    const res = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        system_instruction: { parts: [{ text: systemPrompt }] },
-        contents,
-        generationConfig: { temperature: 0.35 }
-      })
-    });
-    const data = await res.json();
-    return { ok: res.ok, status: res.status, data };
+    const genCfg = { temperature: 0.35 };
+    // Giảm thời gian chờ suy nghĩ ngầm trên các bản 2.5-flash để trả lời trong vài giây
+    if (disableThinking && /2\.5-flash/i.test(modelName)) {
+      genCfg.thinkingConfig = { thinkingBudget: 0 };
+    }
+    try {
+      const res = await fetchWithTimeout(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          system_instruction: { parts: [{ text: systemPrompt }] },
+          contents,
+          generationConfig: genCfg
+        })
+      }, 16000);
+
+      const rawText = await res.text();
+      let data = {};
+      try { data = JSON.parse(rawText); } catch { data = { error: { message: rawText || `HTTP ${res.status}` } }; }
+      return { ok: res.ok, status: res.status, data };
+    } catch (err) {
+      const isTimeout = err.name === "AbortError";
+      return {
+        ok: false,
+        status: isTimeout ? 504 : 503,
+        data: { error: { message: isTimeout ? "Quá thời gian phản hồi (timeout)" : (err.message || "Lỗi kết nối mạng") } }
+      };
+    }
   };
 
   const isAuthError = (res) =>
@@ -1807,16 +1822,24 @@ async function callGeminiWithAutoFallback(systemPrompt, contents) {
 
   const shouldFallback = (res) =>
     !isAuthError(res) && (
-      [400, 404, 429, 500, 503].includes(res.status) ||
-      /high demand|overloaded|unavailable|quota|rate|not found|not supported|modalities/i.test(res.data?.error?.message || "")
+      [400, 404, 429, 500, 502, 503, 504].includes(res.status) ||
+      /high demand|overloaded|unavailable|quota|rate|not found|not supported|modalities|timeout/i.test(res.data?.error?.message || "")
     );
 
   const tried = new Set();
   let lastResult = null;
 
-  for (const modelName of candidates) {
+  for (let i = 0; i < candidates.length; i++) {
+    const modelName = candidates[i];
     tried.add(modelName);
-    lastResult = await tryCall(modelName);
+    if (i > 0 && onStatus) onStatus("⏳ Máy chủ chính đang bận, đang chuyển sang máy chủ dự phòng...");
+
+    lastResult = await tryCall(modelName, true);
+    // Nếu 400 do model không nhận tham số thinkingConfig thì thử lại chính model đó không kèm thinkingConfig
+    if (!lastResult.ok && lastResult.status === 400 && /thinking/i.test(lastResult.data?.error?.message || "")) {
+      lastResult = await tryCall(modelName, false);
+    }
+
     if (lastResult.ok) {
       state.model = modelName;
       persistState();
@@ -1827,17 +1850,17 @@ async function callGeminiWithAutoFallback(systemPrompt, contents) {
 
   if (lastResult && shouldFallback(lastResult)) {
     try {
-      const listRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(state.apiKey)}`);
+      const listRes = await fetchWithTimeout(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(state.apiKey)}`, {}, 10000);
       const listData = await listRes.json();
       const extra = (listData.models || [])
         .filter(m => (m.supportedGenerationMethods || []).includes("generateContent"))
         .map(m => m.name.replace("models/", ""))
-        .filter(name => /flash/i.test(name) && !isBadModel(name) && !tried.has(name));
+        .filter(name => /flash/i.test(name) && !isUnsupportedModel(name) && !tried.has(name));
 
       extra.sort((a, b) => (/preview|exp/i.test(a) ? 1 : 0) - (/preview|exp/i.test(b) ? 1 : 0));
 
-      for (const modelName of extra.slice(0, 3)) {
-        lastResult = await tryCall(modelName);
+      for (const modelName of extra.slice(0, 2)) {
+        lastResult = await tryCall(modelName, false);
         if (lastResult.ok) {
           state.model = modelName;
           persistState();
@@ -1849,10 +1872,35 @@ async function callGeminiWithAutoFallback(systemPrompt, contents) {
   }
 
   const errMsg = lastResult?.data?.error?.message || `HTTP ${lastResult?.status || "lỗi mạng"}`;
-  if (/high demand|overloaded|unavailable/i.test(errMsg) || lastResult?.status === 503) {
+  if (lastResult?.status === 429 || /quota|rate/i.test(errMsg)) {
+    throw new Error("API Key đang chạm giới hạn số lượt gọi miễn phí trong phút/ngày. Vui lòng đợi khoảng 1 phút rồi gửi lại.");
+  }
+  if (/high demand|overloaded|unavailable|timeout/i.test(errMsg) || [503, 504].includes(lastResult?.status)) {
     throw new Error("Máy chủ Gemini đang quá tải tạm thời, vui lòng gửi lại sau vài giây.");
   }
   throw new Error(errMsg);
+}
+
+/* =========================================================================
+   8. HIỂN THỊ & GỬI TIN NHẮN
+   ========================================================================= */
+function showWelcomeCard() {
+  const box = document.getElementById("chatBox");
+  box.innerHTML = `
+    <div class="welcome-card">
+      <div class="welcome-head">
+        <div class="welcome-icon">📖</div>
+        <div>
+          <h3>Hướng dẫn sử dụng</h3>
+          <p>Gia sư AI học tập &amp; đánh giá kiến thức Vật lý SGK Cánh Diều (Lớp 7–12)</p>
+        </div>
+      </div>
+      <ul>
+        <li>Chọn <strong>Khối lớp</strong> và <strong>Chế độ gia sư</strong> ở thanh bên trái; lịch sử trò chuyện tự động lưu theo ngày giờ.</li>
+        <li>Bấm <strong>📖 Sổ tay</strong> trên thanh công cụ để ôn Lý thuyết – Công thức theo chương và lưu riêng những phần bạn còn yếu vào <strong>Sổ tay cá nhân</strong>.</li>
+        <li>Bấm <strong>📷 Máy ảnh</strong> / <strong>🖼️ Ảnh</strong> (hoặc dán <code>Ctrl+V</code>) để gửi bài tập, bấm <strong>Σ Gõ nhanh</strong> để chèn nhanh công thức theo lớp.</li>
+      </ul>
+    </div>`;
 }
 
 function appendMessage(role, contentHtml, meta = null) {
@@ -1947,6 +1995,7 @@ function quickSend(txt) {
 }
 
 async function sendMessage() {
+  if (isSending) return;
   const input = document.getElementById("chatInput");
   const text = input.value.trim();
   if (!text && !stagedImage) return;
@@ -1959,6 +2008,7 @@ async function sendMessage() {
   const welcome = document.querySelector("#chatBox .welcome-card");
   if (welcome) welcome.remove();
 
+  isSending = true;
   const sendBtn = document.getElementById("sendBtn");
   sendBtn.disabled = true;
 
@@ -1987,7 +2037,11 @@ async function sendMessage() {
   const contents = [...conv.apiHistory.slice(-6), { role: "user", parts: userParts }];
 
   try {
-    const data = await callGeminiWithAutoFallback(systemPrompt, contents);
+    const data = await callGeminiWithAutoFallback(systemPrompt, contents, (statusMsg) => {
+      const c = loadingEl.querySelector(".bot-content");
+      if (c) c.innerHTML = `<span style="color:var(--muted);">${escapeHtml(statusMsg)}</span>`;
+    });
+
     let rawReply = data.candidates?.[0]?.content?.parts?.[0]?.text || "Không nhận được phản hồi.";
     const hasMcq = /\[HAS_MCQ\]/i.test(rawReply);
     rawReply = rawReply.replace(/\[HAS_MCQ\]/gi, "").trim();
@@ -2033,8 +2087,9 @@ async function sendMessage() {
     });
   } catch (err) {
     loadingEl.remove();
-    appendMessage("bot", `<span style="color:#dc2626;">❌ Lỗi gọi Gemini API: ${escapeHtml(err.message)}. Hãy bấm <strong>⚙️ Hồ sơ</strong> để kiểm tra lại API Key.</span>`);
+    appendMessage("bot", `<span style="color:#dc2626;">❌ Lỗi gọi Gemini API: ${escapeHtml(err.message)}</span>`);
   } finally {
+    isSending = false;
     sendBtn.disabled = false;
   }
 }
@@ -2231,7 +2286,6 @@ function openModal(id) {
   else if (id === "formulaModal") {
     document.getElementById("handbookSearch").value = "";
     if (state.grade !== "all") activeHandbookGrade = state.grade;
-    // Nếu sổ tay cá nhân đã có mục lưu thì mở thẳng tab Cá nhân, ngược lại mở Kho 7-12 để học sinh chọn lưu
     const prof = getActiveProfile();
     const hasPersonal = (prof.savedIds?.length || 0) + (prof.customNotes?.length || 0) > 0;
     switchHandbookView(hasPersonal ? "personal" : "library");
