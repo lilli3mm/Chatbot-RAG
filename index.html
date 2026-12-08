@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Gia sư AI Vật lý Cánh Diều (Lớp 7–12)</title>
 
-  <!-- KaTeX hiển thị công thức toán - lý chuẩn -->
+  <!-- KaTeX hiển thị công thức toán - lý -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
@@ -14,6 +14,22 @@
 
   <style>
     :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #1d63ed;
+      --primary-soft: #eff6ff;
+      --primary-hover: #174ec2;
+      --user-bubble: #1d63ed;
+      --bot-bubble: #ffffff;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --sidebar-w: 276px;
+    }
+
+    body.dark {
       --bg: #0f172a;
       --surface: #1e293b;
       --surface-2: #263348;
@@ -21,23 +37,10 @@
       --text: #f1f5f9;
       --muted: #94a3b8;
       --primary: #3b82f6;
+      --primary-soft: rgba(59, 130, 246, 0.16);
       --primary-hover: #2563eb;
-      --success: #10b981;
-      --warning: #f59e0b;
-      --danger: #ef4444;
-      --user-bubble: #2563eb;
       --bot-bubble: #1e293b;
-      --radius: 14px;
-    }
-
-    body.light {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --surface-2: #f1f5f9;
-      --border: #cbd5e1;
-      --text: #0f172a;
-      --muted: #475569;
-      --bot-bubble: #ffffff;
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -51,79 +54,211 @@
       overflow: hidden;
     }
 
-    /* Header */
+    /* TOP HEADER */
     header {
+      height: 60px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 18px;
+      padding: 0 16px;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      gap: 10px;
       flex-shrink: 0;
+      z-index: 30;
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .logo {
+    .header-left { display: flex; align-items: center; gap: 12px; }
+    .menu-toggle {
+      background: transparent; border: none; color: var(--text);
+      font-size: 20px; cursor: pointer; padding: 6px 8px; border-radius: 8px;
+    }
+    .menu-toggle:hover { background: var(--surface-2); }
+    .logo-box {
       width: 36px; height: 36px; border-radius: 10px;
-      background: linear-gradient(135deg, #2563eb, #06b6d4);
-      display: grid; place-items: center; font-weight: 700; color: #fff; font-size: 18px;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 18px;
     }
-    .brand-title { font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 8px; }
-    .badge {
+    .title-wrap { display: flex; flex-direction: column; }
+    .title-row { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15.5px; }
+    .grade-pill {
       font-size: 11px; padding: 2px 8px; border-radius: 999px;
-      background: rgba(59, 130, 246, 0.18); color: #60a5fa; font-weight: 600;
+      background: var(--primary-soft); color: var(--primary); font-weight: 600;
     }
-    .brand-sub { font-size: 12px; color: var(--muted); }
+    .subtitle-row { font-size: 12px; color: var(--muted); }
 
-    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .header-right { display: flex; align-items: center; gap: 8px; }
+    .status-badge {
+      font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 999px;
+      cursor: pointer; border: 1px solid transparent;
+    }
+    .status-ok { background: #ecfdf5; color: #059669; border-color: #a7f3d0; }
+    body.dark .status-ok { background: rgba(16, 185, 129, 0.16); color: #34d399; border-color: rgba(16, 185, 129, 0.35); }
+    .status-warn { background: #fef2f2; color: #dc2626; border-color: #fecaca; }
+    body.dark .status-warn { background: rgba(239, 68, 68, 0.16); color: #f87171; border-color: rgba(239, 68, 68, 0.35); }
+
     .btn {
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      padding: 7px 12px;
-      border-radius: 10px;
-      font-size: 13px;
-      cursor: pointer;
-      display: inline-flex; align-items: center; gap: 6px;
-      transition: background 0.15s, border-color 0.15s;
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      padding: 7px 12px; border-radius: 10px; font-size: 13px; font-weight: 500;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      transition: all 0.15s;
     }
-    .btn:hover { border-color: var(--primary); }
+    .btn:hover { border-color: var(--primary); background: var(--surface-2); }
     .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .status-pill {
-      font-size: 12px; padding: 6px 10px; border-radius: 999px; font-weight: 600;
-      border: 1px solid transparent;
-    }
-    .status-ok { background: rgba(16, 185, 129, 0.15); color: #34d399; border-color: rgba(16, 185, 129, 0.35); }
-    .status-warn { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border-color: rgba(245, 158, 11, 0.35); cursor: pointer; }
+    .btn-primary:hover { background: var(--primary-hover); color: #fff; }
 
-    /* Chat Area */
-    main {
+    /* WORKSPACE LAYOUT (SIDEBAR + CHAT) */
+    .workspace {
+      flex: 1;
+      display: flex;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* LEFT SIDEBAR */
+    aside.sidebar {
+      width: var(--sidebar-w);
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 14px;
+      gap: 16px;
+      overflow-y: auto;
+      flex-shrink: 0;
+      transition: margin-left 0.2s ease;
+      z-index: 20;
+    }
+    aside.sidebar.collapsed { margin-left: calc(-1 * var(--sidebar-w)); }
+
+    .new-chat-btn {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      box-shadow: 0 2px 6px rgba(29, 99, 237, 0.25);
+    }
+    .new-chat-btn:hover { background: var(--primary-hover); }
+
+    .side-section-title {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.04em;
+      color: var(--muted); text-transform: uppercase; margin-bottom: 8px;
+    }
+
+    .grade-all-btn {
+      width: 100%; padding: 9px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--text); font-weight: 600; font-size: 13px;
+      cursor: pointer; margin-bottom: 8px; transition: all 0.15s;
+    }
+    .grade-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+    .grade-btn {
+      padding: 8px 4px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--text); font-weight: 600; font-size: 12.5px;
+      cursor: pointer; text-align: center; transition: all 0.15s;
+    }
+    .grade-all-btn:hover, .grade-btn:hover { border-color: var(--primary); }
+    .grade-all-btn.active, .grade-btn.active {
+      background: var(--primary); border-color: var(--primary); color: #fff;
+    }
+
+    .mode-list { display: flex; flex-direction: column; gap: 8px; }
+    .mode-card {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 10px 11px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--surface);
+      cursor: pointer; text-align: left; transition: all 0.15s;
+    }
+    .mode-card:hover { border-color: var(--primary); }
+    .mode-card.active {
+      background: var(--primary-soft);
+      border-color: rgba(29, 99, 237, 0.45);
+    }
+    .mode-icon {
+      width: 30px; height: 30px; border-radius: 8px; flex-shrink: 0;
+      display: grid; place-items: center; font-size: 15px;
+    }
+    .mode-info strong { display: block; font-size: 13px; color: var(--text); margin-bottom: 2px; }
+    .mode-card.active .mode-info strong { color: var(--primary); }
+    .mode-info span { display: block; font-size: 11.5px; color: var(--muted); line-height: 1.35; }
+
+    .profile-box {
+      margin-top: auto;
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      cursor: pointer;
+    }
+    .profile-box:hover { border-color: var(--primary); }
+    .profile-box small { display: block; font-size: 10.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .profile-box strong { display: block; font-size: 12.5px; color: var(--text); margin-top: 2px; }
+
+    /* MAIN CHAT CONTAINER */
+    .chat-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    #chatBox {
       flex: 1;
       overflow-y: auto;
-      padding: 18px 16px;
+      padding: 22px 20px;
       display: flex;
       flex-direction: column;
       gap: 16px;
-      max-width: 900px;
+      max-width: 880px;
       width: 100%;
       margin: 0 auto;
     }
 
+    /* Welcome Card matching original UI */
+    .welcome-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+    }
+    .welcome-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .welcome-icon {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: var(--primary-soft); color: var(--primary);
+      display: grid; place-items: center; font-size: 18px;
+    }
+    .welcome-head h3 { font-size: 16px; }
+    .welcome-head p { font-size: 12.5px; color: var(--muted); }
+    .welcome-card ul { padding-left: 18px; color: var(--text); font-size: 13.5px; line-height: 1.7; }
+
+    /* Messages */
     .msg { display: flex; gap: 10px; max-width: 100%; }
     .msg.user { justify-content: flex-end; }
     .avatar {
-      width: 32px; height: 32px; border-radius: 10px; flex-shrink: 0;
-      display: grid; place-items: center; font-size: 16px;
+      width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
+      display: grid; place-items: center; font-size: 16px; font-weight: 700;
       background: var(--primary); color: #fff;
     }
     .bubble {
       padding: 13px 16px;
-      border-radius: var(--radius);
+      border-radius: 16px;
       line-height: 1.6;
       font-size: 14.5px;
       max-width: 82%;
       word-wrap: break-word;
+      box-shadow: var(--shadow);
     }
     .msg.user .bubble {
       background: var(--user-bubble);
@@ -140,107 +275,131 @@
     .bubble ul, .bubble ol { padding-left: 20px; margin: 6px 0; }
     .bubble img.preview-img {
       max-width: 240px; max-height: 220px; border-radius: 10px;
-      display: block; margin-bottom: 8px; border: 1px solid rgba(255,255,255,0.2);
+      display: block; margin-bottom: 8px;
     }
 
-    /* Compact RAG & Rubric Toolbar under Bot Messages */
+    /* Quick MCQ buttons for Quiz Mode */
+    .mcq-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .mcq-btn {
+      padding: 6px 14px; border-radius: 10px; font-weight: 600; font-size: 13px;
+      border: 1px solid var(--primary); background: var(--primary-soft); color: var(--primary);
+      cursor: pointer;
+    }
+    .mcq-btn:hover { background: var(--primary); color: #fff; }
+
+    /* RAG & Rubric Footer under Bot Bubble */
     .bot-tools {
-      margin-top: 10px;
-      padding-top: 8px;
+      margin-top: 10px; padding-top: 8px;
       border-top: 1px dashed var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-      font-size: 12px;
+      display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12px;
     }
     .chip-btn {
-      background: var(--surface-2);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 3px 9px;
-      border-radius: 999px;
-      cursor: pointer;
-      font-size: 11.5px;
+      background: var(--surface-2); color: var(--muted);
+      border: 1px solid var(--border); padding: 3px 9px;
+      border-radius: 999px; cursor: pointer; font-size: 11.5px;
     }
-    .chip-btn:hover, .chip-btn.active { color: var(--text); border-color: var(--primary); }
+    .chip-btn:hover, .chip-btn.active { color: var(--primary); border-color: var(--primary); }
 
-    .rag-panel, .rubric-panel {
-      margin-top: 8px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      font-size: 12.5px;
-      display: none;
+    .sub-panel {
+      margin-top: 8px; padding: 10px 12px; border-radius: 10px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      font-size: 12.5px; display: none;
     }
-    .rag-panel.open, .rubric-panel.open { display: block; }
-    .rag-item {
-      padding: 6px 0;
-      border-bottom: 1px solid var(--border);
-    }
+    .sub-panel.open { display: block; }
+    .rag-item { padding: 5px 0; border-bottom: 1px solid var(--border); }
     .rag-item:last-child { border-bottom: none; }
     .score-tag {
       display: inline-block; padding: 1px 6px; border-radius: 6px;
-      background: rgba(16, 185, 129, 0.16); color: #34d399; font-weight: 600; font-size: 11px;
+      background: rgba(16, 185, 129, 0.16); color: #059669; font-weight: 600; font-size: 11px;
     }
+    body.dark .score-tag { color: #34d399; }
 
     .rubric-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-bottom: 8px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 8px; margin-bottom: 8px;
     }
-    .rubric-grid label { display: block; font-size: 11.5px; color: var(--muted); margin-bottom: 3px; }
+    .rubric-grid label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 3px; }
     .rubric-grid select {
       width: 100%; padding: 5px 8px; border-radius: 8px;
       background: var(--surface); color: var(--text); border: 1px solid var(--border); font-size: 12px;
     }
 
-    /* Footer Input */
-    footer {
-      padding: 10px 16px 14px;
-      background: var(--bg);
-      border-top: 1px solid var(--border);
-      flex-shrink: 0;
-    }
-    .input-wrap {
-      max-width: 900px;
+    /* INPUT FOOTER & QUICK FORMULA PALETTE */
+    .composer-wrap {
+      padding: 10px 20px 16px;
+      max-width: 880px;
+      width: 100%;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
       gap: 8px;
+      flex-shrink: 0;
     }
+
+    .formula-palette {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      box-shadow: var(--shadow);
+    }
+    .formula-palette.open { display: flex; }
+    .palette-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); }
+    .symbol-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+    .sym-btn {
+      padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 13px;
+      cursor: pointer; font-family: "Cambria Math", "Times New Roman", serif;
+    }
+    .sym-btn:hover { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+
     .img-staging {
       display: none; align-items: center; gap: 10px;
       background: var(--surface); border: 1px solid var(--border);
-      padding: 6px 10px; border-radius: 10px; width: fit-content; font-size: 12.5px;
+      padding: 6px 12px; border-radius: 12px; width: fit-content; font-size: 12.5px;
     }
     .img-staging img { height: 42px; border-radius: 6px; }
+
     .input-bar {
-      display: flex; align-items: center; gap: 8px;
+      display: flex; align-items: center; gap: 6px;
       background: var(--surface);
       border: 1.5px solid var(--border);
       border-radius: 999px;
       padding: 6px 8px 6px 12px;
+      box-shadow: var(--shadow);
     }
     .input-bar:focus-within { border-color: var(--primary); }
-    .icon-btn {
+    .tool-icon {
       background: transparent; border: none; color: var(--muted);
-      cursor: pointer; font-size: 17px; padding: 6px; border-radius: 8px;
+      cursor: pointer; font-size: 17px; padding: 6px 7px; border-radius: 8px;
+      display: inline-flex; align-items: center; justify-content: center;
     }
-    .icon-btn:hover { color: var(--text); background: var(--surface-2); }
+    .tool-icon:hover { color: var(--primary); background: var(--surface-2); }
+    .formula-pill-btn {
+      background: var(--surface-2); border: 1px solid var(--border);
+      color: var(--text); padding: 5px 11px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
+    }
+    .formula-pill-btn:hover, .formula-pill-btn.active {
+      border-color: var(--primary); color: var(--primary); background: var(--primary-soft);
+    }
     #chatInput {
       flex: 1; background: transparent; border: none; outline: none;
-      color: var(--text); font-size: 14.5px; padding: 6px 4px;
+      color: var(--text); font-size: 14.5px; padding: 6px 6px; min-width: 0;
     }
     .send-btn {
-      width: 36px; height: 36px; border-radius: 50%;
+      width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
       background: var(--primary); border: none; color: #fff;
       cursor: pointer; font-size: 16px; display: grid; place-items: center;
     }
     .send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
-    /* Modal */
+    /* MODALS */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.72);
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
       display: none; align-items: center; justify-content: center;
       padding: 16px; z-index: 100;
     }
@@ -249,6 +408,7 @@
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 16px; width: 100%; max-width: 720px; max-height: 86vh;
       display: flex; flex-direction: column; overflow: hidden;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.2);
     }
     .modal-header {
       padding: 14px 18px; border-bottom: 1px solid var(--border);
@@ -256,8 +416,8 @@
     }
     .modal-body { padding: 16px 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
     .form-group { display: flex; flex-direction: column; gap: 5px; }
-    .form-group label { font-size: 13px; font-weight: 600; color: var(--muted); }
-    .form-group input, .form-group select, .form-group textarea {
+    .form-group label { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+    .form-group input, .form-group select {
       background: var(--surface-2); color: var(--text);
       border: 1px solid var(--border); border-radius: 10px;
       padding: 9px 11px; font-size: 13.5px; outline: none;
@@ -265,7 +425,7 @@
     .tabs { display: flex; gap: 6px; flex-wrap: wrap; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
     .tab-btn {
       padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border);
-      background: var(--surface-2); color: var(--muted); cursor: pointer; font-size: 13px;
+      background: var(--surface-2); color: var(--muted); cursor: pointer; font-size: 13px; font-weight: 500;
     }
     .tab-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
     .tab-pane { display: none; flex-direction: column; gap: 12px; }
@@ -275,7 +435,7 @@
       background: var(--surface-2); border: 1px solid var(--border);
       border-radius: 10px; padding: 11px 13px;
     }
-    .formula-card h4 { font-size: 13.5px; margin-bottom: 4px; color: #60a5fa; }
+    .formula-card h4 { font-size: 13.5px; margin-bottom: 4px; color: var(--primary); }
     .formula-card .meta { font-size: 11.5px; color: var(--muted); margin-bottom: 6px; }
     .formula-card .cond { font-size: 12.5px; color: var(--muted); margin-top: 5px; }
 
@@ -289,55 +449,137 @@
     }
     table.eval-table th { background: var(--surface-2); }
 
-    @media (max-width: 600px) {
+    @media (max-width: 768px) {
+      aside.sidebar {
+        position: fixed; top: 60px; bottom: 0; left: 0;
+        box-shadow: 4px 0 20px rgba(0,0,0,0.15);
+      }
       .bubble { max-width: 92%; }
-      .brand-sub { display: none; }
+      .subtitle-row { display: none; }
     }
   </style>
 </head>
 <body>
 
 <header>
-  <div class="brand">
-    <div class="logo">Φ</div>
-    <div>
-      <div class="brand-title">Gia sư Vật lý <span class="badge">Lớp 7–12 · Cánh Diều</span></div>
-      <div class="brand-sub">Chẩn đoán lỗi sai &amp; Truy xuất TF-IDF RAG</div>
+  <div class="header-left">
+    <button class="menu-toggle" onclick="toggleSidebar()" title="Đóng/mở thanh điều hướng">☰</button>
+    <div class="logo-box">Φ</div>
+    <div class="title-wrap">
+      <div class="title-row">Gia sư Vật lý <span class="grade-pill" id="headerGradeBadge">Lớp 7–12</span></div>
+      <div class="subtitle-row" id="headerModeSub">Hỏi đáp &amp; Giải thích · SGK Cánh Diều</div>
     </div>
   </div>
-  <div class="header-actions">
-    <span id="apiStatus" class="status-pill status-warn" onclick="openModal('settingsModal')">⚠ Chưa nhập Key</span>
+  <div class="header-right">
+    <span id="apiStatus" class="status-badge status-warn" onclick="openModal('settingsModal')">✕ Chưa nhập Key</span>
     <button class="btn" onclick="openModal('dmModal')">📊 KPDL</button>
     <button class="btn" onclick="openModal('settingsModal')">⚙️ Hồ sơ</button>
-    <button class="btn" onclick="toggleTheme()" title="Đổi giao diện Sáng/Tối">☀️</button>
+    <button class="btn" onclick="toggleTheme()" title="Đổi giao diện Sáng/Tối">🌙</button>
   </div>
 </header>
 
-<main id="chatBox"></main>
+<div class="workspace">
+  <!-- LEFT SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <button class="new-chat-btn" onclick="startNewChat()">+ Cuộc trò chuyện mới</button>
 
-<footer>
-  <div class="input-wrap">
-    <div id="imgStaging" class="img-staging">
-      <img id="stagedPreview" alt="Ảnh đính kèm" />
-      <span id="stagedName">Ảnh bài tập</span>
-      <button class="icon-btn" onclick="clearImage()" title="Gỡ ảnh">✕</button>
+    <div>
+      <div class="side-section-title">1. Chọn khối lớp</div>
+      <button class="grade-all-btn active" data-grade="all" onclick="selectGrade('all')">Tất cả (Lớp 7 – 12)</button>
+      <div class="grade-grid">
+        <button class="grade-btn" data-grade="7" onclick="selectGrade('7')">Lớp 7</button>
+        <button class="grade-btn" data-grade="8" onclick="selectGrade('8')">Lớp 8</button>
+        <button class="grade-btn" data-grade="9" onclick="selectGrade('9')">Lớp 9</button>
+        <button class="grade-btn" data-grade="10" onclick="selectGrade('10')">Lớp 10</button>
+        <button class="grade-btn" data-grade="11" onclick="selectGrade('11')">Lớp 11</button>
+        <button class="grade-btn" data-grade="12" onclick="selectGrade('12')">Lớp 12</button>
+      </div>
     </div>
-    <div class="input-bar">
-      <input type="file" id="imageFile" accept="image/*" hidden onchange="handleImageUpload(event)" />
-      <button class="icon-btn" onclick="document.getElementById('imageFile').click()" title="Tải ảnh bài làm / đề bài">🖼️</button>
-      <button class="btn" style="padding:5px 10px;border-radius:999px;" onclick="openModal('formulaModal')">Σ Công thức</button>
-      <input id="chatInput" type="text" placeholder="Nhập câu hỏi Vật lý hoặc dán lời giải của bạn để AI chẩn đoán..." onkeydown="if(event.key==='Enter') sendMessage()" />
-      <button id="sendBtn" class="send-btn" onclick="sendMessage()" title="Gửi">↑</button>
+
+    <div>
+      <div class="side-section-title">2. Chế độ gia sư</div>
+      <div class="mode-list">
+        <button class="mode-card active" data-mode="explain" onclick="selectMode('explain')">
+          <div class="mode-icon" style="background:#dbeafe; color:#1d63ed;">💡</div>
+          <div class="mode-info">
+            <strong>Hỏi đáp &amp; Giải thích</strong>
+            <span>Giải tự luận, đọc hình &amp; kẻ bảng</span>
+          </div>
+        </button>
+
+        <button class="mode-card" data-mode="quiz" onclick="selectMode('quiz')">
+          <div class="mode-icon" style="background:#fef3c7; color:#d97706;">⚡</div>
+          <div class="mode-info">
+            <strong>Đánh giá trắc nghiệm</strong>
+            <span>Nút chọn A/B/C/D + gợi ý từng bước</span>
+          </div>
+        </button>
+
+        <button class="mode-card" data-mode="diagnostic" onclick="selectMode('diagnostic')">
+          <div class="mode-icon" style="background:#d1fae5; color:#059669;">✅</div>
+          <div class="mode-info">
+            <strong>Chấm lỗi &amp; Phân tích</strong>
+            <span>Kiểm tra bài làm &amp; sửa lỗi sai 3 bước</span>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <div class="profile-box" onclick="openModal('settingsModal')" title="Chuyển hoặc chỉnh sửa hồ sơ học sinh">
+      <div>
+        <small>Hồ sơ đang dùng</small>
+        <strong id="sidebarProfileText">Học sinh mặc định • Mức Khá</strong>
+      </div>
+      <span style="color:var(--muted); font-size:16px;">⇄</span>
+    </div>
+  </aside>
+
+  <!-- MAIN CHAT AREA -->
+  <div class="chat-area">
+    <main id="chatBox"></main>
+
+    <div class="composer-wrap">
+      <!-- BẢNG CHÈN NHANH CÔNG THỨC & TRA CỨU -->
+      <div id="formulaPalette" class="formula-palette">
+        <div class="palette-top">
+          <span><strong>Chèn nhanh ký hiệu Vật lý</strong> (bấm để chèn vào ô nhập):</span>
+          <div style="display:flex; gap:6px;">
+            <button class="chip-btn" onclick="openModal('formulaModal')">📖 Mở sổ công thức 7–12</button>
+            <button class="chip-btn" onclick="toggleFormulaPalette()">✕ Đóng</button>
+          </div>
+        </div>
+        <div class="symbol-grid" id="symbolGrid"></div>
+      </div>
+
+      <!-- ẢNH ĐÍNH KÈM -->
+      <div id="imgStaging" class="img-staging">
+        <img id="stagedPreview" alt="Ảnh bài tập" />
+        <span id="stagedName">Ảnh bài tập</span>
+        <button class="tool-icon" onclick="clearImage()" title="Gỡ ảnh">✕</button>
+      </div>
+
+      <!-- THANH NHẬP LIỆU -->
+      <div class="input-bar">
+        <input type="file" id="cameraInput" accept="image/*" capture="environment" hidden onchange="handleImageUpload(event)" />
+        <input type="file" id="galleryInput" accept="image/*" hidden onchange="handleImageUpload(event)" />
+
+        <button class="tool-icon" onclick="document.getElementById('cameraInput').click()" title="Chụp trực tiếp đề bài bằng Máy ảnh">📷</button>
+        <button class="tool-icon" onclick="document.getElementById('galleryInput').click()" title="Chọn ảnh từ thư viện (hoặc dán Ctrl+V)">🖼️</button>
+        <button id="formulaToggleBtn" class="formula-pill-btn" onclick="toggleFormulaPalette()">Σ Công thức</button>
+
+        <input id="chatInput" type="text" placeholder="Nhập câu hỏi Vật lý hoặc dán bài làm cần chấm..." onkeydown="if(event.key==='Enter') sendMessage()" />
+        <button id="sendBtn" class="send-btn" onclick="sendMessage()" title="Gửi">↑</button>
+      </div>
     </div>
   </div>
-</footer>
+</div>
 
-<!-- MODAL 1: HỒ SƠ & API KEY -->
+<!-- MODAL 1: QUẢN LÝ HỒ SƠ HỌC SINH & API KEY -->
 <div id="settingsModal" class="modal-backdrop">
-  <div class="modal" style="max-width:520px;">
+  <div class="modal" style="max-width:540px;">
     <div class="modal-header">
       <strong>⚙️ Hồ sơ học sinh &amp; Cấu hình Gemini API</strong>
-      <button class="icon-btn" onclick="closeModal('settingsModal')">✕</button>
+      <button class="tool-icon" onclick="closeModal('settingsModal')">✕</button>
     </div>
     <div class="modal-body">
       <div class="form-group">
@@ -355,47 +597,48 @@
           <option value="gemini-3.5-flash-lite"></option>
           <option value="gemini-3.8-flash"></option>
         </datalist>
-        <small id="modelHint" style="color:var(--muted); font-size:11.5px;">Bấm "Kiểm tra model" nếu API báo lỗi 404 để tự lấy tên model đang mở trên Key của bạn.</small>
+        <small id="modelHint" style="color:var(--muted); font-size:11.5px;">Bấm "Kiểm tra model" nếu báo lỗi 404 để tự lấy model hoạt động trên Key của bạn.</small>
       </div>
+
+      <hr style="border:none; border-top:1px solid var(--border);" />
+
       <div class="form-group">
-        <label>Tên học sinh</label>
-        <input type="text" id="cfgName" placeholder="Ví dụ: Minh Anh" />
+        <label>Chọn nhanh hồ sơ học sinh đã lưu</label>
+        <div style="display:flex; gap:6px;">
+          <select id="profileSelector" style="flex:1;" onchange="loadSelectedProfile()"></select>
+          <button class="btn" onclick="createNewProfile()">+ Thêm hồ sơ</button>
+        </div>
       </div>
+
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
         <div class="form-group">
-          <label>Khối lớp trọng tâm</label>
-          <select id="cfgGrade">
-            <option value="all">Tất cả (Lớp 7–12)</option>
-            <option value="7">Lớp 7 (KHTN)</option>
-            <option value="8">Lớp 8 (KHTN)</option>
-            <option value="9">Lớp 9 (KHTN)</option>
-            <option value="10" selected>Lớp 10 (Vật lý)</option>
-            <option value="11">Lớp 11 (Vật lý)</option>
-            <option value="12">Lớp 12 (Vật lý)</option>
-          </select>
+          <label>Tên học sinh</label>
+          <input type="text" id="profName" placeholder="Ví dụ: Học sinh mặc định" />
         </div>
         <div class="form-group">
-          <label>Chế độ sư phạm</label>
-          <select id="cfgMode">
-            <option value="diagnostic" selected>Chẩn đoán 3 bước &amp; Gợi mở</option>
-            <option value="review">Ôn tập lý thuyết chuẩn SGK</option>
+          <label>Mức độ học lực</label>
+          <select id="profLevel">
+            <option value="Mức Cơ bản">Mức Cơ bản (Giải thích chậm, dễ hiểu)</option>
+            <option value="Mức Khá" selected>Mức Khá (Chuẩn SGK &amp; vận dụng)</option>
+            <option value="Mức Giỏi">Mức Giỏi (Đào sâu bản chất &amp; nâng cao)</option>
           </select>
         </div>
       </div>
-      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:6px;">
-        <button class="btn" onclick="clearChat()">🗑️ Xóa hội thoại</button>
-        <button class="btn btn-primary" onclick="saveSettings()">💾 Lưu cấu hình</button>
+
+      <div style="display:flex; justify-content:space-between; gap:8px; margin-top:6px;">
+        <button class="btn" style="color:#dc2626;" onclick="deleteCurrentProfile()">🗑️ Xóa hồ sơ này</button>
+        <button class="btn btn-primary" onclick="saveSettingsAndProfile()">💾 Lưu &amp; Áp dụng</button>
       </div>
     </div>
   </div>
 </div>
 
-<!-- MODAL 2: TRA CỨU CÔNG THỨC LỚP 7-12 -->
+<!-- MODAL 2: SỔ TAY CÔNG THỨC LỚP 7-12 -->
 <div id="formulaModal" class="modal-backdrop">
   <div class="modal">
     <div class="modal-header">
-      <strong>Σ Kho công thức chuẩn hóa SGK Cánh Diều (Lớp 7–12)</strong>
-      <button class="icon-btn" onclick="closeModal('formulaModal')">✕</button>
+      <strong>Σ Sổ tay công thức chuẩn hóa SGK Cánh Diều (Lớp 7–12)</strong>
+      <button class="tool-icon" onclick="closeModal('formulaModal')">✕</button>
     </div>
     <div class="modal-body">
       <div class="tabs" id="gradeTabs"></div>
@@ -404,12 +647,12 @@
   </div>
 </div>
 
-<!-- MODAL 3: CÔNG CỤ KHAI PHÁ DỮ LIỆU (DATA MINING & EVALUATION) -->
+<!-- MODAL 3: CÔNG CỤ KHAI PHÁ DỮ LIỆU -->
 <div id="dmModal" class="modal-backdrop">
   <div class="modal">
     <div class="modal-header">
       <strong>📊 Công cụ Khai phá Dữ liệu &amp; Đánh giá Mô hình</strong>
-      <button class="icon-btn" onclick="closeModal('dmModal')">✕</button>
+      <button class="tool-icon" onclick="closeModal('dmModal')">✕</button>
     </div>
     <div class="modal-body">
       <div class="tabs">
@@ -418,7 +661,6 @@
         <button class="tab-btn" onclick="switchDmTab('logs', this)">3. Mẫu lỗi sai &amp; Xuất CSV</button>
       </div>
 
-      <!-- TAB 1: EDA -->
       <div id="dm-eda" class="tab-pane active">
         <div id="edaSummary" style="font-size:13.5px; color:var(--muted);"></div>
         <strong style="font-size:13.5px;">Phân bố đoạn kiến thức (Chunks) theo khối lớp:</strong>
@@ -429,10 +671,9 @@
         <div id="rubricStats" style="font-size:13px;"></div>
       </div>
 
-      <!-- TAB 2: IR EVALUATION -->
       <div id="dm-ir" class="tab-pane">
         <p style="font-size:13px; color:var(--muted);">
-          Đánh giá định lượng bộ truy xuất <strong>TF-IDF + Cosine Similarity</strong> trên tập câu hỏi chuẩn (nhóm có thể bổ sung đủ 50 câu trong mảng <code>BENCHMARK_QUERIES</code>).
+          Đánh giá định lượng bộ truy xuất <strong>TF-IDF + Cosine Similarity</strong> trên tập câu hỏi kiểm thử chuẩn.
         </p>
         <div>
           <button class="btn btn-primary" onclick="runIRBenchmark()">▶ Chạy đo Precision@3, Recall@3 &amp; MRR</button>
@@ -440,7 +681,6 @@
         <div id="irResults"></div>
       </div>
 
-      <!-- TAB 3: LOGS & EXPORT CSV -->
       <div id="dm-logs" class="tab-pane">
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button class="btn btn-primary" onclick="exportLogsCSV()">📥 Xuất Nhật ký &amp; Lỗi sai (.CSV)</button>
@@ -455,11 +695,9 @@
 
 <script>
 /* =========================================================================
-   1. KHO DỮ LIỆU CHUẨN HÓA SGK CÁNH DIỀU (LỚP 7-12) - TEXT PREPROCESSING
-   Nhóm có thể mở rộng thêm các đoạn kiến thức chi tiết cho chương trọng tâm.
+   1. KHO DỮ LIỆU CHUẨN HÓA SGK CÁNH DIỀU (LỚP 7-12)
    ========================================================================= */
 const KNOWLEDGE_BASE = [
-  // LỚP 7
   {
     id: "L7-C1-01", grade: "7", chapter: "Tốc độ", type: "Công thức",
     title: "Tốc độ chuyển động",
@@ -476,7 +714,6 @@ const KNOWLEDGE_BASE = [
     conditions: "Thời gian t phải tính bằng giây (s).",
     common_errors: "Nhầm lẫn giữa độ cao (phụ thuộc tần số) và độ to (phụ thuộc biên độ)."
   },
-  // LỚP 8
   {
     id: "L8-C1-01", grade: "8", chapter: "Khối lượng riêng và Áp suất", type: "Công thức",
     title: "Khối lượng riêng và Áp suất trên bề mặt",
@@ -493,7 +730,6 @@ const KNOWLEDGE_BASE = [
     conditions: "V là thể tích phần vật chìm trong chất lỏng, không phải lúc nào cũng là toàn bộ thể tích vật.",
     common_errors: "Dùng trọng lượng riêng của vật thay vì của chất lỏng, hoặc dùng toàn bộ thể tích khi vật nổi một phần."
   },
-  // LỚP 9
   {
     id: "L9-C1-01", grade: "9", chapter: "Năng lượng cơ học", type: "Công thức",
     title: "Động năng, Thế năng và Công cơ học",
@@ -510,7 +746,6 @@ const KNOWLEDGE_BASE = [
     conditions: "Áp dụng cho đoạn mạch chỉ chứa điện trở ở nhiệt độ không đổi.",
     common_errors: "Cộng trực tiếp điện trở trong mạch song song hoặc quên nghịch đảo kết quả 1/R_tđ."
   },
-  // LỚP 10 (TRỌNG TÂM ĐỘNG HỌC & ĐỘNG LỰC HỌC)
   {
     id: "L10-C1-01", grade: "10", chapter: "Động học", type: "Công thức",
     title: "Chuyển động thẳng biến đổi đều",
@@ -543,7 +778,6 @@ const KNOWLEDGE_BASE = [
     conditions: "Hệ phải kín (tổng ngoại lực bằng 0 hoặc nội lực rất lớn so với ngoại lực trong thời gian tương tác ngắn). Phải chiếu vectơ lên chiều dương trước khi tính đại số.",
     common_errors: "Bỏ dấu vectơ và cộng đại số vận tốc khi hai vật chuyển động ngược chiều nhau."
   },
-  // LỚP 11
   {
     id: "L11-C1-01", grade: "11", chapter: "Dao động", type: "Công thức",
     title: "Phương trình dao động điều hòa và Hệ thức độc lập",
@@ -568,7 +802,6 @@ const KNOWLEDGE_BASE = [
     conditions: "Khoảng cách r đổi sang mét (m), điện tích q đổi sang Culông (C). Hai điện tích phải là điện tích điểm đặt trong chân không/không khí.",
     common_errors: "Quên bình phương khoảng cách r; quên cộng điện trở trong r vào điện trở toàn mạch."
   },
-  // LỚP 12
   {
     id: "L12-C1-01", grade: "12", chapter: "Vật lý nhiệt", type: "Công thức",
     title: "Định luật I Nhiệt động lực học và Nhiệt lượng",
@@ -595,7 +828,27 @@ const KNOWLEDGE_BASE = [
   }
 ];
 
-/* Bộ câu hỏi chuẩn mẫu để kiểm thử định lượng IR (Precision@3, Recall@3, MRR) */
+const QUICK_SYMBOLS = [
+  { label: "v = s/t", insert: "v = s/t " },
+  { label: "d = v₀t + ½at²", insert: "d = v_0 t + \\frac{1}{2}at^2 " },
+  { label: "v² - v₀² = 2ad", insert: "v^2 - v_0^2 = 2ad " },
+  { label: "F = m·a", insert: "\\vec{F} = m\\vec{a} " },
+  { label: "F_ms = μN", insert: "F_{ms} = \\mu N " },
+  { label: "W_đ = ½mv²", insert: "W_đ = \\frac{1}{2}mv^2 " },
+  { label: "x = A·cos(ωt+φ)", insert: "x = A\\cos(\\omega t + \\varphi) " },
+  { label: "λ = v/f", insert: "\\lambda = \\frac{v}{f} " },
+  { label: "I = E/(R+r)", insert: "I = \\frac{\\mathcal{E}}{R+r} " },
+  { label: "ΔU = A + Q", insert: "\\Delta U = A + Q " },
+  { label: "pV/T = const", insert: "\\frac{p_1 V_1}{T_1} = \\frac{p_2 V_2}{T_2} " },
+  { label: "Δ", insert: "Δ" },
+  { label: "ω", insert: "ω" },
+  { label: "λ", insert: "λ" },
+  { label: "μ", insert: "μ" },
+  { label: "α", insert: "α" },
+  { label: "π", insert: "π" },
+  { label: "×10^", insert: "\\times 10^{}" }
+];
+
 const BENCHMARK_QUERIES = [
   { query: "công thức tính tốc độ đổi km/h sang m/s", expectedId: "L7-C1-01" },
   { query: "tần số dao động độ cao của âm thanh", expectedId: "L7-C2-01" },
@@ -625,39 +878,27 @@ const ERROR_CATEGORIES = [
 ];
 
 /* =========================================================================
-   2. BỘ TRUY XUẤT TF-IDF + COSINE SIMILARITY (CLIENT-SIDE VECTOR SPACE MODEL)
+   2. BỘ TRUY XUẤT TF-IDF + COSINE SIMILARITY
    ========================================================================= */
 const VN_STOPWORDS = new Set([
   "là","của","và","các","có","trong","cho","với","được","khi","như","một","những","này","đó",
   "thì","ở","tại","về","theo","từ","đến","để","tính","hỏi","làm","sao","bạn","em","tôi","mình",
-  "gì","nào","bao","nhiêu","giúp","với","ạ","nhé","không","bị","do","vì","nếu","nhưng","hay"
+  "gì","nào","bao","nhiêu","giúp","ạ","nhé","không","bị","do","vì","nếu","nhưng","hay"
 ]);
 
 function normalizeAndTokenize(text) {
-  return text
-    .toLowerCase()
-    .replace(/[^\p{L}\p{N}\s]/gu, " ")
-    .split(/\s+/)
-    .filter(w => w.length > 1 && !VN_STOPWORDS.has(w));
+  return text.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, " ").split(/\s+/).filter(w => w.length > 1 && !VN_STOPWORDS.has(w));
 }
 
-// Xây dựng chỉ mục TF-IDF 1 lần khi tải trang
 const TFIDF_INDEX = (() => {
-  const docsTokens = KNOWLEDGE_BASE.map(doc => {
-    const raw = `${doc.title} ${doc.title} ${doc.chapter} lớp ${doc.grade} ${doc.content} ${doc.conditions} ${doc.common_errors}`;
-    return normalizeAndTokenize(raw);
-  });
-
+  const docsTokens = KNOWLEDGE_BASE.map(doc =>
+    normalizeAndTokenize(`${doc.title} ${doc.title} ${doc.chapter} lớp ${doc.grade} ${doc.content} ${doc.conditions} ${doc.common_errors}`)
+  );
   const df = {};
-  docsTokens.forEach(tokens => {
-    new Set(tokens).forEach(t => { df[t] = (df[t] || 0) + 1; });
-  });
-
+  docsTokens.forEach(tokens => new Set(tokens).forEach(t => { df[t] = (df[t] || 0) + 1; }));
   const N = KNOWLEDGE_BASE.length;
   const idf = {};
-  Object.keys(df).forEach(t => {
-    idf[t] = Math.log((N + 1) / (df[t] + 1)) + 1;
-  });
+  Object.keys(df).forEach(t => { idf[t] = Math.log((N + 1) / (df[t] + 1)) + 1; });
 
   const vectors = docsTokens.map(tokens => {
     const tf = {};
@@ -671,7 +912,6 @@ const TFIDF_INDEX = (() => {
     });
     return { vec, norm: Math.sqrt(norm) || 1 };
   });
-
   return { idf, vectors };
 })();
 
@@ -683,8 +923,7 @@ function retrieveTopK(query, gradeFilter = "all", k = 3) {
   const qVec = {};
   let qNorm = 0;
   Object.keys(qTf).forEach(t => {
-    const idfVal = TFIDF_INDEX.idf[t] || 1;
-    const w = (qTf[t] / Math.max(qTokens.length, 1)) * idfVal;
+    const w = (qTf[t] / Math.max(qTokens.length, 1)) * (TFIDF_INDEX.idf[t] || 1);
     qVec[t] = w;
     qNorm += w * w;
   });
@@ -693,13 +932,10 @@ function retrieveTopK(query, gradeFilter = "all", k = 3) {
   const scored = KNOWLEDGE_BASE.map((doc, idx) => {
     const { vec, norm } = TFIDF_INDEX.vectors[idx];
     let dot = 0;
-    Object.keys(qVec).forEach(t => {
-      if (vec[t]) dot += qVec[t] * vec[t];
-    });
+    Object.keys(qVec).forEach(t => { if (vec[t]) dot += qVec[t] * vec[t]; });
     let cosine = dot / (qNorm * norm);
-    // Ưu tiên nhẹ khối lớp đang chọn trong Hồ sơ (không loại trừ hoàn toàn kiến thức liên lớp)
     if (gradeFilter !== "all" && doc.grade === gradeFilter && cosine > 0) {
-      cosine = Math.min(1, cosine * 1.15);
+      cosine = Math.min(1, cosine * 1.18);
     }
     return { doc, score: cosine };
   });
@@ -709,48 +945,153 @@ function retrieveTopK(query, gradeFilter = "all", k = 3) {
 }
 
 /* =========================================================================
-   3. QUẢN LÝ TRẠNG THÁI, HỒ SƠ & NHẬT KÝ KHAI PHÁ DỮ LIỆU
+   3. QUẢN LÝ HỒ SƠ ĐA HỌC SINH, KHỐI LỚP & CHẾ ĐỘ GIA SƯ
    ========================================================================= */
-let config = JSON.parse(localStorage.getItem("phys_cfg") || "{}");
-config = {
-  apiKey: config.apiKey || "",
-  model: config.model || "gemini-2.5-flash",
-  name: config.name || "",
-  grade: config.grade || "10",
-  mode: config.mode || "diagnostic"
+const DEFAULT_PROFILES = [
+  { id: "p_default", name: "Học sinh mặc định", level: "Mức Khá" }
+];
+
+let state = JSON.parse(localStorage.getItem("phys_app_state") || "{}");
+state = {
+  apiKey: state.apiKey || "",
+  model: state.model || "gemini-2.5-flash",
+  grade: state.grade || "all",
+  mode: state.mode || "explain",
+  profiles: Array.isArray(state.profiles) && state.profiles.length ? state.profiles : DEFAULT_PROFILES,
+  activeProfileId: state.activeProfileId || "p_default"
 };
 
-let chatHistory = []; // Lưu ngữ cảnh hội thoại cho Gemini
+let chatHistory = [];
 let dmLogs = JSON.parse(localStorage.getItem("phys_dm_logs") || "[]");
-let stagedImage = null; // { mimeType, base64, dataUrl }
+let stagedImage = null;
 
-function updateStatusPill() {
-  const el = document.getElementById("apiStatus");
-  if (config.apiKey.trim()) {
-    el.className = "status-pill status-ok";
-    el.textContent = "✅ Sẵn sàng";
-  } else {
-    el.className = "status-pill status-warn";
-    el.textContent = "⚠ Nhập API Key";
-  }
+function persistState() {
+  localStorage.setItem("phys_app_state", JSON.stringify(state));
 }
 
-function saveSettings() {
-  config.apiKey = document.getElementById("cfgKey").value.trim();
-  config.model = document.getElementById("cfgModel").value.trim() || "gemini-2.5-flash";
-  config.name = document.getElementById("cfgName").value.trim();
-  config.grade = document.getElementById("cfgGrade").value;
-  config.mode = document.getElementById("cfgMode").value;
-  localStorage.setItem("phys_cfg", JSON.stringify(config));
-  updateStatusPill();
+function getActiveProfile() {
+  return state.profiles.find(p => p.id === state.activeProfileId) || state.profiles[0];
+}
+
+function syncUIState() {
+  // Status pill
+  const statusEl = document.getElementById("apiStatus");
+  if (state.apiKey.trim()) {
+    statusEl.className = "status-badge status-ok";
+    statusEl.textContent = "✅ Sẵn sàng";
+  } else {
+    statusEl.className = "status-badge status-warn";
+    statusEl.textContent = "✕ Chưa nhập Key";
+  }
+
+  // Grade buttons & header badge
+  document.querySelectorAll(".grade-all-btn, .grade-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.grade === state.grade);
+  });
+  document.getElementById("headerGradeBadge").textContent =
+    state.grade === "all" ? "Lớp 7–12" : `Lớp ${state.grade}`;
+
+  // Tutor mode cards & header sub
+  const modeNames = {
+    explain: "Hỏi đáp & Giải thích · SGK Cánh Diều",
+    quiz: "Đánh giá trắc nghiệm · Luyện tập A/B/C/D",
+    diagnostic: "Chấm lỗi & Phân tích 3 bước · SGK Cánh Diều"
+  };
+  document.querySelectorAll(".mode-card").forEach(card => {
+    card.classList.toggle("active", card.dataset.mode === state.mode);
+  });
+  document.getElementById("headerModeSub").textContent = modeNames[state.mode] || modeNames.explain;
+
+  // Sidebar profile text
+  const prof = getActiveProfile();
+  document.getElementById("sidebarProfileText").textContent = `${prof.name} • ${prof.level}`;
+}
+
+function selectGrade(g) {
+  state.grade = g;
+  persistState();
+  syncUIState();
+}
+
+function selectMode(m) {
+  state.mode = m;
+  persistState();
+  syncUIState();
+}
+
+function toggleSidebar() {
+  document.getElementById("sidebar").classList.toggle("collapsed");
+}
+
+function toggleFormulaPalette() {
+  const p = document.getElementById("formulaPalette");
+  const btn = document.getElementById("formulaToggleBtn");
+  p.classList.toggle("open");
+  btn.classList.toggle("active", p.classList.contains("open"));
+}
+
+function insertSymbol(str) {
+  const inp = document.getElementById("chatInput");
+  const start = inp.selectionStart ?? inp.value.length;
+  const end = inp.selectionEnd ?? inp.value.length;
+  inp.value = inp.value.slice(0, start) + str + inp.value.slice(end);
+  inp.focus();
+  inp.selectionStart = inp.selectionEnd = start + str.length;
+}
+
+/* Profile Modal Handlers */
+function renderProfileModalFields() {
+  document.getElementById("cfgKey").value = state.apiKey;
+  document.getElementById("cfgModel").value = state.model;
+  const sel = document.getElementById("profileSelector");
+  sel.innerHTML = state.profiles.map(p =>
+    `<option value="${p.id}" ${p.id === state.activeProfileId ? "selected" : ""}>${p.name} (${p.level})</option>`
+  ).join("");
+  const cur = getActiveProfile();
+  document.getElementById("profName").value = cur.name;
+  document.getElementById("profLevel").value = cur.level;
+}
+
+function loadSelectedProfile() {
+  state.activeProfileId = document.getElementById("profileSelector").value;
+  const cur = getActiveProfile();
+  document.getElementById("profName").value = cur.name;
+  document.getElementById("profLevel").value = cur.level;
+}
+
+function createNewProfile() {
+  const newId = "p_" + Date.now();
+  state.profiles.push({ id: newId, name: `Học sinh ${state.profiles.length + 1}`, level: "Mức Khá" });
+  state.activeProfileId = newId;
+  renderProfileModalFields();
+}
+
+function deleteCurrentProfile() {
+  if (state.profiles.length <= 1) {
+    alert("Cần giữ lại ít nhất 1 hồ sơ học sinh.");
+    return;
+  }
+  state.profiles = state.profiles.filter(p => p.id !== state.activeProfileId);
+  state.activeProfileId = state.profiles[0].id;
+  renderProfileModalFields();
+}
+
+function saveSettingsAndProfile() {
+  state.apiKey = document.getElementById("cfgKey").value.trim();
+  state.model = document.getElementById("cfgModel").value.trim() || "gemini-2.5-flash";
+  const cur = getActiveProfile();
+  cur.name = document.getElementById("profName").value.trim() || "Học sinh mặc định";
+  cur.level = document.getElementById("profLevel").value;
+  persistState();
+  syncUIState();
   closeModal("settingsModal");
 }
 
 async function fetchAvailableModels() {
-  const key = document.getElementById("cfgKey").value.trim() || config.apiKey;
+  const key = document.getElementById("cfgKey").value.trim() || state.apiKey;
   const hint = document.getElementById("modelHint");
-  if (!key) { hint.textContent = "Vui lòng nhập API Key trước khi kiểm tra."; return; }
-  hint.textContent = "Đang kiểm tra danh sách model từ Google...";
+  if (!key) { hint.textContent = "Hãy nhập API Key trước khi kiểm tra."; return; }
+  hint.textContent = "Đang kiểm tra danh sách model...";
   try {
     const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`);
     const data = await res.json();
@@ -758,36 +1099,31 @@ async function fetchAvailableModels() {
     const valid = (data.models || [])
       .filter(m => (m.supportedGenerationMethods || []).includes("generateContent") && m.name.includes("flash"))
       .map(m => m.name.replace("models/", ""));
-    const dl = document.getElementById("modelSuggestions");
-    dl.innerHTML = valid.map(m => `<option value="${m}"></option>`).join("");
+    document.getElementById("modelSuggestions").innerHTML = valid.map(m => `<option value="${m}"></option>`).join("");
     if (valid.length) {
       document.getElementById("cfgModel").value = valid[0];
-      hint.textContent = `Đã tìm thấy ${valid.length} model Flash khả dụng (đã tự chọn: ${valid[0]}).`;
+      hint.textContent = `Tìm thấy ${valid.length} model Flash khả dụng (đã chọn: ${valid[0]}).`;
     } else {
-      hint.textContent = "Không thấy model Flash, hãy kiểm tra quyền của API Key.";
+      hint.textContent = "Không thấy model Flash nào khả dụng.";
     }
   } catch (e) {
-    hint.textContent = "Lỗi kiểm tra: " + e.message;
+    hint.textContent = "Lỗi: " + e.message;
   }
 }
 
 /* =========================================================================
-   4. RENDER MARKDOWN + BẢO VỆ CÔNG THỨC LATEX
+   4. MARKDOWN + BẢO VỆ LATEX
    ========================================================================= */
 function renderSafeMarkdown(text) {
   const mathStore = [];
-  let protectedText = text.replace(/\$\$[\s\S]+?\$\$|\$[^\n$]+?\$/g, match => {
-    const idx = mathStore.push(match) - 1;
-    return `@@MATH_${idx}@@`;
-  });
+  let protectedText = text.replace(/\$\$[\s\S]+?\$\$|\$[^\n$]+?\$/g, m => `@@MATH_${mathStore.push(m) - 1}@@`);
   let html = marked.parse(protectedText, { breaks: true });
-  html = html.replace(/@@MATH_(\d+)@@/g, (_, i) => mathStore[Number(i)]);
-  return html;
+  return html.replace(/@@MATH_(\d+)@@/g, (_, i) => mathStore[Number(i)]);
 }
 
-function typesetMath(element) {
+function typesetMath(el) {
   if (typeof renderMathInElement === "function") {
-    renderMathInElement(element, {
+    renderMathInElement(el, {
       delimiters: [
         { left: "$$", right: "$$", display: true },
         { left: "$", right: "$", display: false }
@@ -798,7 +1134,7 @@ function typesetMath(element) {
 }
 
 /* =========================================================================
-   5. SYSTEM PROMPT: KHUNG CHẨN ĐOÁN 3 BƯỚC + RÀNG BUỘC SGK CÁNH DIỀU
+   5. SYSTEM PROMPT THEO 3 CHẾ ĐỘ GIA SƯ + RÀNG BUỘC SGK CÁNH DIỀU
    ========================================================================= */
 function buildSystemPrompt(retrievedChunks) {
   const contextText = retrievedChunks.map((item, i) =>
@@ -810,38 +1146,69 @@ function buildSystemPrompt(retrievedChunks) {
     - Lỗi học sinh thường gặp: ${item.doc.common_errors}`
   ).join("\n\n");
 
-  const studentLine = config.name ? `Học sinh tên là ${config.name}, đang học khối ${config.grade}.` : `Học sinh đang học khối ${config.grade}.`;
+  const prof = getActiveProfile();
+  const gradeNote = state.grade === "all" ? "từ Lớp 7 đến Lớp 12" : `trọng tâm Lớp ${state.grade}`;
 
-  const pedagogyRule = config.mode === "diagnostic"
-    ? `QUY TẮC CHẨN ĐOÁN SƯ PHẠM 3 BƯỚC (tham khảo Kestin & Miller và CS50 Duck):
-- Nếu học sinh gửi bài làm, đáp án hoặc lời giải (bằng chữ hoặc ảnh), BẮT BUỘC phản hồi theo đúng 3 bước rõ ràng:
-  **Bước 1 — Xác nhận điểm đúng:** Ghi nhận chính xác bước làm, công thức hoặc tư duy đúng của học sinh.
-  **Bước 2 — Chẩn đoán lỗ hổng:** Chỉ ra cụ thể bước bị sai, lỗi đổi đơn vị, nhầm dấu vectơ hay dùng nhầm điều kiện áp dụng công thức.
-  **Bước 3 — Gợi mở tự sửa:** Đặt 1 câu hỏi gợi mở ngắn gọn để học sinh tự tính lại hoặc tự sửa lỗi; KHÔNG giải hộ trọn gói ngay từ lượt đầu.
-- Nếu học sinh chỉ hỏi lý thuyết/công thức, giải thích ngắn gọn, rõ điều kiện áp dụng và nêu 1 câu hỏi kiểm tra hiểu nhanh ở cuối.`
-    : `QUY TẮC ÔN TẬP: Giải thích mạch lạc khái niệm, công thức, đơn vị SI và điều kiện áp dụng, kèm 1 ví dụ minh họa ngắn.`;
+  let modeInstruction = "";
+  if (state.mode === "diagnostic") {
+    modeInstruction = `CHẾ ĐỘ CHẤM LỖI & PHÂN TÍCH 3 BƯỚC (tham khảo Kestin & Miller và CS50 Duck):
+- Khi học sinh gửi lời giải hoặc đáp án (chữ hoặc ảnh), BẮT BUỘC trả lời theo 3 bước:
+  **Bước 1 — Xác nhận điểm đúng:** Ghi nhận phần công thức, đổi đơn vị hoặc tư duy đúng của học sinh.
+  **Bước 2 — Chẩn đoán lỗ hổng:** Chỉ rõ bước bị sai, lỗi đổi đơn vị, nhầm dấu vectơ hay sai điều kiện áp dụng công thức.
+  **Bước 3 — Gợi mở tự sửa:** Đặt 1 câu hỏi gợi mở nhỏ để học sinh tự tính lại; KHÔNG giải trọn gói ngay từ lượt đầu.`;
+  } else if (state.mode === "quiz") {
+    modeInstruction = `CHẾ ĐỘ ĐÁNH GIÁ TRẮC NGHIỆM:
+- Nếu học sinh yêu cầu luyện tập hoặc vừa trả lời xong câu trước, hãy ra 1 câu hỏi trắc nghiệm 4 lựa chọn (A., B., C., D.) bám sát SGK Cánh Diều ${gradeNote}, kèm dòng ẩn [HAS_MCQ] ở cuối để hiện nút chọn nhanh; CHƯA lộ đáp án ngay.
+- Nếu học sinh vừa chọn A/B/C/D, hãy nhận xét đúng/sai, giải thích ngắn gọn và hỏi xem có muốn làm câu tiếp theo không.`;
+  } else {
+    modeInstruction = `CHẾ ĐỘ HỎI ĐÁP & GIẢI THÍCH:
+- Giải thích rõ ràng khái niệm, công thức, đơn vị SI, điều kiện áp dụng và phương pháp giải theo đúng trình độ ${prof.level} của học sinh.`;
+  }
 
-  return `Bạn là Gia sư AI Vật lý chuyên biệt cho Chương trình GDPT 2018 (bộ sách Cánh Diều lớp 7–12). ${studentLine}
+  return `Bạn là Gia sư AI Vật lý chuyên biệt cho Chương trình GDPT 2018 (bộ sách Cánh Diều, ${gradeNote}).
+Hồ sơ học sinh hiện tại: ${prof.name} (${prof.level}). Điều chỉnh độ sâu giải thích phù hợp với ${prof.level}.
 
-KỸ THUẬT RÀNG BUỘC TÀI LIỆU (tham khảo hệ thống Ethel):
-- Chỉ sử dụng kiến thức, ký hiệu và quy ước của SGK Vật lý Cánh Diều (ví dụ: độ dịch chuyển ký hiệu $d$, công suất $\\mathcal{P}$, định luật I NĐLH $\\Delta U = A + Q$ theo quy ước nhận > 0).
-- Nếu học sinh hỏi ngoài chương trình phổ thông hoặc dùng ký hiệu cũ/khác sách, hãy nhắc lại quy ước chuẩn của SGK Cánh Diều trước khi giải thích.
-- Nếu câu hỏi không thuộc môn Vật lý/KHTN, từ chối lịch sự và dẫn học sinh quay lại bài học Vật lý.
+KỸ THUẬT RÀNG BUỘC TÀI LIỆU (hệ thống Ethel):
+- Chỉ sử dụng kiến thức, ký hiệu và quy ước của SGK Vật lý Cánh Diều (độ dịch chuyển $d$, công suất $\\mathcal{P}$, định luật I NĐLH $\\Delta U = A + Q$ với nhận > 0).
+- Nếu câu hỏi không liên quan Vật lý/KHTN, từ chối lịch sự và hướng học sinh quay lại nội dung Vật lý.
 
-${pedagogyRule}
+${modeInstruction}
 
-ĐỊNH DẠNG CÔNG THỨC: Luôn dùng LaTeX ($...$ cho công thức cùng dòng, $$...$$ cho công thức riêng dòng).
+Luôn dùng LaTeX ($...$ hoặc $$...$$) cho công thức.
+Ở dòng cuối cùng, luôn ghi nhãn phân loại phục vụ Khai phá dữ liệu:
+[LOAI_LOI: <chọn 1 nhãn: Không có lỗi / Hỏi lý thuyết | Quên đổi đơn vị | Nhầm dấu vectơ / Quy ước dấu | Sai điều kiện áp dụng công thức | Nhầm công thức | Hổng khái niệm bản chất>]
 
-PHÂN LOẠI LỖI SAI (phục vụ Khai phá dữ liệu): Ở dòng cuối cùng của câu trả lời, luôn ghi đúng định dạng ẩn sau để hệ thống thống kê:
-[LOAI_LOI: <chọn 1 trong các nhãn: Không có lỗi / Hỏi lý thuyết | Quên đổi đơn vị | Nhầm dấu vectơ / Quy ước dấu | Sai điều kiện áp dụng công thức | Nhầm công thức | Hổng khái niệm bản chất>]
-
-NGỮ CẢNH TRUY XUẤT TỪ KHO DỮ LIỆU SGK (TF-IDF + Cosine Similarity):
+NGỮ CẢNH TRUY XUẤT TF-IDF + COSINE SIMILARITY:
 ${contextText}`;
 }
 
 /* =========================================================================
-   6. GỬI TIN NHẮN & GỌI GEMINI REST API TRỰC TIẾP TỪ TRÌNH DUYỆT
+   6. GỬI & HIỂN THỊ HỘI THOẠI
    ========================================================================= */
+function showWelcomeCard() {
+  const box = document.getElementById("chatBox");
+  box.innerHTML = `
+    <div class="welcome-card">
+      <div class="welcome-head">
+        <div class="welcome-icon">📖</div>
+        <div>
+          <h3>Hướng dẫn sử dụng</h3>
+          <p>Gia sư AI học tập &amp; đánh giá kiến thức Vật lý SGK Cánh Diều</p>
+        </div>
+      </div>
+      <ul>
+        <li>Chọn <strong>Khối lớp (7–12)</strong> và <strong>Chế độ gia sư</strong> ở thanh bên trái theo nhu cầu học tập.</li>
+        <li>Bấm biểu tượng <strong>Máy ảnh (📷)</strong> để chụp trực tiếp đề bài trong sách, bấm <strong>Ảnh (🖼️)</strong> để chọn hình, hoặc bấm <strong>Σ Công thức</strong> để chèn nhanh ký hiệu.</li>
+        <li>Bấm <strong>⚙️ Hồ sơ</strong> góc trên bên phải để nhập <strong>Gemini API Key</strong> và chuyển đổi hồ sơ từng học sinh; bấm <strong>📊 KPDL</strong> để xem thống kê và xuất dữ liệu CSV.</li>
+      </ul>
+    </div>`;
+}
+
+function startNewChat() {
+  chatHistory = [];
+  showWelcomeCard();
+}
+
 function appendMessage(role, contentHtml, meta = null) {
   const box = document.getElementById("chatBox");
   const wrap = document.createElement("div");
@@ -851,6 +1218,13 @@ function appendMessage(role, contentHtml, meta = null) {
     wrap.innerHTML = `<div class="bubble">${contentHtml}</div>`;
   } else {
     const msgId = "msg_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
+    let mcqHtml = "";
+    if (meta?.hasMcq) {
+      mcqHtml = `<div class="mcq-bar">${["A","B","C","D"].map(opt =>
+        `<button class="mcq-btn" onclick="quickSend('Em chọn đáp án ${opt}')">Chọn ${opt}</button>`
+      ).join("")}</div>`;
+    }
+
     let toolsHtml = "";
     if (meta && meta.logIndex !== undefined) {
       const ragList = meta.retrieved.map(r =>
@@ -870,28 +1244,16 @@ function appendMessage(role, contentHtml, meta = null) {
           <button class="chip-btn" onclick="toggleSubPanel('${msgId}_rubric', this)">⭐ Đánh giá Rubric &amp; Nhãn lỗi</button>
           <span style="color:var(--muted); margin-left:auto;">Nhãn: <strong id="${msgId}_errLabel">${meta.errorType}</strong></span>
         </div>
-        <div id="${msgId}_rag" class="rag-panel">${ragList}</div>
-        <div id="${msgId}_rubric" class="rubric-panel">
+        <div id="${msgId}_rag" class="sub-panel">${ragList}</div>
+        <div id="${msgId}_rubric" class="sub-panel">
           <div class="rubric-grid">
-            <div>
-              <label>1. Chính xác Vật lý (1–5)</label>
-              <select id="${msgId}_r1">${[5,4,3,2,1].map(n => `<option value="${n}">${n} điểm</option>`).join("")}</select>
-            </div>
-            <div>
-              <label>2. Bám sát SGK Cánh Diều</label>
-              <select id="${msgId}_r2">${[5,4,3,2,1].map(n => `<option value="${n}">${n} điểm</option>`).join("")}</select>
-            </div>
-            <div>
-              <label>3. Tính gợi mở sư phạm</label>
-              <select id="${msgId}_r3">${[5,4,3,2,1].map(n => `<option value="${n}">${n} điểm</option>`).join("")}</select>
-            </div>
-            <div>
-              <label>Phân loại lỗi học sinh</label>
-              <select id="${msgId}_err">${errOptions}</select>
-            </div>
+            <div><label>1. Chính xác Vật lý (1–5)</label><select id="${msgId}_r1">${[5,4,3,2,1].map(n => `<option value="${n}">${n} điểm</option>`).join("")}</select></div>
+            <div><label>2. Bám sát SGK Cánh Diều</label><select id="${msgId}_r2">${[5,4,3,2,1].map(n => `<option value="${n}">${n} điểm</option>`).join("")}</select></div>
+            <div><label>3. Tính gợi mở sư phạm</label><select id="${msgId}_r3">${[5,4,3,2,1].map(n => `<option value="${n}">${n} điểm</option>`).join("")}</select></div>
+            <div><label>Phân loại lỗi học sinh</label><select id="${msgId}_err">${errOptions}</select></div>
           </div>
-          <button class="btn btn-primary" style="padding:5px 10px; font-size:12px;" onclick="saveRubric(${meta.logIndex}, '${msgId}')">💾 Lưu đánh giá vào Log KPDL</button>
-          <span id="${msgId}_saved" style="color:#34d399; font-size:12px; margin-left:8px;"></span>
+          <button class="btn btn-primary" style="padding:5px 10px; font-size:12px;" onclick="saveRubric(${meta.logIndex}, '${msgId}')">💾 Lưu vào Log KPDL</button>
+          <span id="${msgId}_saved" style="color:#059669; font-size:12px; margin-left:8px;"></span>
         </div>`;
     }
 
@@ -899,6 +1261,7 @@ function appendMessage(role, contentHtml, meta = null) {
       <div class="avatar">Φ</div>
       <div class="bubble">
         <div class="bot-content">${contentHtml}</div>
+        ${mcqHtml}
         ${toolsHtml}
       </div>`;
   }
@@ -910,8 +1273,7 @@ function appendMessage(role, contentHtml, meta = null) {
 }
 
 function toggleSubPanel(id, btn) {
-  const el = document.getElementById(id);
-  el.classList.toggle("open");
+  document.getElementById(id).classList.toggle("open");
   btn.classList.toggle("active");
 }
 
@@ -926,12 +1288,17 @@ function saveRubric(logIndex, msgId) {
   document.getElementById(`${msgId}_saved`).textContent = "Đã lưu!";
 }
 
+function quickSend(txt) {
+  document.getElementById("chatInput").value = txt;
+  sendMessage();
+}
+
 async function sendMessage() {
   const input = document.getElementById("chatInput");
   const text = input.value.trim();
   if (!text && !stagedImage) return;
 
-  if (!config.apiKey) {
+  if (!state.apiKey) {
     openModal("settingsModal");
     return;
   }
@@ -939,10 +1306,9 @@ async function sendMessage() {
   const sendBtn = document.getElementById("sendBtn");
   sendBtn.disabled = true;
 
-  // Hiển thị tin nhắn học sinh
   let userHtml = "";
-  if (stagedImage) userHtml += `<img class="preview-img" src="${stagedImage.dataUrl}" alt="Bài làm" />`;
-  userHtml += `<div>${text ? text.replace(/</g, "&lt;") : "<em>[Đã gửi hình ảnh bài tập]</em>"}</div>`;
+  if (stagedImage) userHtml += `<img class="preview-img" src="${stagedImage.dataUrl}" alt="Ảnh bài tập" />`;
+  userHtml += `<div>${text ? text.replace(/</g, "&lt;") : "<em>[Đã gửi ảnh bài tập]</em>"}</div>`;
   appendMessage("user", userHtml);
 
   const queryForRag = text || "phân tích bài tập vật lý trong ảnh";
@@ -950,23 +1316,17 @@ async function sendMessage() {
   input.value = "";
   clearImage();
 
-  // 1. Truy xuất TF-IDF + Cosine Similarity
-  const retrieved = retrieveTopK(queryForRag, config.grade, 3);
+  const retrieved = retrieveTopK(queryForRag, state.grade, 3);
   const systemPrompt = buildSystemPrompt(retrieved);
-
-  // Placeholder đang xử lý
   const loadingEl = appendMessage("bot", `<span style="color:var(--muted);">⏳ Đang truy xuất TF-IDF &amp; đối chiếu SGK Cánh Diều...</span>`);
 
-  // Chuẩn bị payload Gemini
   const userParts = [];
   if (text) userParts.push({ text });
-  if (currentImg) {
-    userParts.push({ inline_data: { mime_type: currentImg.mimeType, data: currentImg.base64 } });
-  }
+  if (currentImg) userParts.push({ inline_data: { mime_type: currentImg.mimeType, data: currentImg.base64 } });
   const contents = [...chatHistory.slice(-6), { role: "user", parts: userParts }];
 
   try {
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(config.model)}:generateContent?key=${encodeURIComponent(config.apiKey)}`;
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(state.model)}:generateContent?key=${encodeURIComponent(state.apiKey)}`;
     const res = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -980,71 +1340,74 @@ async function sendMessage() {
     const data = await res.json();
     if (!res.ok) throw new Error(data.error?.message || `HTTP ${res.status}`);
 
-    let rawReply = data.candidates?.[0]?.content?.parts?.[0]?.text || "Không nhận được phản hồi từ mô hình.";
+    let rawReply = data.candidates?.[0]?.content?.parts?.[0]?.text || "Không nhận được phản hồi.";
+    const hasMcq = /\[HAS_MCQ\]/i.test(rawReply);
+    rawReply = rawReply.replace(/\[HAS_MCQ\]/gi, "").trim();
 
-    // Tách nhãn lỗi tự động [LOAI_LOI: ...]
     let detectedError = "Không có lỗi / Hỏi lý thuyết";
     const matchErr = rawReply.match(/\[LOAI_LOI:\s*([^\]]+)\]/i);
     if (matchErr) {
-      const candidate = matchErr[1].trim();
-      const matched = ERROR_CATEGORIES.find(c => candidate.toLowerCase().includes(c.toLowerCase().split(" ")[0]));
+      const cand = matchErr[1].trim();
+      const matched = ERROR_CATEGORIES.find(c => cand.toLowerCase().includes(c.toLowerCase().split(" ")[0]));
       if (matched) detectedError = matched;
       rawReply = rawReply.replace(/\[LOAI_LOI:\s*[^\]]+\]/gi, "").trim();
     }
 
-    // Lưu lịch sử hội thoại & Log Khai phá dữ liệu
     chatHistory.push({ role: "user", parts: [{ text: text || "[Ảnh bài tập]" }] });
     chatHistory.push({ role: "model", parts: [{ text: rawReply }] });
 
-    const logEntry = {
+    const prof = getActiveProfile();
+    const logIndex = dmLogs.push({
       timestamp: new Date().toISOString(),
-      grade_setting: config.grade,
+      student_profile: `${prof.name} (${prof.level})`,
+      grade_setting: state.grade,
+      tutor_mode: state.mode,
       query: text || "[Ảnh bài tập]",
       top1_id: retrieved[0]?.doc.id || "",
       top1_cosine: Number((retrieved[0]?.score || 0).toFixed(4)),
       top3_ids: retrieved.map(r => r.doc.id).join(" | "),
       error_type: detectedError,
-      r_accuracy: "",
-      r_curriculum: "",
-      r_pedagogy: ""
-    };
-    const logIndex = dmLogs.push(logEntry) - 1;
+      r_accuracy: "", r_curriculum: "", r_pedagogy: ""
+    }) - 1;
     localStorage.setItem("phys_dm_logs", JSON.stringify(dmLogs));
 
     loadingEl.remove();
-    appendMessage("bot", renderSafeMarkdown(rawReply), { retrieved, logIndex, errorType: detectedError });
+    appendMessage("bot", renderSafeMarkdown(rawReply), { retrieved, logIndex, errorType: detectedError, hasMcq });
   } catch (err) {
     loadingEl.remove();
-    appendMessage("bot", `<span style="color:var(--danger);">❌ Lỗi gọi Gemini API: ${err.message}. Hãy bấm nút <strong>⚙️ Hồ sơ</strong> để kiểm tra API Key hoặc bấm <strong>Kiểm tra model</strong>.</span>`);
+    appendMessage("bot", `<span style="color:#dc2626;">❌ Lỗi gọi Gemini API: ${err.message}. Hãy mở <strong>⚙️ Hồ sơ</strong> để kiểm tra API Key hoặc bấm <strong>Kiểm tra model</strong>.</span>`);
   } finally {
     sendBtn.disabled = false;
   }
 }
 
 /* =========================================================================
-   7. ĐÍNH KÈM ẢNH, TRA CỨU CÔNG THỨC & CÔNG CỤ KHAI PHÁ DỮ LIỆU
+   7. XỬ LÝ ẢNH (CHỤP / CHỌN / DÁN CTRL+V) & CÔNG CỤ KPDL
    ========================================================================= */
-function handleImageUpload(e) {
-  const file = e.target.files[0];
+function processImageFile(file) {
   if (!file) return;
   const reader = new FileReader();
   reader.onload = () => {
     const dataUrl = reader.result;
-    stagedImage = {
-      mimeType: file.type || "image/jpeg",
-      base64: dataUrl.split(",")[1],
-      dataUrl
-    };
+    stagedImage = { mimeType: file.type || "image/jpeg", base64: dataUrl.split(",")[1], dataUrl };
     document.getElementById("stagedPreview").src = dataUrl;
-    document.getElementById("stagedName").textContent = file.name;
+    document.getElementById("stagedName").textContent = file.name || "Ảnh dán từ bộ nhớ tạm";
     document.getElementById("imgStaging").style.display = "flex";
   };
   reader.readAsDataURL(file);
 }
 
+function handleImageUpload(e) { processImageFile(e.target.files[0]); }
+
+document.addEventListener("paste", e => {
+  const item = Array.from(e.clipboardData?.items || []).find(i => i.type.startsWith("image/"));
+  if (item) processImageFile(item.getAsFile());
+});
+
 function clearImage() {
   stagedImage = null;
-  document.getElementById("imageFile").value = "";
+  document.getElementById("cameraInput").value = "";
+  document.getElementById("galleryInput").value = "";
   document.getElementById("imgStaging").style.display = "none";
 }
 
@@ -1054,11 +1417,10 @@ function renderFormulaModal(selectedGrade = "10") {
     `<button class="tab-btn ${g === selectedGrade ? "active" : ""}" onclick="renderFormulaModal('${g}')">Lớp ${g}</button>`
   ).join("");
 
-  const items = KNOWLEDGE_BASE.filter(k => k.grade === selectedGrade);
   const list = document.getElementById("formulaList");
-  list.innerHTML = items.map(k => `
+  list.innerHTML = KNOWLEDGE_BASE.filter(k => k.grade === selectedGrade).map(k => `
     <div class="formula-card">
-      <h4>${k.title} <span class="badge">${k.id}</span></h4>
+      <h4>${k.title} <span class="grade-pill">${k.id}</span></h4>
       <div class="meta">Chương: ${k.chapter} · Loại: ${k.type}</div>
       <div>${k.formula}</div>
       <div class="cond"><strong>Điều kiện:</strong> ${k.conditions}</div>
@@ -1069,32 +1431,29 @@ function renderFormulaModal(selectedGrade = "10") {
 }
 
 function renderDataMiningModal() {
-  // 1. EDA
   document.getElementById("edaSummary").innerHTML =
-    `Tổng số đoạn kiến thức chuẩn hóa: <strong>${KNOWLEDGE_BASE.length} chunks</strong> (Lớp 7–12) · Tổng số lượt tương tác đã ghi nhận: <strong>${dmLogs.length}</strong>.`;
+    `Tổng đoạn kiến thức chuẩn hóa: <strong>${KNOWLEDGE_BASE.length} chunks</strong> (Lớp 7–12) · Tổng lượt tương tác đã ghi nhận: <strong>${dmLogs.length}</strong>.`;
 
   const gradeCounts = {};
   KNOWLEDGE_BASE.forEach(k => { gradeCounts[k.grade] = (gradeCounts[k.grade] || 0) + 1; });
   const maxG = Math.max(...Object.values(gradeCounts), 1);
   document.getElementById("gradeBars").innerHTML = ["7","8","9","10","11","12"].map(g => {
     const c = gradeCounts[g] || 0;
-    return `<div class="bar-row"><span style="width:55px;">Lớp ${g}</span><div class="bar-track"><div class="bar-fill" style="width:${(c/maxG)*100}%"></div></div><span style="width:32px;text-align:right;">${c}</span></div>`;
+    return `<div class="bar-row"><span style="width:55px;">Lớp ${g}</span><div class="bar-track"><div class="bar-fill" style="width:${(c/maxG)*100}%"></div></div><span style="width:28px;text-align:right;">${c}</span></div>`;
   }).join("");
 
-  // Phân bố lỗi sai
   const errCounts = {};
   dmLogs.forEach(l => { errCounts[l.error_type] = (errCounts[l.error_type] || 0) + 1; });
   const maxE = Math.max(...Object.values(errCounts), 1);
   document.getElementById("errorBars").innerHTML = dmLogs.length === 0
-    ? `<span style="font-size:12.5px; color:var(--muted);">Chưa có dữ liệu tương tác. Hãy gửi câu hỏi hoặc bài làm để hệ thống ghi nhận mẫu lỗi sai.</span>`
+    ? `<span style="font-size:12.5px; color:var(--muted);">Chưa có dữ liệu tương tác. Hãy thử gửi câu hỏi hoặc bài làm sai để thống kê.</span>`
     : ERROR_CATEGORIES.map(cat => {
         const c = errCounts[cat] || 0;
         return `<div class="bar-row"><span style="width:210px;">${cat}</span><div class="bar-track"><div class="bar-fill" style="width:${(c/maxE)*100}%; background:#f59e0b;"></div></div><span style="width:28px;text-align:right;">${c}</span></div>`;
       }).join("");
 
-  // Thống kê Rubric
   const rated = dmLogs.filter(l => l.r_accuracy !== "");
-  if (rated.length === 0) {
+  if (!rated.length) {
     document.getElementById("rubricStats").textContent = "Chưa có lượt đánh giá Rubric nào.";
   } else {
     const avg = key => (rated.reduce((s, r) => s + Number(r[key]), 0) / rated.length).toFixed(2);
@@ -1102,16 +1461,16 @@ function renderDataMiningModal() {
       `Số mẫu đã chấm: <strong>${rated.length}</strong> | Chính xác Vật lý: <strong>${avg("r_accuracy")}/5</strong> | Bám sát SGK: <strong>${avg("r_curriculum")}/5</strong> | Gợi mở sư phạm: <strong>${avg("r_pedagogy")}/5</strong>`;
   }
 
-  // 3. Bảng Logs
   const wrap = document.getElementById("logTableWrap");
-  if (dmLogs.length === 0) {
+  if (!dmLogs.length) {
     wrap.innerHTML = `<p style="font-size:12.5px; color:var(--muted);">Chưa có bản ghi nào.</p>`;
   } else {
     wrap.innerHTML = `<table class="eval-table">
-      <thead><tr><th>Câu hỏi / Bài làm</th><th>Top-1 RAG</th><th>Cosine</th><th>Nhãn lỗi sai</th><th>Rubric (VL/SGK/SP)</th></tr></thead>
+      <thead><tr><th>Hồ sơ</th><th>Câu hỏi / Bài làm</th><th>Top-1 RAG</th><th>Cosine</th><th>Nhãn lỗi sai</th><th>Rubric</th></tr></thead>
       <tbody>${dmLogs.slice().reverse().map(l => `
         <tr>
-          <td>${l.query.slice(0, 60).replace(/</g, "&lt;")}</td>
+          <td>${(l.student_profile || "").split(" (")[0]}</td>
+          <td>${l.query.slice(0, 50).replace(/</g, "&lt;")}</td>
           <td>${l.top1_id}</td>
           <td>${l.top1_cosine}</td>
           <td>${l.error_type}</td>
@@ -1126,43 +1485,34 @@ function runIRBenchmark() {
   const rows = BENCHMARK_QUERIES.map((item, i) => {
     const top3 = retrieveTopK(item.query, "all", 3);
     const ids = top3.map(r => r.doc.id);
-    const rank = ids.indexOf(item.expectedId) + 1; // 1..3 hoặc 0 nếu trượt
-    if (rank > 0) {
-      hitAt3 += 1;
-      mrrSum += 1 / rank;
-    }
+    const rank = ids.indexOf(item.expectedId) + 1;
+    if (rank > 0) { hitAt3 += 1; mrrSum += 1 / rank; }
     return `<tr>
       <td>${i + 1}</td>
       <td>${item.query}</td>
       <td><strong>${item.expectedId}</strong></td>
       <td>${ids.join(", ")}</td>
-      <td style="color:${rank > 0 ? "#34d399" : "#ef4444"}; font-weight:600;">${rank > 0 ? `Top ${rank}` : "Trượt"}</td>
+      <td style="color:${rank > 0 ? "#059669" : "#dc2626"}; font-weight:600;">${rank > 0 ? `Top ${rank}` : "Trượt"}</td>
     </tr>`;
   }).join("");
 
   const n = BENCHMARK_QUERIES.length;
-  const recallAt3 = (hitAt3 / n) * 100;
-  const precisionAt3 = (hitAt3 / (n * 3)) * 100; // Mỗi câu có 1 nhãn đúng duy nhất => max P@3 = 33.3%
-  const mrr = mrrSum / n;
-
   document.getElementById("irResults").innerHTML = `
     <div class="formula-card" style="margin-bottom:10px;">
       <strong>Kết quả trên ${n} câu hỏi kiểm thử chuẩn (TF-IDF + Cosine):</strong><br/>
-      • <strong>Recall@3 (Hit Rate@3):</strong> ${recallAt3.toFixed(1)}% (${hitAt3}/${n} câu tìm đúng đoạn SGK trong Top 3)<br/>
-      • <strong>Precision@3:</strong> ${precisionAt3.toFixed(1)}% (trần lý thuyết 33,3% khi mỗi câu có 1 tài liệu đích)<br/>
-      • <strong>MRR (Mean Reciprocal Rank):</strong> ${mrr.toFixed(3)}
+      • <strong>Recall@3 (Hit Rate@3):</strong> ${((hitAt3 / n) * 100).toFixed(1)}% (${hitAt3}/${n} câu tìm đúng đoạn SGK trong Top 3)<br/>
+      • <strong>Precision@3:</strong> ${((hitAt3 / (n * 3)) * 100).toFixed(1)}% (trần lý thuyết 33,3% khi mỗi câu có 1 tài liệu đích)<br/>
+      • <strong>MRR (Mean Reciprocal Rank):</strong> ${(mrrSum / n).toFixed(3)}
     </div>
-    <div style="overflow-x:auto;">
-      <table class="eval-table">
-        <thead><tr><th>#</th><th>Câu truy vấn</th><th>Đích</th><th>Top-3 truy xuất</th><th>Kết quả</th></tr></thead>
-        <tbody>${rows}</tbody>
-      </table>
-    </div>`;
+    <div style="overflow-x:auto;"><table class="eval-table">
+      <thead><tr><th>#</th><th>Câu truy vấn</th><th>Đích</th><th>Top-3 truy xuất</th><th>Kết quả</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table></div>`;
 }
 
 function exportLogsCSV() {
   if (!dmLogs.length) { alert("Chưa có dữ liệu nhật ký để xuất!"); return; }
-  const headers = ["timestamp","grade_setting","query","top1_id","top1_cosine","top3_ids","error_type","r_accuracy","r_curriculum","r_pedagogy"];
+  const headers = ["timestamp","student_profile","grade_setting","tutor_mode","query","top1_id","top1_cosine","top3_ids","error_type","r_accuracy","r_curriculum","r_pedagogy"];
   const esc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
   const csv = "\uFEFF" + [headers.join(","), ...dmLogs.map(r => headers.map(h => esc(r[h])).join(","))].join("\n");
   downloadBlob(csv, "nhat_ky_kpdl_vatly.csv", "text/csv;charset=utf-8;");
@@ -1187,13 +1537,6 @@ function clearLogs() {
   }
 }
 
-function clearChat() {
-  chatHistory = [];
-  document.getElementById("chatBox").innerHTML = "";
-  showWelcome();
-  closeModal("settingsModal");
-}
-
 function switchDmTab(name, btn) {
   document.querySelectorAll("#dmModal .tab-btn").forEach(b => b.classList.remove("active"));
   document.querySelectorAll("#dmModal .tab-pane").forEach(p => p.classList.remove("active"));
@@ -1202,34 +1545,22 @@ function switchDmTab(name, btn) {
 }
 
 function openModal(id) {
-  if (id === "settingsModal") {
-    document.getElementById("cfgKey").value = config.apiKey;
-    document.getElementById("cfgModel").value = config.model;
-    document.getElementById("cfgName").value = config.name;
-    document.getElementById("cfgGrade").value = config.grade;
-    document.getElementById("cfgMode").value = config.mode;
-  } else if (id === "formulaModal") {
-    renderFormulaModal(config.grade === "all" ? "10" : config.grade);
-  } else if (id === "dmModal") {
-    renderDataMiningModal();
-  }
+  if (id === "settingsModal") renderProfileModalFields();
+  else if (id === "formulaModal") renderFormulaModal(state.grade === "all" ? "10" : state.grade);
+  else if (id === "dmModal") renderDataMiningModal();
   document.getElementById(id).classList.add("open");
 }
 
 function closeModal(id) { document.getElementById(id).classList.remove("open"); }
-function toggleTheme() { document.body.classList.toggle("light"); }
+function toggleTheme() { document.body.classList.toggle("dark"); }
 
-function showWelcome() {
-  appendMessage("bot", renderSafeMarkdown(
-    `Chào bạn! Tôi là **Gia sư AI Vật lý Cánh Diều (Lớp 7–12)** chạy bản Web độc lập.\n\n` +
-    `- Gửi **câu hỏi lý thuyết**, **lời giải bạn tự làm** hoặc **ảnh bài tập** để hệ thống chẩn đoán theo 3 bước (xác nhận phần đúng $\\rightarrow$ chỉ rõ bước sai $\\rightarrow$ gợi mở tự sửa).\n` +
-    `- Bấm **⚙️ Hồ sơ** để dán Gemini API Key ở lần đầu sử dụng, bấm **Σ Công thức** để tra cứu nhanh theo khối lớp, và bấm **📊 KPDL** để chạy đo chỉ số **Recall@3 / MRR** hoặc xuất tệp **CSV** phân tích lỗi sai.`
-  ));
-}
+/* Khởi chạy */
+document.getElementById("symbolGrid").innerHTML = QUICK_SYMBOLS.map(s =>
+  `<button class="sym-btn" onclick="insertSymbol('${s.insert.replace(/\\/g, "\\\\")}')">${s.label}</button>`
+).join("");
 
-// Khởi chạy
-updateStatusPill();
-showWelcome();
+syncUIState();
+showWelcomeCard();
 </script>
 </body>
 </html>
