@@ -239,6 +239,9 @@
     .bubble hr { border: none; border-top: 1px solid var(--border); margin: 12px 0; }
     .bubble img.preview-img { max-width: 240px; max-height: 220px; border-radius: 10px; display: block; margin-bottom: 8px; }
     .katex-display { overflow-x: auto; overflow-y: hidden; padding: 6px 2px; margin: 8px 0 !important; }
+    .stream-preview { white-space: pre-wrap; word-break: break-word; }
+    .stream-cursor { display: inline-block; width: 7px; height: 1em; margin-left: 2px; vertical-align: -2px; background: var(--primary); border-radius: 2px; animation: blinkCursor 0.85s steps(1) infinite; }
+    @keyframes blinkCursor { 50% { opacity: 0; } }
 
     .bubble .table-wrap { width: 100%; overflow-x: auto; margin: 12px 0; border-radius: 10px; border: 1px solid var(--border); }
     .bubble table { width: 100%; border-collapse: collapse; font-size: 13.5px; background: var(--surface); }
@@ -353,6 +356,7 @@
       border: 1px solid var(--border); padding: 6px 10px; border-radius: 12px; width: fit-content; font-size: 12.5px;
     }
     .img-staging img { height: 42px; border-radius: 7px; }
+    .img-staging.optimizing #stagedName { color: var(--muted); font-style: italic; }
 
     .input-bar {
       display: flex; align-items: center; gap: 6px; background: var(--surface);
@@ -378,8 +382,9 @@
       width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0; background: var(--primary);
       border: none; color: #fff; cursor: pointer; font-size: 17px; font-weight: 700; display: grid; place-items: center;
     }
+    .send-btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .send-btn.stop-mode { background: #dc2626; font-size: 13px; }
-    .send-btn:hover { background: var(--primary-hover); }
+    .send-btn:hover:not(:disabled) { background: var(--primary-hover); }
     .send-btn.stop-mode:hover { background: #b91c1c; }
 
     /* MODALS */
@@ -403,6 +408,7 @@
       background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
       border-radius: 10px; padding: 9px 11px; font-size: 13.5px; outline: none; font-family: inherit;
     }
+    .key-action-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
     .tabs { display: flex; gap: 6px; flex-wrap: wrap; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
     .tab-btn {
       min-height: 34px; padding: 6px 13px; border-radius: 9px; border: 1px solid var(--border);
@@ -484,7 +490,7 @@
       .prompt-grid, .tool-guide-grid { grid-template-columns: 1fr; }
       .bubble { max-width: 92%; font-size: 14px; }
       .mode-popover { left: auto; right: 0; }
-      .ggb-stage { min-height: 340px; }
+      .ggb-stage { min-height: 320px; }
     }
   </style>
 </head>
@@ -628,7 +634,7 @@
         </div>
 
         <button id="formulaToggleBtn" class="formula-pill-btn" onclick="toggleFormulaPalette()" aria-label="Mở bảng gõ nhanh công thức Vật lý"><span aria-hidden="true">Σ</span><span class="f-label">Gõ nhanh</span></button>
-        <input id="chatInput" type="text" placeholder="Hỏi một hiện tượng Vật lý, dán bài giải cần chấm, hoặc gửi ảnh đề bài..." aria-label="Nhập câu hỏi Vật lý" onkeydown="if(event.key==='Enter' && !isSending) sendMessage()" />
+        <input id="chatInput" type="text" placeholder="Hỏi một hiện tượng Vật lý, dán bài giải cần chấm, hoặc gửi ảnh đề bài..." aria-label="Nhập câu hỏi Vật lý" onkeydown="handleChatInputKeydown(event)" />
         <button id="sendBtn" class="send-btn" onclick="handleSendOrStop()" aria-label="Gửi tin nhắn" title="Gửi">↑</button>
       </div>
     </div>
@@ -749,6 +755,10 @@
       <div class="form-group">
         <label for="cfgKey">Gemini API Key (nhập 1 lần — tự lưu trên trình duyệt này)</label>
         <input type="password" id="cfgKey" placeholder="Dán mã AIzaSy... vào đây" />
+        <div class="key-action-row">
+          <span id="keyClearFeedback" style="font-size:11.5px; color:var(--muted);">Dùng máy công cộng? Xóa Key sau khi học xong.</span>
+          <button type="button" class="chip-btn" style="color:var(--warn-text);" onclick="clearSavedApiKey()">🧹 Xóa Key khỏi máy này</button>
+        </div>
       </div>
 
       <div style="background:var(--surface-2); border:1px solid var(--border); padding:10px 12px; border-radius:10px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
@@ -838,7 +848,7 @@
       <!-- VIEW 2: KHO LÝ THUYẾT & CÔNG THỨC LỚP 7-12 -->
       <div id="hb-library" class="tab-pane">
         <div class="tabs" id="gradeTabs" style="border-bottom:none; padding-bottom:0;"></div>
-        <input type="text" id="handbookSearch" placeholder="Tìm nhanh chương, tên định luật, công thức..." oninput="renderFormulaCards()" style="background:var(--surface-2); color:var(--text); border:1px solid var(--border); border-radius:9px; padding:8px 11px; font-size:13px; outline:none;" />
+        <input type="text" id="handbookSearch" placeholder="Tìm nhanh chương, tên định luật, công thức..." oninput="debouncedRenderFormulaCards()" style="background:var(--surface-2); color:var(--text); border:1px solid var(--border); border-radius:9px; padding:8px 11px; font-size:13px; outline:none;" />
         <div class="chapter-pills" id="chapterPills"></div>
         <div id="formulaList" style="display:flex; flex-direction:column; gap:10px;"></div>
       </div>
@@ -890,7 +900,7 @@
 
 <script>
 /* =========================================================================
-   1. KHO LÝ THUYẾT & CÔNG THỨC TRỌNG TÂM SGK CÁNH DIỀU (LỚP 7 - 12)
+1. KHO LÝ THUYẾT & CÔNG THỨC TRỌNG TÂM SGK CÁNH DIỀU (LỚP 7 - 12)
    ========================================================================= */
 const KNOWLEDGE_BASE = [
   // --- LỚP 7 ---
@@ -1176,7 +1186,7 @@ const ERROR_CATEGORIES = [
 ];
 
 /* =========================================================================
-   2. BỘ TRUY XUẤT TF-IDF + COSINE SIMILARITY
+2. BỘ TRUY XUẤT TF-IDF + COSINE SIMILARITY
    ========================================================================= */
 const VN_STOPWORDS = new Set([
   "là","của","và","các","có","trong","cho","với","được","khi","như","một","những","này","đó",
@@ -1243,7 +1253,7 @@ function retrieveTopK(query, gradeFilter = "all", k = 3) {
 }
 
 /* =========================================================================
-   3. QUẢN LÝ TRẠNG THÁI, HỒ SƠ (KÈM SỔ TAY CÁ NHÂN) & LỊCH SỬ TRÒ CHUYỆN
+3. QUẢN LÝ TRẠNG THÁI, HỒ SƠ (KÈM SỔ TAY CÁ NHÂN) & LỊCH SỬ TRÒ CHUYỆN
    ========================================================================= */
 function safeReadStorage(key, fallback) {
   try {
@@ -1260,6 +1270,28 @@ function safeWriteStorage(key, val) {
       try { localStorage.setItem(key, JSON.stringify(val.slice(0, Math.floor(val.length / 2)))); } catch (_) {}
     }
   }
+}
+
+function debounce(fn, delayMs) {
+  let timer = null;
+  return function(...args) {
+    clearTimeout(timer);
+    timer = setTimeout(() => fn.apply(this, args), delayMs);
+  };
+}
+
+const MAX_CACHE_ENTRIES = 60;
+function setBoundedCache(cacheObj, key, value, maxEntries = MAX_CACHE_ENTRIES) {
+  if (Object.prototype.hasOwnProperty.call(cacheObj, key)) delete cacheObj[key];
+  cacheObj[key] = value;
+  const keys = Object.keys(cacheObj);
+  while (keys.length > maxEntries) {
+    delete cacheObj[keys.shift()];
+  }
+}
+
+function clearObjectKeys(obj) {
+  Object.keys(obj).forEach(k => delete obj[k]);
 }
 
 const DEFAULT_PROFILES = [
@@ -1290,6 +1322,8 @@ let conversations = safeReadStorage("phys_conversations", []);
 let activeConvId = null;
 let dmLogs = safeReadStorage("phys_dm_logs", []);
 let stagedImage = null;
+let isCompressingImage = false;
+let imageProcessToken = 0;
 let isSending = false;
 let currentAbortController = null;
 const botReplyCache = {};
@@ -1317,17 +1351,39 @@ function formatDateTimeVN(isoStr) {
   return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} · ${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
 
+function formatFileSize(bytes) {
+  const b = Math.max(0, Number(bytes) || 0);
+  if (b < 1024) return `${b} B`;
+  if (b < 1024 * 1024) return `${Math.max(1, Math.round(b / 1024))} KB`;
+  return `${(b / (1024 * 1024)).toFixed(2)} MB`;
+}
+
 function checkAutoImportKeyFromHash() {
   if (window.location.hash && window.location.hash.startsWith("#k=")) {
     try {
       const decoded = JSON.parse(atob(decodeURIComponent(window.location.hash.slice(3))));
       if (decoded.apiKey) {
-        state.apiKey = decoded.apiKey;
+        state.apiKey = String(decoded.apiKey).trim();
         state.model = "gemini-2.5-flash";
         persistState();
-        history.replaceState(null, "", window.location.pathname + window.location.search);
       }
-    } catch (e) {}
+    } catch (e) {
+    } finally {
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
+  }
+}
+
+function clearSavedApiKey() {
+  state.apiKey = "";
+  const cfgKey = document.getElementById("cfgKey");
+  if (cfgKey) cfgKey.value = "";
+  persistState();
+  syncUIState();
+  const fb = document.getElementById("keyClearFeedback");
+  if (fb) {
+    fb.style.color = "var(--ok-text)";
+    fb.textContent = "Đã xóa sạch API Key khỏi máy tính này.";
   }
 }
 
@@ -1480,6 +1536,31 @@ let ggbApi = null;
 let ggbScriptLoadPromise = null;
 let ggbInitializing = false;
 let pendingGgbCommands = "";
+let ggbRenderRequestId = 0;
+
+function getGeoGebraDimensions() {
+  const stage = document.getElementById("ggbStage");
+  const rectWidth = stage ? Math.floor(stage.getBoundingClientRect().width) : 0;
+  const fallbackWidth = window.innerWidth <= 768 ? Math.max(300, window.innerWidth - 52) : 780;
+  const width = Math.max(300, rectWidth || fallbackWidth);
+  const height = window.innerWidth <= 768
+    ? Math.max(300, Math.min(400, Math.floor(window.innerHeight * 0.48)))
+    : 440;
+  return { width, height };
+}
+
+function resizeGeoGebraBoard() {
+  const modal = document.getElementById("ggbModal");
+  if (!ggbApi || !modal || !modal.classList.contains("open")) return;
+  const { width, height } = getGeoGebraDimensions();
+  try {
+    if (typeof ggbApi.setSize === "function") ggbApi.setSize(width, height);
+  } catch (e) {}
+}
+
+const debouncedResizeGeoGebra = debounce(resizeGeoGebraBoard, 180);
+window.addEventListener("resize", debouncedResizeGeoGebra);
+window.addEventListener("orientationchange", () => setTimeout(resizeGeoGebraBoard, 260));
 
 function loadGeoGebraScript() {
   if (typeof window.GGBApplet === "function") return Promise.resolve();
@@ -1539,6 +1620,7 @@ function openGeoGebraById(ggbId) {
 
 function openGeoGebraModal(commands = "") {
   closeAllPopovers();
+  const reqId = ++ggbRenderRequestId;
   pendingGgbCommands = String(commands || "").trim();
   const cmdInput = document.getElementById("ggbCommandInput");
   if (cmdInput) cmdInput.value = pendingGgbCommands;
@@ -1547,7 +1629,11 @@ function openGeoGebraModal(commands = "") {
   const loadingEl = document.getElementById("ggbLoading");
   if (ggbApi) {
     if (loadingEl) loadingEl.classList.remove("open");
-    executeGeoGebraCommands(pendingGgbCommands);
+    requestAnimationFrame(() => {
+      if (reqId !== ggbRenderRequestId) return;
+      resizeGeoGebraBoard();
+      executeGeoGebraCommands(pendingGgbCommands);
+    });
     return;
   }
 
@@ -1560,9 +1646,9 @@ function openGeoGebraModal(commands = "") {
   ggbInitializing = true;
 
   loadGeoGebraScript().then(() => {
-    const stage = document.getElementById("ggbStage");
-    const width = Math.max(300, Math.floor(stage.getBoundingClientRect().width || 780));
-    const height = window.innerWidth <= 768 ? 340 : 440;
+    const container = document.getElementById("ggbContainer");
+    if (container) container.innerHTML = "";
+    const { width, height } = getGeoGebraDimensions();
     const params = {
       appName: "geometry",
       width,
@@ -1578,6 +1664,7 @@ function openGeoGebraModal(commands = "") {
         ggbApi = api;
         ggbInitializing = false;
         document.getElementById("ggbLoading")?.classList.remove("open");
+        resizeGeoGebraBoard();
         executeGeoGebraCommands(pendingGgbCommands);
       }
     };
@@ -1606,7 +1693,7 @@ function resetGeoGebraBoard() {
 }
 
 /* =========================================================================
-   4. THANH GÕ NHANH CHIA THEO LỚP
+4. THANH GÕ NHANH CHIA THEO LỚP
    ========================================================================= */
 function toggleFormulaPalette() {
   const p = document.getElementById("formulaPalette");
@@ -1652,7 +1739,7 @@ function insertTextIntoInput(str) {
 }
 
 /* =========================================================================
-   5. SỔ TAY CÁ NHÂN HÓA (PHẦN ĐANG YẾU) & KHO LÝ THUYẾT CÔNG THỨC 7-12
+5. SỔ TAY CÁ NHÂN HÓA (PHẦN ĐANG YẾU) & KHO LÝ THUYẾT CÔNG THỨC 7-12
    ========================================================================= */
 function switchHandbookView(view) {
   activeHandbookView = view;
@@ -1893,6 +1980,8 @@ function renderFormulaCards() {
   typesetMath(listEl);
 }
 
+const debouncedRenderFormulaCards = debounce(renderFormulaCards, 220);
+
 function insertFormulaById(id) {
   const item = KNOWLEDGE_BASE.find(k => k.id === id);
   if (!item) return;
@@ -1910,7 +1999,7 @@ function askTopicById(id) {
 }
 
 /* =========================================================================
-   6. LỊCH SỬ TRÒ CHUYỆN THEO NGÀY THÁNG GIỜ
+6. LỊCH SỬ TRÒ CHUYỆN THEO NGÀY THÁNG GIỜ
    ========================================================================= */
 function renderHistorySidebar() {
   const el = document.getElementById("historyList");
@@ -1956,6 +2045,8 @@ function loadConversation(id) {
   const conv = conversations.find(c => c.id === id);
   if (!conv) return;
   activeConvId = conv.id;
+  clearObjectKeys(botReplyCache);
+  clearObjectKeys(ggbScriptCache);
   const box = document.getElementById("chatBox");
   box.innerHTML = "";
   if (!conv.messages.length) {
@@ -1994,6 +2085,8 @@ function clearAllHistory() {
   if (!conversations.length) return;
   if (confirm("Xóa toàn bộ lịch sử trò chuyện đã lưu trên trình duyệt này?")) {
     conversations = [];
+    clearObjectKeys(botReplyCache);
+    clearObjectKeys(ggbScriptCache);
     persistConversations();
     startNewChat();
   }
@@ -2002,14 +2095,167 @@ function clearAllHistory() {
 function startNewChat() {
   if (isSending) abortCurrentRequest();
   activeConvId = null;
+  clearObjectKeys(botReplyCache);
+  clearObjectKeys(ggbScriptCache);
   showWelcomeCard();
   renderHistorySidebar();
   if (window.innerWidth <= 768 && !document.getElementById("sidebar").classList.contains("collapsed")) toggleSidebar();
 }
 
 /* =========================================================================
-   7. MARKDOWN + BẢO VỆ LATEX, SVG & GEOGEBRA, SYSTEM PROMPT & GỌI GEMINI
+7. CHỐNG XSS (SVG + MARKDOWN), BẢO VỆ LATEX & GEOGEBRA, STREAMING GEMINI
    ========================================================================= */
+function isUnsafeUrl(val) {
+  const normalized = String(val || "").replace(/[\u0000-\u0020]+/g, "").toLowerCase();
+  return (
+    normalized.startsWith("javascript:") ||
+    normalized.startsWith("vbscript:") ||
+    normalized.startsWith("data:text/html") ||
+    normalized.startsWith("data:image/svg+xml") ||
+    normalized.startsWith("data:application/xhtml")
+  );
+}
+
+function sanitizeSvgNodeTree(rootEl) {
+  const forbiddenTags = new Set([
+    "script", "foreignobject", "iframe", "object", "embed",
+    "link", "meta", "base", "style", "form", "input", "textarea", "audio", "video", "handler"
+  ]);
+  const animateTags = new Set(["animate", "animatetransform", "animatemotion", "set"]);
+  const elements = [rootEl, ...Array.from(rootEl.querySelectorAll("*"))];
+
+  elements.forEach(el => {
+    if (!el.parentNode && el !== rootEl) return;
+    const tag = (el.localName || el.tagName || "").toLowerCase();
+    if (forbiddenTags.has(tag)) {
+      el.remove();
+      return;
+    }
+
+    if (animateTags.has(tag)) {
+      const targetAttr = (el.getAttribute("attributeName") || "").trim().toLowerCase();
+      const animVals = [
+        el.getAttribute("to"),
+        el.getAttribute("from"),
+        el.getAttribute("values"),
+        el.getAttribute("by")
+      ].join(" ");
+      if (/^(?:href|xlink:href|src|on)/i.test(targetAttr) || /javascript:|vbscript:|data:text\/html/i.test(animVals.replace(/\s+/g, ""))) {
+        el.remove();
+        return;
+      }
+    }
+
+    Array.from(el.attributes).forEach(attr => {
+      const name = attr.name.toLowerCase();
+      const val = attr.value || "";
+
+      if (name.startsWith("on")) {
+        el.removeAttribute(attr.name);
+        return;
+      }
+      if (name === "href" || name === "xlink:href" || name === "src" || name === "action" || name === "formaction") {
+        if (tag === "use") {
+          if (!/^#[a-zA-Z0-9_-]+$/.test(val.trim())) el.removeAttribute(attr.name);
+        } else if (isUnsafeUrl(val) || !/^#[a-zA-Z0-9_-]+$/.test(val.trim())) {
+          el.removeAttribute(attr.name);
+        }
+        return;
+      }
+      if (name === "style" && /expression\s*\(|javascript:|vbscript:|url\s*\(\s*["']?\s*(?:javascript:|data:text\/html)/i.test(val)) {
+        el.removeAttribute(attr.name);
+      }
+    });
+  });
+}
+
+function sanitizeSvg(svgBlock) {
+  let prepared = String(svgBlock || "")
+    .replace(/<script[\s\S]*?<\/script>/gi, "")
+    .replace(/xmlns="\[[^\]]+\]\([^)]+\)"/gi, 'xmlns="http://www.w3.org/2000/svg"');
+
+  if (!/xmlns=/i.test(prepared)) {
+    prepared = prepared.replace(/<svg/i, '<svg xmlns="http://www.w3.org/2000/svg"');
+  }
+
+  prepared = prepared.replace(/<text([^>]*)>([\s\S]*?)<\/text>/gi, (m, attrs, inner) => {
+    const fixedInner = inner
+      .replace(/\$/g, "")
+      .replace(/\\vec\{([^}]+)\}/g, "$1")
+      .replace(/\\alpha/g, "α")
+      .replace(/\\theta/g, "θ")
+      .replace(/\\varphi|\\phi/g, "φ")
+      .replace(/\\omega/g, "ω")
+      .replace(/\\Delta/g, "Δ")
+      .replace(/_\{([^}]+)\}/g, '<tspan baseline-shift="sub" font-size="11">$1</tspan>');
+    return `<text${attrs}>${fixedInner}</text>`;
+  });
+
+  try {
+    const parser = new DOMParser();
+    let doc = parser.parseFromString(prepared, "image/svg+xml");
+    if (doc.querySelector("parsererror")) {
+      const escapedAmp = prepared.replace(/&(?!(?:amp|lt|gt|quot|apos|#\d+|#x[0-9a-fA-F]+);)/g, "&amp;");
+      doc = parser.parseFromString(escapedAmp, "image/svg+xml");
+    }
+
+    if (!doc.querySelector("parsererror") && doc.documentElement && doc.documentElement.localName.toLowerCase() === "svg") {
+      sanitizeSvgNodeTree(doc.documentElement);
+      return new XMLSerializer().serializeToString(doc.documentElement);
+    }
+
+    const htmlDoc = parser.parseFromString(prepared, "text/html");
+    const svgEl = htmlDoc.body.querySelector("svg");
+    if (svgEl) {
+      sanitizeSvgNodeTree(svgEl);
+      return svgEl.outerHTML;
+    }
+  } catch (e) {}
+
+  return "";
+}
+
+function sanitizeMarkedHtml(html) {
+  const tpl = document.createElement("template");
+  tpl.innerHTML = String(html || "");
+  const forbiddenTags = new Set([
+    "script", "iframe", "object", "embed", "link", "meta", "base", "style", "form", "svg", "math"
+  ]);
+
+  const nodes = Array.from(tpl.content.querySelectorAll("*"));
+  nodes.forEach(el => {
+    if (!el.parentNode) return;
+    const tag = el.tagName.toLowerCase();
+    if (forbiddenTags.has(tag)) {
+      el.remove();
+      return;
+    }
+    Array.from(el.attributes).forEach(attr => {
+      const name = attr.name.toLowerCase();
+      const val = attr.value || "";
+      if (name.startsWith("on")) {
+        el.removeAttribute(attr.name);
+        return;
+      }
+      if (["href", "src", "xlink:href", "action", "formaction", "poster"].includes(name)) {
+        if (isUnsafeUrl(val)) {
+          el.removeAttribute(attr.name);
+          return;
+        }
+      }
+      if (name === "style" && /expression\s*\(|javascript:|vbscript:|url\s*\(\s*["']?\s*(?:javascript:|data:text\/html)/i.test(val)) {
+        el.removeAttribute(attr.name);
+      }
+    });
+    if (tag === "a" && el.hasAttribute("href")) {
+      el.setAttribute("rel", "noopener noreferrer");
+      el.setAttribute("target", "_blank");
+    }
+  });
+
+  return tpl.innerHTML;
+}
+
 function renderSafeMarkdown(text) {
   const ggbStore = [];
   const svgStore = [];
@@ -2020,7 +2266,7 @@ function renderSafeMarkdown(text) {
     const cmds = body.trim();
     if (!cmds) return "";
     const ggbId = "ggb_" + (++ggbSeq);
-    ggbScriptCache[ggbId] = cmds;
+    setBoundedCache(ggbScriptCache, ggbId, cmds);
     const lineCount = parseGeoGebraLines(cmds).length;
     const cardHtml = `
       <div class="ggb-launch-card">
@@ -2036,43 +2282,36 @@ function renderSafeMarkdown(text) {
   // 2. Gỡ khung mã nếu AI lỡ bọc <svg> trong ```svg / ```xml / ```html
   cleaned = cleaned.replace(/```(?:svg|xml|html)?\s*(<svg[\s\S]*?<\/svg>)\s*```/gi, "$1");
 
-  // 3. Tách và làm sạch toàn bộ khối <svg>...</svg> trước khi chạy Marked & KaTeX
+  // 3. Tách và làm sạch triệt để toàn bộ khối <svg>...</svg> trước khi chạy Marked & KaTeX
   cleaned = cleaned.replace(/<svg[\s\S]*?<\/svg>/gi, (svgBlock) => {
-    let safeSvg = svgBlock
-      .replace(/<script[\s\S]*?<\/script>/gi, "")
-      .replace(/xmlns="\[[^\]]+\]\([^)]+\)"/gi, 'xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)"');
-    if (!/xmlns=/i.test(safeSvg)) {
-      safeSvg = safeSvg.replace(/<svg/i, '<svg xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)"');
-    }
-    safeSvg = safeSvg.replace(/<text([^>]*)>([\s\S]*?)<\/text>/gi, (m, attrs, inner) => {
-      const fixedInner = inner
-        .replace(/\$/g, "")
-        .replace(/\\vec\{([^}]+)\}/g, "$1")
-        .replace(/\\alpha/g, "α")
-        .replace(/\\theta/g, "θ")
-        .replace(/\\varphi|\\phi/g, "φ")
-        .replace(/\\omega/g, "ω")
-        .replace(/\\Delta/g, "Δ")
-        .replace(/_\{([^}]+)\}/g, '<tspan baseline-shift="sub" font-size="11">$1</tspan>');
-      return `<text${attrs}>${fixedInner}</text>`;
-    });
+    const safeSvg = sanitizeSvg(svgBlock);
+    if (!safeSvg) return "";
     return `\n\n@@SVG_${svgStore.push(safeSvg) - 1}@@\n\n`;
   });
 
   // 4. Bảo vệ công thức LaTeX
   cleaned = cleaned.replace(/\$\$[\s\S]+?\$\$|\$[^\n$]+?\$/g, m => `@@MATH_${mathStore.push(m) - 1}@@`);
 
-  // 5. Chuyển Markdown sang HTML (hỗ trợ bảng GFM)
+  // 5. Chuyển Markdown sang HTML và làm sạch XSS đầu ra từ Marked
   let html = marked.parse(cleaned, { breaks: true, gfm: true });
+  html = sanitizeMarkedHtml(html);
 
   // 6. Bọc bảng trong khung cuộn ngang
   html = html.replace(/<table[\s\S]*?<\/table>/gi, t => `<div class="table-wrap">${t}</div>`);
 
-  // 7. Khôi phục công thức, hình vẽ SVG và thẻ mở GeoGebra
+  // 7. Khôi phục công thức, hình vẽ SVG đã làm sạch và thẻ mở GeoGebra
   html = html.replace(/@@MATH_(\d+)@@/g, (_, i) => mathStore[Number(i)]);
   html = html.replace(/(?:<p>\s*)?@@SVG_(\d+)@@(?:\s*<\/p>)?/g, (_, i) => `<div class="svg-wrap">${svgStore[Number(i)]}</div>`);
   html = html.replace(/(?:<p>\s*)?@@GGB_(\d+)@@(?:\s*<\/p>)?/g, (_, i) => ggbStore[Number(i)]);
   return html;
+}
+
+function renderStreamingPreview(rawPartial) {
+  const cleanPreview = String(rawPartial || "")
+    .replace(/\[HAS_MCQ\]/gi, "")
+    .replace(/\[LOAI_LOI:[^\]]*\]?/gi, "")
+    .trimEnd();
+  return `<div class="stream-preview">${escapeHtml(cleanPreview)}<span class="stream-cursor" aria-hidden="true"></span></div>`;
 }
 
 function typesetMath(el) {
@@ -2209,27 +2448,160 @@ async function fetchWithTimeout(url, options = {}, timeoutMs = 25000, externalSi
   }
 }
 
-async function callGeminiWithAutoFallback(systemPrompt, contents, onStatus, externalSignal) {
+async function callGeminiWithAutoFallback(systemPrompt, contents, onStatus, externalSignal, onStreamChunk = null) {
   const defaultCandidates = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash", "gemini-2.0-flash-lite"];
   const candidates = [];
   if (!isUnsupportedModel(state.model)) candidates.push(state.model);
   defaultCandidates.forEach(m => { if (!candidates.includes(m)) candidates.push(m); });
 
-  const tryCall = async (modelName, disableThinking = true) => {
-    const url = `[https://generativelanguage.googleapis.com/v1beta/models/$](https://generativelanguage.googleapis.com/v1beta/models/$){encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(state.apiKey)}`;
+  const buildPayload = (modelName, disableThinking) => {
     const genCfg = { temperature: 0.35, maxOutputTokens: 4096 };
     if (disableThinking && /2\.5-flash/i.test(modelName)) {
       genCfg.thinkingConfig = { thinkingBudget: 0 };
     }
+    return JSON.stringify({
+      system_instruction: { parts: [{ text: systemPrompt }] },
+      contents,
+      generationConfig: genCfg
+    });
+  };
+
+  const tryStreamCall = async (modelName, disableThinking = true) => {
+    const url = `[https://generativelanguage.googleapis.com/v1beta/models/$](https://generativelanguage.googleapis.com/v1beta/models/$){encodeURIComponent(modelName)}:streamGenerateContent?alt=sse&key=${encodeURIComponent(state.apiKey)}`;
+    const controller = new AbortController();
+    let timedOut = false;
+    let inactivityTimer = null;
+    const resetInactivityTimer = () => {
+      clearTimeout(inactivityTimer);
+      inactivityTimer = setTimeout(() => { timedOut = true; controller.abort(); }, 25000);
+    };
+    const onExternalAbort = () => controller.abort();
+
+    if (externalSignal) {
+      if (externalSignal.aborted) {
+        const e = new Error("USER_ABORTED");
+        e.name = "UserAbortError";
+        throw e;
+      }
+      externalSignal.addEventListener("abort", onExternalAbort, { once: true });
+    }
+
+    let throttleTimer = null;
+    let lastEmitAt = 0;
+    let fullText = "";
+    let finishReason = "";
+    let parsedAnySse = false;
+
+    const emitThrottled = (force = false) => {
+      if (!onStreamChunk || !fullText) return;
+      const now = Date.now();
+      if (force || now - lastEmitAt >= 90) {
+        clearTimeout(throttleTimer);
+        throttleTimer = null;
+        lastEmitAt = now;
+        onStreamChunk(fullText);
+      } else if (!throttleTimer) {
+        throttleTimer = setTimeout(() => {
+          throttleTimer = null;
+          lastEmitAt = Date.now();
+          if (fullText) onStreamChunk(fullText);
+        }, 90 - (now - lastEmitAt));
+      }
+    };
+
+    const consumeSseLine = (line) => {
+      const trimmed = line.trim();
+      if (!trimmed.startsWith("data:")) return;
+      const payloadStr = trimmed.slice(5).trim();
+      if (!payloadStr || payloadStr === "[DONE]") return;
+      try {
+        const chunkData = JSON.parse(payloadStr);
+        parsedAnySse = true;
+        const { text, finishReason: fr } = extractGeminiReply(chunkData);
+        if (text) {
+          fullText += text;
+          emitThrottled(false);
+        }
+        if (fr) finishReason = fr;
+      } catch (e) {}
+    };
+
+    try {
+      resetInactivityTimer();
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: buildPayload(modelName, disableThinking),
+        signal: controller.signal
+      });
+
+      if (!res.ok) {
+        const rawText = await res.text();
+        let data = {};
+        try { data = JSON.parse(rawText); } catch { data = { error: { message: rawText || `HTTP ${res.status}` } }; }
+        return { ok: false, status: res.status, data, streamError: true };
+      }
+
+      if (!res.body || typeof res.body.getReader !== "function") {
+        return { ok: false, status: 0, streamError: true, data: { error: { message: "Trình duyệt không hỗ trợ đọc luồng SSE" } } };
+      }
+
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder("utf-8");
+      let sseBuffer = "";
+
+      while (true) {
+        resetInactivityTimer();
+        const { value, done } = await reader.read();
+        if (done) break;
+        sseBuffer += decoder.decode(value, { stream: true });
+        const lines = sseBuffer.split(/\r?\n/);
+        sseBuffer = lines.pop() || "";
+        lines.forEach(consumeSseLine);
+      }
+
+      sseBuffer += decoder.decode();
+      if (sseBuffer.trim()) {
+        sseBuffer.split(/\r?\n/).forEach(consumeSseLine);
+      }
+      emitThrottled(true);
+
+      if (parsedAnySse && fullText.trim()) {
+        return {
+          ok: true,
+          status: 200,
+          data: {
+            candidates: [{ content: { parts: [{ text: fullText }] }, finishReason }]
+          }
+        };
+      }
+      return { ok: false, status: 500, streamError: true, data: { error: { message: "Định dạng luồng phản hồi không hợp lệ" } } };
+    } catch (err) {
+      if (externalSignal?.aborted) {
+        const e = new Error("USER_ABORTED");
+        e.name = "UserAbortError";
+        throw e;
+      }
+      return {
+        ok: false,
+        status: timedOut ? 504 : 503,
+        streamError: true,
+        data: { error: { message: timedOut ? "Quá thời gian phản hồi (timeout)" : (err.message || "Lỗi kết nối streaming") } }
+      };
+    } finally {
+      clearTimeout(inactivityTimer);
+      clearTimeout(throttleTimer);
+      if (externalSignal) externalSignal.removeEventListener("abort", onExternalAbort);
+    }
+  };
+
+  const tryCall = async (modelName, disableThinking = true) => {
+    const url = `[https://generativelanguage.googleapis.com/v1beta/models/$](https://generativelanguage.googleapis.com/v1beta/models/$){encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(state.apiKey)}`;
     try {
       const res = await fetchWithTimeout(url, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          system_instruction: { parts: [{ text: systemPrompt }] },
-          contents,
-          generationConfig: genCfg
-        })
+        body: buildPayload(modelName, disableThinking)
       }, 25000, externalSignal);
 
       const rawText = await res.text();
@@ -2253,8 +2625,8 @@ async function callGeminiWithAutoFallback(systemPrompt, contents, onStatus, exte
 
   const shouldFallback = (res) =>
     !isAuthError(res) && (
-      [400, 404, 429, 500, 502, 503, 504].includes(res.status) ||
-      /high demand|overloaded|unavailable|quota|rate|not found|not supported|modalities|timeout/i.test(res.data?.error?.message || "")
+      [0, 400, 404, 429, 500, 502, 503, 504].includes(res.status) ||
+      /high demand|overloaded|unavailable|quota|rate|not found|not supported|modalities|timeout|sse|stream/i.test(res.data?.error?.message || "")
     );
 
   const tried = new Set();
@@ -2266,9 +2638,37 @@ async function callGeminiWithAutoFallback(systemPrompt, contents, onStatus, exte
     tried.add(modelName);
     if (i > 0 && onStatus) onStatus("⏳ Máy chủ chính đang bận, đang chuyển sang máy chủ dự phòng...");
 
-    lastResult = await tryCall(modelName, true);
-    if (!lastResult.ok && lastResult.status === 400 && /thinking/i.test(lastResult.data?.error?.message || "")) {
-      lastResult = await tryCall(modelName, false);
+    if (typeof onStreamChunk === "function") {
+      lastResult = await tryStreamCall(modelName, true);
+      if (!lastResult.ok && lastResult.status === 400 && /thinking/i.test(lastResult.data?.error?.message || "")) {
+        lastResult = await tryStreamCall(modelName, false);
+      }
+
+      if (lastResult.ok) {
+        const { text, finishReason } = extractGeminiReply(lastResult.data);
+        const looksAborted = !text.trim() || (finishReason && finishReason !== "STOP" && text.trim().length < 80);
+        if (!looksAborted) {
+          state.model = modelName;
+          persistState();
+          return lastResult.data;
+        }
+        if (text.trim()) bestPartialData = lastResult.data;
+      }
+
+      if (isAuthError(lastResult)) break;
+
+      // Dự phòng an toàn về generateContent thường nếu streaming gặp lỗi mạng/CORS/định dạng
+      if (!lastResult.ok && shouldFallback(lastResult)) {
+        lastResult = await tryCall(modelName, true);
+        if (!lastResult.ok && lastResult.status === 400 && /thinking/i.test(lastResult.data?.error?.message || "")) {
+          lastResult = await tryCall(modelName, false);
+        }
+      }
+    } else {
+      lastResult = await tryCall(modelName, true);
+      if (!lastResult.ok && lastResult.status === 400 && /thinking/i.test(lastResult.data?.error?.message || "")) {
+        lastResult = await tryCall(modelName, false);
+      }
     }
 
     if (lastResult.ok) {
@@ -2323,8 +2723,13 @@ async function callGeminiWithAutoFallback(systemPrompt, contents, onStatus, exte
 }
 
 /* =========================================================================
-   8. HIỂN THỊ & GỬI TIN NHẮN (CÓ NÚT DỪNG & CHỐNG TREO)
+8. HIỂN THỊ & GỬI TIN NHẮN (CUỘN THÔNG MINH, STREAMING, NÚT DỪNG)
    ========================================================================= */
+function isNearBottom(box, threshold = 120) {
+  if (!box) return true;
+  return (box.scrollHeight - box.scrollTop - box.clientHeight) <= threshold;
+}
+
 function showWelcomeCard() {
   const box = document.getElementById("chatBox");
   box.innerHTML = `
@@ -2368,8 +2773,9 @@ function showWelcomeCard() {
     </div>`;
 }
 
-function appendMessage(role, contentHtml, meta = null) {
+function appendMessage(role, contentHtml, meta = null, options = { autoScroll: true }) {
   const box = document.getElementById("chatBox");
+  const prevScrollTop = box.scrollTop;
   const wrap = document.createElement("div");
   wrap.className = `msg ${role}`;
 
@@ -2378,7 +2784,7 @@ function appendMessage(role, contentHtml, meta = null) {
   } else {
     const msgId = "msg_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
     if (meta?.rawReply) {
-      botReplyCache[msgId] = { rawReply: meta.rawReply, query: meta.query || "" };
+      setBoundedCache(botReplyCache, msgId, { rawReply: meta.rawReply, query: meta.query || "" });
     }
 
     let mcqHtml = "";
@@ -2434,7 +2840,11 @@ function appendMessage(role, contentHtml, meta = null) {
 
   box.appendChild(wrap);
   typesetMath(wrap);
-  box.scrollTop = box.scrollHeight;
+  if (options?.autoScroll !== false) {
+    box.scrollTop = box.scrollHeight;
+  } else {
+    box.scrollTop = prevScrollTop;
+  }
   return wrap;
 }
 
@@ -2457,6 +2867,7 @@ function saveRubric(logIndex, msgId) {
 function setSendingUI(sending) {
   const btn = document.getElementById("sendBtn");
   if (sending) {
+    btn.disabled = false;
     btn.classList.add("stop-mode");
     btn.textContent = "⏹";
     btn.title = "Dừng phản hồi";
@@ -2464,8 +2875,9 @@ function setSendingUI(sending) {
   } else {
     btn.classList.remove("stop-mode");
     btn.textContent = "↑";
-    btn.title = "Gửi";
+    btn.title = isCompressingImage ? "Đang tối ưu ảnh..." : "Gửi";
     btn.setAttribute("aria-label", "Gửi tin nhắn");
+    btn.disabled = isCompressingImage;
   }
 }
 
@@ -2476,19 +2888,26 @@ function abortCurrentRequest() {
   }
 }
 
+function handleChatInputKeydown(event) {
+  if (event.key !== "Enter" || event.isComposing || event.repeat) return;
+  event.preventDefault();
+  if (isSending || isCompressingImage) return;
+  sendMessage();
+}
+
 function handleSendOrStop() {
   if (isSending) abortCurrentRequest();
-  else sendMessage();
+  else if (!isCompressingImage) sendMessage();
 }
 
 function quickSend(txt) {
-  if (isSending) return;
+  if (isSending || isCompressingImage) return;
   document.getElementById("chatInput").value = txt;
   sendMessage();
 }
 
 async function sendMessage() {
-  if (isSending) return;
+  if (isSending || isCompressingImage) return;
   const input = document.getElementById("chatInput");
   const text = input.value.trim();
   if (!text && !stagedImage) return;
@@ -2499,6 +2918,7 @@ async function sendMessage() {
   }
 
   let loadingEl = null;
+  const box = document.getElementById("chatBox");
   isSending = true;
   currentAbortController = new AbortController();
   setSendingUI(true);
@@ -2531,10 +2951,23 @@ async function sendMessage() {
     if (currentImg) userParts.push({ inline_data: { mime_type: currentImg.mimeType, data: currentImg.base64 } });
     const contents = [...conv.apiHistory.slice(-6), { role: "user", parts: userParts }];
 
-    const data = await callGeminiWithAutoFallback(systemPrompt, contents, (statusMsg) => {
-      const c = loadingEl?.querySelector(".bot-content");
-      if (c) c.innerHTML = `<span style="color:var(--muted);">${escapeHtml(statusMsg)}</span>`;
-    }, currentAbortController.signal);
+    const data = await callGeminiWithAutoFallback(
+      systemPrompt,
+      contents,
+      (statusMsg) => {
+        const shouldScroll = isNearBottom(box, 120);
+        const c = loadingEl?.querySelector(".bot-content");
+        if (c) c.innerHTML = `<span style="color:var(--muted);">${escapeHtml(statusMsg)}</span>`;
+        if (shouldScroll) box.scrollTop = box.scrollHeight;
+      },
+      currentAbortController.signal,
+      (partialText) => {
+        const shouldScroll = isNearBottom(box, 120);
+        const c = loadingEl?.querySelector(".bot-content");
+        if (c) c.innerHTML = renderStreamingPreview(partialText);
+        if (shouldScroll) box.scrollTop = box.scrollHeight;
+      }
+    );
 
     const { text: extractedText, finishReason } = extractGeminiReply(data);
     let rawReply = extractedText || "Không nhận được phản hồi.";
@@ -2580,16 +3013,21 @@ async function sendMessage() {
     persistConversations();
     renderHistorySidebar();
 
+    const wasNearBottom = isNearBottom(box, 120);
     if (loadingEl) loadingEl.remove();
-    appendMessage("bot", renderSafeMarkdown(rawReply), {
-      rawReply, query: text, retrieved: compactRetrieved, logIndex, errorType: detectedError, hasMcq
-    });
+    appendMessage(
+      "bot",
+      renderSafeMarkdown(rawReply),
+      { rawReply, query: text, retrieved: compactRetrieved, logIndex, errorType: detectedError, hasMcq },
+      { autoScroll: wasNearBottom }
+    );
   } catch (err) {
+    const wasNearBottom = isNearBottom(box, 120);
     if (loadingEl) loadingEl.remove();
     if (err.name === "UserAbortError") {
-      appendMessage("bot", `<span style="color:var(--muted);">⏹ Đã dừng trả lời theo yêu cầu của bạn.</span>`);
+      appendMessage("bot", `<span style="color:var(--muted);">⏹ Đã dừng trả lời theo yêu cầu của bạn.</span>`, null, { autoScroll: wasNearBottom });
     } else {
-      appendMessage("bot", `<span style="color:var(--warn-text);">❌ Chưa kết nối được với AI: ${escapeHtml(err.message)}</span>`);
+      appendMessage("bot", `<span style="color:var(--warn-text);">❌ Chưa kết nối được với AI: ${escapeHtml(err.message)}</span>`, null, { autoScroll: wasNearBottom });
     }
   } finally {
     isSending = false;
@@ -2599,10 +3037,15 @@ async function sendMessage() {
 }
 
 /* =========================================================================
-   9. HỒ SƠ, ẢNH & CÔNG CỤ KHAI PHÁ DỮ LIỆU
+9. HỒ SƠ, NÉN ẢNH TỰ ĐỘNG & CÔNG CỤ KHAI PHÁ DỮ LIỆU
    ========================================================================= */
 function renderProfileModalFields() {
   document.getElementById("cfgKey").value = state.apiKey;
+  const fb = document.getElementById("keyClearFeedback");
+  if (fb) {
+    fb.style.color = "var(--muted)";
+    fb.textContent = "Dùng máy công cộng? Xóa Key sau khi học xong.";
+  }
   const sel = document.getElementById("profileSelector");
   sel.innerHTML = state.profiles.map(p =>
     `<option value="${p.id}" ${p.id === state.activeProfileId ? "selected" : ""}>${escapeHtml(p.name)} (${escapeHtml(p.level)})</option>`
@@ -2648,26 +3091,123 @@ function saveSettingsAndProfile() {
 
 function processImageFile(file) {
   if (!file) return;
-  const reader = new FileReader();
-  reader.onload = () => {
-    const dataUrl = reader.result;
-    stagedImage = { mimeType: file.type || "image/jpeg", base64: dataUrl.split(",")[1], dataUrl };
-    document.getElementById("stagedPreview").src = dataUrl;
-    document.getElementById("stagedName").textContent = file.name || "Ảnh dán từ bộ nhớ tạm";
-    document.getElementById("imgStaging").style.display = "flex";
+  if (!file.type || !file.type.startsWith("image/")) {
+    alert("Tệp vừa chọn không phải là định dạng ảnh hợp lệ (JPG, PNG, WebP...). Vui lòng chọn lại ảnh bài tập.");
+    document.getElementById("cameraInput").value = "";
+    document.getElementById("galleryInput").value = "";
+    return;
+  }
+
+  const token = ++imageProcessToken;
+  isCompressingImage = true;
+  stagedImage = null;
+  setSendingUI(isSending);
+
+  const stagingEl = document.getElementById("imgStaging");
+  const previewEl = document.getElementById("stagedPreview");
+  const nameEl = document.getElementById("stagedName");
+
+  stagingEl.classList.add("optimizing");
+  stagingEl.style.display = "flex";
+  previewEl.style.display = "none";
+  nameEl.textContent = "⏳ Đang tối ưu ảnh...";
+
+  const objectUrl = URL.createObjectURL(file);
+  const img = new Image();
+
+  img.onerror = () => {
+    URL.revokeObjectURL(objectUrl);
+    if (token !== imageProcessToken) return;
+    clearImage();
+    alert("Không thể đọc ảnh này (ảnh có thể bị lỗi hoặc định dạng không được trình duyệt hỗ trợ). Vui lòng thử ảnh khác.");
   };
-  reader.readAsDataURL(file);
+
+  img.onload = () => {
+    URL.revokeObjectURL(objectUrl);
+    if (token !== imageProcessToken) return;
+
+    const MAX_DIM = 1280;
+    const KEEP_ORIGINAL_MAX_BYTES = 250 * 1024;
+    const w = img.naturalWidth || img.width;
+    const h = img.naturalHeight || img.height;
+    const baseName = file.name || "anh_bai_tap.jpg";
+
+    const finalizeStaged = (mimeType, dataUrl, displayName, byteSize) => {
+      if (token !== imageProcessToken) return;
+      stagedImage = { mimeType, base64: dataUrl.split(",")[1], dataUrl };
+      previewEl.src = dataUrl;
+      previewEl.style.display = "block";
+      nameEl.textContent = `${displayName} · ${formatFileSize(byteSize)}`;
+      stagingEl.classList.remove("optimizing");
+      stagingEl.style.display = "flex";
+      isCompressingImage = false;
+      setSendingUI(isSending);
+    };
+
+    if (file.size < KEEP_ORIGINAL_MAX_BYTES && w <= MAX_DIM && h <= MAX_DIM) {
+      const reader = new FileReader();
+      reader.onerror = () => {
+        if (token !== imageProcessToken) return;
+        clearImage();
+        alert("Không thể đọc dữ liệu ảnh. Vui lòng thử chọn lại ảnh khác.");
+      };
+      reader.onload = () => {
+        finalizeStaged(file.type || "image/jpeg", reader.result, baseName, file.size);
+      };
+      reader.readAsDataURL(file);
+      return;
+    }
+
+    try {
+      const scale = Math.min(1, MAX_DIM / Math.max(w, h, 1));
+      const targetW = Math.max(1, Math.round(w * scale));
+      const targetH = Math.max(1, Math.round(h * scale));
+
+      const canvas = document.createElement("canvas");
+      canvas.width = targetW;
+      canvas.height = targetH;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, targetW, targetH);
+      ctx.drawImage(img, 0, 0, targetW, targetH);
+
+      const dataUrl = canvas.toDataURL("image/jpeg", 0.8);
+      canvas.width = 0;
+      canvas.height = 0;
+
+      const base64 = dataUrl.split(",")[1] || "";
+      const compressedBytes = Math.round((base64.length * 3) / 4);
+      const jpegName = baseName.replace(/\.[^.]+$/, "") + ".jpg";
+      finalizeStaged("image/jpeg", dataUrl, jpegName, compressedBytes);
+    } catch (err) {
+      if (token !== imageProcessToken) return;
+      clearImage();
+      alert("Không thể tối ưu ảnh trên trình duyệt này. Vui lòng thử ảnh nhỏ hơn.");
+    }
+  };
+
+  img.src = objectUrl;
 }
+
 function handleImageUpload(e) { processImageFile(e.target.files[0]); }
 document.addEventListener("paste", e => {
   const item = Array.from(e.clipboardData?.items || []).find(i => i.type.startsWith("image/"));
   if (item) processImageFile(item.getAsFile());
 });
+
 function clearImage() {
+  imageProcessToken++;
+  isCompressingImage = false;
   stagedImage = null;
   document.getElementById("cameraInput").value = "";
   document.getElementById("galleryInput").value = "";
-  document.getElementById("imgStaging").style.display = "none";
+  const stagingEl = document.getElementById("imgStaging");
+  stagingEl.classList.remove("optimizing");
+  stagingEl.style.display = "none";
+  const previewEl = document.getElementById("stagedPreview");
+  previewEl.removeAttribute("src");
+  previewEl.style.display = "block";
+  setSendingUI(isSending);
 }
 
 function renderDataMiningModal() {
@@ -2765,9 +3305,11 @@ function exportDatasetJSON() {
 
 function downloadBlob(content, filename, mime) {
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([content], { type: mime }));
+  const blobUrl = URL.createObjectURL(new Blob([content], { type: mime }));
+  a.href = blobUrl;
   a.download = filename;
   a.click();
+  setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
 }
 
 function clearLogs() {
