@@ -6,11 +6,11 @@
   <title>Gia sư AI Vật lý Cánh Diều (Lớp 7–12)</title>
 
   <!-- KaTeX hiển thị công thức toán - lý -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="[https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css](https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css)" />
+  <script defer src="[https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js](https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js)"></script>
+  <script defer src="[https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js](https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js)"></script>
   <!-- Marked.js định dạng Markdown -->
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="[https://cdn.jsdelivr.net/npm/marked/marked.min.js](https://cdn.jsdelivr.net/npm/marked/marked.min.js)"></script>
 
   <style>
     :root {
@@ -291,7 +291,8 @@
       border-radius: 16px;
       line-height: 1.6;
       font-size: 14.5px;
-      max-width: 82%;
+      max-width: 84%;
+      min-width: 0;
       word-wrap: break-word;
       box-shadow: var(--shadow);
     }
@@ -308,21 +309,24 @@
     .bubble p { margin-bottom: 8px; }
     .bubble p:last-child { margin-bottom: 0; }
     .bubble ul, .bubble ol { padding-left: 20px; margin: 6px 0; }
+    .bubble hr { border: none; border-top: 1px solid var(--border); margin: 10px 0; }
     .bubble img.preview-img {
       max-width: 240px; max-height: 220px; border-radius: 10px;
       display: block; margin-bottom: 8px;
     }
-    .bubble img.preview-img {
-      max-width: 240px; max-height: 220px; border-radius: 10px;
-      display: block; margin-bottom: 8px;
+
+    /* BẢNG KẺ Ô CHUẨN & CUỘN NGANG MƯỢT */
+    .bubble .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 10px 0;
+      border-radius: 8px;
     }
     .bubble table {
       width: 100%;
       border-collapse: collapse;
-      margin: 10px 0;
       font-size: 13.5px;
-      display: block;
-      overflow-x: auto;
+      background: var(--surface);
     }
     .bubble th, .bubble td {
       border: 1px solid var(--border);
@@ -334,15 +338,23 @@
       background: var(--surface-2);
       font-weight: 700;
     }
-    .bubble svg {
-      max-width: 100%;
-      height: auto;
-      display: block;
-      margin: 10px auto;
+
+    /* KHUNG HÌNH VẼ SVG */
+    .bubble .svg-wrap {
+      margin: 12px 0;
+      padding: 10px;
       background: #ffffff;
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px;
+      border-radius: 12px;
+      overflow-x: auto;
+      text-align: center;
+    }
+    .bubble .svg-wrap svg {
+      max-width: 100%;
+      width: auto;
+      height: auto;
+      display: block;
+      margin: 0 auto;
     }
 
     .mcq-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
@@ -471,8 +483,13 @@
       width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
       background: var(--primary); border: none; color: #fff;
       cursor: pointer; font-size: 16px; display: grid; place-items: center;
+      transition: background 0.15s;
     }
-    .send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .send-btn.stop-mode {
+      background: #dc2626;
+      font-size: 13px;
+    }
+    .send-btn:hover { opacity: 0.92; }
 
     /* MODALS */
     .modal-backdrop {
@@ -675,8 +692,8 @@
         <button class="tool-icon" onclick="document.getElementById('galleryInput').click()" title="Chọn ảnh từ thư viện (hoặc dán Ctrl+V)">🖼️</button>
         <button id="formulaToggleBtn" class="formula-pill-btn" onclick="toggleFormulaPalette()">Σ Gõ nhanh</button>
 
-        <input id="chatInput" type="text" placeholder="Nhập câu hỏi Vật lý hoặc dán bài làm cần chấm..." onkeydown="if(event.key==='Enter') sendMessage()" />
-        <button id="sendBtn" class="send-btn" onclick="sendMessage()" title="Gửi">↑</button>
+        <input id="chatInput" type="text" placeholder="Nhập câu hỏi Vật lý hoặc dán bài làm cần chấm..." onkeydown="if(event.key==='Enter' && !isSending) sendMessage()" />
+        <button id="sendBtn" class="send-btn" onclick="handleSendOrStop()" title="Gửi">↑</button>
       </div>
     </div>
   </div>
@@ -1193,11 +1210,29 @@ function retrieveTopK(query, gradeFilter = "all", k = 3) {
 /* =========================================================================
    3. QUẢN LÝ TRẠNG THÁI, HỒ SƠ (KÈM SỔ TAY CÁ NHÂN) & LỊCH SỬ TRÒ CHUYỆN
    ========================================================================= */
+function safeReadStorage(key, fallback) {
+  try {
+    const val = localStorage.getItem(key);
+    return val ? JSON.parse(val) : fallback;
+  } catch (e) { return fallback; }
+}
+
+function safeWriteStorage(key, val) {
+  try {
+    localStorage.setItem(key, JSON.stringify(val));
+  } catch (e) {
+    // Nếu bộ nhớ đầy, tự động cắt bớt lịch sử cũ
+    if (key === "phys_conversations" && Array.isArray(val) && val.length > 5) {
+      try { localStorage.setItem(key, JSON.stringify(val.slice(0, Math.floor(val.length / 2)))); } catch (_) {}
+    }
+  }
+}
+
 const DEFAULT_PROFILES = [
   { id: "p_default", name: "Học sinh mặc định", level: "Mức Khá", savedIds: [], customNotes: [] }
 ];
 
-let rawState = JSON.parse(localStorage.getItem("phys_app_state") || "{}");
+let rawState = safeReadStorage("phys_app_state", {});
 let normalizedProfiles = (Array.isArray(rawState.profiles) && rawState.profiles.length ? rawState.profiles : DEFAULT_PROFILES).map(p => ({
   id: p.id || ("p_" + Date.now()),
   name: p.name || "Học sinh mặc định",
@@ -1217,11 +1252,12 @@ let state = {
   activeProfileId: rawState.activeProfileId || normalizedProfiles[0].id
 };
 
-let conversations = JSON.parse(localStorage.getItem("phys_conversations") || "[]");
+let conversations = safeReadStorage("phys_conversations", []);
 let activeConvId = null;
-let dmLogs = JSON.parse(localStorage.getItem("phys_dm_logs") || "[]");
+let dmLogs = safeReadStorage("phys_dm_logs", []);
 let stagedImage = null;
 let isSending = false;
+let currentAbortController = null;
 const botReplyCache = {};
 
 let activePaletteTab = state.grade === "all" ? "common" : state.grade;
@@ -1229,10 +1265,10 @@ let activeHandbookView = "personal";
 let activeHandbookGrade = state.grade === "all" ? "10" : state.grade;
 let activeHandbookChapter = "all";
 
-function persistState() { localStorage.setItem("phys_app_state", JSON.stringify(state)); }
+function persistState() { safeWriteStorage("phys_app_state", state); }
 function persistConversations() {
-  if (conversations.length > 40) conversations = conversations.slice(0, 40);
-  localStorage.setItem("phys_conversations", JSON.stringify(conversations));
+  if (conversations.length > 35) conversations = conversations.slice(0, 35);
+  safeWriteStorage("phys_conversations", conversations);
 }
 
 function escapeHtml(str) {
@@ -1675,6 +1711,7 @@ function getOrCreateActiveConversation(firstUserText) {
 }
 
 function loadConversation(id) {
+  if (isSending) abortCurrentRequest();
   const conv = conversations.find(c => c.id === id);
   if (!conv) return;
   activeConvId = conv.id;
@@ -1721,19 +1758,59 @@ function clearAllHistory() {
 }
 
 function startNewChat() {
+  if (isSending) abortCurrentRequest();
   activeConvId = null;
   showWelcomeCard();
   renderHistorySidebar();
 }
 
 /* =========================================================================
-   7. MARKDOWN + BẢO VỆ LATEX, SYSTEM PROMPT & GỌI GEMINI CÓ TIMEOUT + FALLBACK
+   7. MARKDOWN + BẢO VỆ LATEX & SVG, SYSTEM PROMPT & GỌI GEMINI ỔN ĐỊNH
    ========================================================================= */
 function renderSafeMarkdown(text) {
+  const svgStore = [];
   const mathStore = [];
-  let protectedText = text.replace(/\$\$[\s\S]+?\$\$|\$[^\n$]+?\$/g, m => `@@MATH_${mathStore.push(m) - 1}@@`);
-  let html = marked.parse(protectedText, { breaks: true });
-  return html.replace(/@@MATH_(\d+)@@/g, (_, i) => mathStore[Number(i)]);
+
+  // 1. Gỡ khung mã nếu AI lỡ bọc <svg> trong ```svg / ```xml / ```html
+  let cleaned = String(text || "").replace(/```(?:svg|xml|html)?\s*(<svg[\s\S]*?<\/svg>)\s*```/gi, "$1");
+
+  // 2. Tách và làm sạch toàn bộ khối <svg>...</svg> trước khi chạy Marked & KaTeX
+  cleaned = cleaned.replace(/<svg[\s\S]*?<\/svg>/gi, (svgBlock) => {
+    let safeSvg = svgBlock
+      .replace(/<script[\s\S]*?<\/script>/gi, "")
+      .replace(/xmlns="\[[^\]]+\]\([^)]+\)"/gi, 'xmlns="http://www.w3.org/2000/svg"');
+    if (!/xmlns=/i.test(safeSvg)) {
+      safeSvg = safeSvg.replace(/<svg/i, '<svg xmlns="http://www.w3.org/2000/svg"');
+    }
+    // Dọn các cú pháp LaTeX bị lọt vào trong thẻ <text> của SVG
+    safeSvg = safeSvg.replace(/<text([^>]*)>([\s\S]*?)<\/text>/gi, (m, attrs, inner) => {
+      const fixedInner = inner
+        .replace(/\$/g, "")
+        .replace(/\\vec\{([^}]+)\}/g, "$1")
+        .replace(/\\alpha/g, "α")
+        .replace(/\\theta/g, "θ")
+        .replace(/\\varphi|\\phi/g, "φ")
+        .replace(/\\omega/g, "ω")
+        .replace(/\\Delta/g, "Δ")
+        .replace(/_\{([^}]+)\}/g, '<tspan baseline-shift="sub" font-size="11">$1</tspan>');
+      return `<text${attrs}>${fixedInner}</text>`;
+    });
+    return `\n\n@@SVG_${svgStore.push(safeSvg) - 1}@@\n\n`;
+  });
+
+  // 3. Bảo vệ công thức LaTeX
+  cleaned = cleaned.replace(/\$\$[\s\S]+?\$\$|\$[^\n$]+?\$/g, m => `@@MATH_${mathStore.push(m) - 1}@@`);
+
+  // 4. Chuyển Markdown sang HTML (hỗ trợ bảng GFM)
+  let html = marked.parse(cleaned, { breaks: true, gfm: true });
+
+  // 5. Bọc bảng trong khung cuộn ngang để giữ đủ đường kẻ viền & full chiều rộng
+  html = html.replace(/<table[\s\S]*?<\/table>/gi, t => `<div class="table-wrap">${t}</div>`);
+
+  // 6. Khôi phục công thức và hình vẽ SVG
+  html = html.replace(/@@MATH_(\d+)@@/g, (_, i) => mathStore[Number(i)]);
+  html = html.replace(/(?:<p>\s*)?@@SVG_(\d+)@@(?:\s*<\/p>)?/g, (_, i) => `<div class="svg-wrap">${svgStore[Number(i)]}</div>`);
+  return html;
 }
 
 function typesetMath(el) {
@@ -1743,6 +1820,7 @@ function typesetMath(el) {
         { left: "$$", right: "$$", display: true },
         { left: "$", right: "$", display: false }
       ],
+      ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "option", "svg"],
       throwOnError: false
     });
   }
@@ -1792,12 +1870,15 @@ KỸ THUẬT RÀNG BUỘC TÀI LIỆU (hệ thống Ethel):
 
 ${modeInstruction}
 
-Luôn dùng LaTeX ($...$ hoặc $$...$$) cho công thức.
+QUY TẮC TRÌNH BÀY TOÁN HỌC & BẢNG:
+- Trong phần văn bản và bảng Markdown, dùng LaTeX ($...$ hoặc $$...$$) cho công thức.
+- Khi lập bảng so sánh, dùng bảng Markdown chuẩn (có dòng phân cách |---|---|).
 
 QUY TẮC VẼ HÌNH MINH HỌA & SƠ ĐỒ VẬT LÝ (LỚP 7–12):
 - Khi học sinh yêu cầu vẽ hình, sơ đồ lực, mạch điện, đường đi tia sáng, đường sức từ/điện trường hoặc đồ thị: TUYỆT ĐỐI KHÔNG vẽ bằng ký tự ASCII (---, +---+, ===).
-- Thay vào đó, hãy xuất trực tiếp mã đồ họa vectơ <svg viewBox="0 0 420 240" xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)">...</svg> hoàn chỉnh (xuất trực tiếp thẻ svg, không bọc trong khối mã markdown).
-- Quy chuẩn vẽ SVG: dùng nền sáng, nét vẽ rõ ràng (stroke-width="2"), định nghĩa mũi tên bằng <marker> cho các vectơ lực/vận tốc/điện trường, ghi nhãn ký hiệu rõ ràng bằng thẻ <text> và đảm bảo các chữ không đè lên nhau.
+- Xuất trực tiếp thẻ <svg viewBox="0 0 460 280" width="460" height="280" xmlns="http://www.w3.org/2000/svg">...</svg> hoàn chỉnh (không bọc trong khối code markdown).
+- QUAN TRỌNG VỀ CHỮ TRONG SVG: TUYỆT ĐỐI KHÔNG dùng cú pháp LaTeX ($...$, \\vec{}, _{}) và KHÔNG dùng ký tự dấu mũi tên ghép Unicode bên trong thẻ <text> của SVG vì sẽ gây lỗi chữ. Chỉ ghi chữ cái Latin/Hy Lạp sạch (như P, N, F, v, a, x, y, α, θ) với font-family="Arial, sans-serif" font-weight="bold" và dùng <tspan baseline-shift="sub" font-size="11">ms</tspan> cho chỉ số dưới (ví dụ: F<tspan baseline-shift="sub" font-size="11">ms</tspan>).
+- Dùng nét vẽ rõ ràng (stroke-width="2.5"), định nghĩa đầu mũi tên trong <defs><marker> cho các vectơ, màu sắc phân biệt rõ (lực màu #dc2626, trục tọa độ màu #2563eb, vật/mặt phẳng màu #334155), đặt nhãn cách xa mũi tên để không bị đè chữ.
 
 Ở dòng cuối cùng, luôn ghi nhãn phân loại phục vụ Khai phá dữ liệu:
 [LOAI_LOI: <chọn 1 nhãn: Không có lỗi / Hỏi lý thuyết | Quên đổi đơn vị | Nhầm dấu vectơ / Quy ước dấu | Sai điều kiện áp dụng công thức | Nhầm công thức | Hổng khái niệm bản chất>]
@@ -1806,17 +1887,50 @@ NGỮ CẢNH TRUY XUẤT TF-IDF + COSINE SIMILARITY:
 ${contextText}`;
 }
 
-async function fetchWithTimeout(url, options = {}, timeoutMs = 15000) {
+function extractGeminiReply(data) {
+  const cand = data?.candidates?.[0];
+  const parts = cand?.content?.parts || [];
+  const text = parts
+    .filter(p => !p.thought && typeof p.text === "string")
+    .map(p => p.text)
+    .join("");
+  return { text, finishReason: cand?.finishReason || "" };
+}
+
+async function fetchWithTimeout(url, options = {}, timeoutMs = 25000, externalSignal = null) {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  let timedOut = false;
+  const onExternalAbort = () => controller.abort();
+  if (externalSignal) {
+    if (externalSignal.aborted) {
+      const e = new Error("USER_ABORTED");
+      e.name = "UserAbortError";
+      throw e;
+    }
+    externalSignal.addEventListener("abort", onExternalAbort, { once: true });
+  }
+  const timer = setTimeout(() => { timedOut = true; controller.abort(); }, timeoutMs);
   try {
     return await fetch(url, { ...options, signal: controller.signal });
+  } catch (err) {
+    if (externalSignal?.aborted) {
+      const e = new Error("USER_ABORTED");
+      e.name = "UserAbortError";
+      throw e;
+    }
+    if (timedOut) {
+      const e = new Error("Quá thời gian phản hồi (timeout)");
+      e.name = "TimeoutError";
+      throw e;
+    }
+    throw err;
   } finally {
     clearTimeout(timer);
+    if (externalSignal) externalSignal.removeEventListener("abort", onExternalAbort);
   }
 }
 
-async function callGeminiWithAutoFallback(systemPrompt, contents, onStatus) {
+async function callGeminiWithAutoFallback(systemPrompt, contents, onStatus, externalSignal) {
   const defaultCandidates = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash", "gemini-2.0-flash-lite"];
   const candidates = [];
   if (!isUnsupportedModel(state.model)) candidates.push(state.model);
@@ -1824,8 +1938,7 @@ async function callGeminiWithAutoFallback(systemPrompt, contents, onStatus) {
 
   const tryCall = async (modelName, disableThinking = true) => {
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(state.apiKey)}`;
-    const genCfg = { temperature: 0.35 };
-    // Giảm thời gian chờ suy nghĩ ngầm trên các bản 2.5-flash để trả lời trong vài giây
+    const genCfg = { temperature: 0.35, maxOutputTokens: 4096 };
     if (disableThinking && /2\.5-flash/i.test(modelName)) {
       genCfg.thinkingConfig = { thinkingBudget: 0 };
     }
@@ -1838,14 +1951,15 @@ async function callGeminiWithAutoFallback(systemPrompt, contents, onStatus) {
           contents,
           generationConfig: genCfg
         })
-      }, 16000);
+      }, 25000, externalSignal);
 
       const rawText = await res.text();
       let data = {};
       try { data = JSON.parse(rawText); } catch { data = { error: { message: rawText || `HTTP ${res.status}` } }; }
       return { ok: res.ok, status: res.status, data };
     } catch (err) {
-      const isTimeout = err.name === "AbortError";
+      if (err.name === "UserAbortError") throw err;
+      const isTimeout = err.name === "TimeoutError";
       return {
         ok: false,
         status: isTimeout ? 504 : 503,
@@ -1866,6 +1980,7 @@ async function callGeminiWithAutoFallback(systemPrompt, contents, onStatus) {
 
   const tried = new Set();
   let lastResult = null;
+  let bestPartialData = null;
 
   for (let i = 0; i < candidates.length; i++) {
     const modelName = candidates[i];
@@ -1873,22 +1988,30 @@ async function callGeminiWithAutoFallback(systemPrompt, contents, onStatus) {
     if (i > 0 && onStatus) onStatus("⏳ Máy chủ chính đang bận, đang chuyển sang máy chủ dự phòng...");
 
     lastResult = await tryCall(modelName, true);
-    // Nếu 400 do model không nhận tham số thinkingConfig thì thử lại chính model đó không kèm thinkingConfig
     if (!lastResult.ok && lastResult.status === 400 && /thinking/i.test(lastResult.data?.error?.message || "")) {
       lastResult = await tryCall(modelName, false);
     }
 
     if (lastResult.ok) {
-      state.model = modelName;
-      persistState();
-      return lastResult.data;
+      const { text, finishReason } = extractGeminiReply(lastResult.data);
+      // Nếu phản hồi bị cắt cụt bất thường (quá ngắn và không kết thúc STOP), thử model dự phòng
+      const looksAborted = !text.trim() || (finishReason && finishReason !== "STOP" && text.trim().length < 80);
+      if (!looksAborted) {
+        state.model = modelName;
+        persistState();
+        return lastResult.data;
+      }
+      if (text.trim()) bestPartialData = lastResult.data;
+      continue;
     }
     if (!shouldFallback(lastResult)) break;
   }
 
+  if (bestPartialData) return bestPartialData;
+
   if (lastResult && shouldFallback(lastResult)) {
     try {
-      const listRes = await fetchWithTimeout(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(state.apiKey)}`, {}, 10000);
+      const listRes = await fetchWithTimeout(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(state.apiKey)}`, {}, 10000, externalSignal);
       const listData = await listRes.json();
       const extra = (listData.models || [])
         .filter(m => (m.supportedGenerationMethods || []).includes("generateContent"))
@@ -1899,14 +2022,16 @@ async function callGeminiWithAutoFallback(systemPrompt, contents, onStatus) {
 
       for (const modelName of extra.slice(0, 2)) {
         lastResult = await tryCall(modelName, false);
-        if (lastResult.ok) {
+        if (lastResult.ok && extractGeminiReply(lastResult.data).text.trim()) {
           state.model = modelName;
           persistState();
           return lastResult.data;
         }
         if (!shouldFallback(lastResult)) break;
       }
-    } catch (e) {}
+    } catch (e) {
+      if (e.name === "UserAbortError") throw e;
+    }
   }
 
   const errMsg = lastResult?.data?.error?.message || `HTTP ${lastResult?.status || "lỗi mạng"}`;
@@ -1914,13 +2039,13 @@ async function callGeminiWithAutoFallback(systemPrompt, contents, onStatus) {
     throw new Error("API Key đang chạm giới hạn số lượt gọi miễn phí trong phút/ngày. Vui lòng đợi khoảng 1 phút rồi gửi lại.");
   }
   if (/high demand|overloaded|unavailable|timeout/i.test(errMsg) || [503, 504].includes(lastResult?.status)) {
-    throw new Error("Máy chủ Gemini đang quá tải tạm thời, vui lòng gửi lại sau vài giây.");
+    throw new Error("Máy chủ Gemini đang quá tải tạm thời, vui lòng bấm gửi lại sau vài giây.");
   }
   throw new Error(errMsg);
 }
 
 /* =========================================================================
-   8. HIỂN THỊ & GỬI TIN NHẮN
+   8. HIỂN THỊ & GỬI TIN NHẮN (CÓ NÚT DỪNG & CHỐNG TREO)
    ========================================================================= */
 function showWelcomeCard() {
   const box = document.getElementById("chatBox");
@@ -2022,12 +2147,38 @@ function saveRubric(logIndex, msgId) {
   dmLogs[logIndex].r_curriculum = Number(document.getElementById(`${msgId}_r2`).value);
   dmLogs[logIndex].r_pedagogy = Number(document.getElementById(`${msgId}_r3`).value);
   dmLogs[logIndex].error_type = document.getElementById(`${msgId}_err`).value;
-  localStorage.setItem("phys_dm_logs", JSON.stringify(dmLogs));
+  safeWriteStorage("phys_dm_logs", dmLogs);
   document.getElementById(`${msgId}_errLabel`).textContent = dmLogs[logIndex].error_type;
   document.getElementById(`${msgId}_saved`).textContent = "Đã lưu!";
 }
 
+function setSendingUI(sending) {
+  const btn = document.getElementById("sendBtn");
+  if (sending) {
+    btn.classList.add("stop-mode");
+    btn.textContent = "⏹";
+    btn.title = "Dừng phản hồi";
+  } else {
+    btn.classList.remove("stop-mode");
+    btn.textContent = "↑";
+    btn.title = "Gửi";
+  }
+}
+
+function abortCurrentRequest() {
+  if (currentAbortController) {
+    currentAbortController.abort();
+    currentAbortController = null;
+  }
+}
+
+function handleSendOrStop() {
+  if (isSending) abortCurrentRequest();
+  else sendMessage();
+}
+
 function quickSend(txt) {
+  if (isSending) return;
   document.getElementById("chatInput").value = txt;
   sendMessage();
 }
@@ -2043,44 +2194,50 @@ async function sendMessage() {
     return;
   }
 
-  const welcome = document.querySelector("#chatBox .welcome-card");
-  if (welcome) welcome.remove();
-
+  let loadingEl = null;
   isSending = true;
-  const sendBtn = document.getElementById("sendBtn");
-  sendBtn.disabled = true;
-
-  const conv = getOrCreateActiveConversation(text);
-  const currentImg = stagedImage;
-
-  let userHtml = "";
-  if (currentImg) userHtml += `<img class="preview-img" src="${currentImg.dataUrl}" alt="Ảnh bài tập" />`;
-  userHtml += `<div>${text ? escapeHtml(text) : "<em>[Đã gửi ảnh bài tập]</em>"}</div>`;
-  appendMessage("user", userHtml);
-
-  conv.messages.push({ role: "user", text: text || "[Đã gửi ảnh bài tập]", hasImg: !!currentImg });
-  persistConversations();
-
-  const queryForRag = text || "phân tích bài tập vật lý trong ảnh";
-  input.value = "";
-  clearImage();
-
-  const retrieved = retrieveTopK(queryForRag, state.grade, 3);
-  const systemPrompt = buildSystemPrompt(retrieved);
-  const loadingEl = appendMessage("bot", `<span style="color:var(--muted);">⏳ Đang suy nghĩ để trả lời câu hỏi...</span>`);
-
-  const userParts = [];
-  if (text) userParts.push({ text });
-  if (currentImg) userParts.push({ inline_data: { mime_type: currentImg.mimeType, data: currentImg.base64 } });
-  const contents = [...conv.apiHistory.slice(-6), { role: "user", parts: userParts }];
+  currentAbortController = new AbortController();
+  setSendingUI(true);
 
   try {
-    const data = await callGeminiWithAutoFallback(systemPrompt, contents, (statusMsg) => {
-      const c = loadingEl.querySelector(".bot-content");
-      if (c) c.innerHTML = `<span style="color:var(--muted);">${escapeHtml(statusMsg)}</span>`;
-    });
+    const welcome = document.querySelector("#chatBox .welcome-card");
+    if (welcome) welcome.remove();
 
-    let rawReply = data.candidates?.[0]?.content?.parts?.[0]?.text || "Không nhận được phản hồi.";
+    const conv = getOrCreateActiveConversation(text);
+    const currentImg = stagedImage;
+
+    let userHtml = "";
+    if (currentImg) userHtml += `<img class="preview-img" src="${currentImg.dataUrl}" alt="Ảnh bài tập" />`;
+    userHtml += `<div>${text ? escapeHtml(text) : "<em>[Đã gửi ảnh bài tập]</em>"}</div>`;
+    appendMessage("user", userHtml);
+
+    conv.messages.push({ role: "user", text: text || "[Đã gửi ảnh bài tập]", hasImg: !!currentImg });
+    persistConversations();
+
+    const queryForRag = text || "phân tích bài tập vật lý trong ảnh";
+    input.value = "";
+    clearImage();
+
+    const retrieved = retrieveTopK(queryForRag, state.grade, 3);
+    const systemPrompt = buildSystemPrompt(retrieved);
+    loadingEl = appendMessage("bot", `<span style="color:var(--muted);">⏳ Đang suy nghĩ để trả lời câu hỏi...</span>`);
+
+    const userParts = [];
+    if (text) userParts.push({ text });
+    if (currentImg) userParts.push({ inline_data: { mime_type: currentImg.mimeType, data: currentImg.base64 } });
+    const contents = [...conv.apiHistory.slice(-6), { role: "user", parts: userParts }];
+
+    const data = await callGeminiWithAutoFallback(systemPrompt, contents, (statusMsg) => {
+      const c = loadingEl?.querySelector(".bot-content");
+      if (c) c.innerHTML = `<span style="color:var(--muted);">${escapeHtml(statusMsg)}</span>`;
+    }, currentAbortController.signal);
+
+    const { text: extractedText, finishReason } = extractGeminiReply(data);
+    let rawReply = extractedText || "Không nhận được phản hồi.";
+    if (finishReason === "MAX_TOKENS") {
+      rawReply += "\n\n*(Lưu ý: Câu trả lời khá dài nên tạm dừng ở đây, bạn có thể nhắn 'tiếp tục' để xem phần còn lại.)*";
+    }
+
     const hasMcq = /\[HAS_MCQ\]/i.test(rawReply);
     rawReply = rawReply.replace(/\[HAS_MCQ\]/gi, "").trim();
 
@@ -2106,7 +2263,7 @@ async function sendMessage() {
       error_type: detectedError,
       r_accuracy: "", r_curriculum: "", r_pedagogy: ""
     }) - 1;
-    localStorage.setItem("phys_dm_logs", JSON.stringify(dmLogs));
+    safeWriteStorage("phys_dm_logs", dmLogs);
 
     const compactRetrieved = retrieved.map(r => ({
       doc: { id: r.doc.id, grade: r.doc.grade, chapter: r.doc.chapter, title: r.doc.title },
@@ -2119,16 +2276,21 @@ async function sendMessage() {
     persistConversations();
     renderHistorySidebar();
 
-    loadingEl.remove();
+    if (loadingEl) loadingEl.remove();
     appendMessage("bot", renderSafeMarkdown(rawReply), {
       rawReply, query: text, retrieved: compactRetrieved, logIndex, errorType: detectedError, hasMcq
     });
   } catch (err) {
-    loadingEl.remove();
-    appendMessage("bot", `<span style="color:#dc2626;">❌ Lỗi gọi Gemini API: ${escapeHtml(err.message)}</span>`);
+    if (loadingEl) loadingEl.remove();
+    if (err.name === "UserAbortError") {
+      appendMessage("bot", `<span style="color:var(--muted);">⏹ Đã dừng trả lời theo yêu cầu của bạn.</span>`);
+    } else {
+      appendMessage("bot", `<span style="color:#dc2626;">❌ Lỗi gọi Gemini API: ${escapeHtml(err.message)}</span>`);
+    }
   } finally {
     isSending = false;
-    sendBtn.disabled = false;
+    currentAbortController = null;
+    setSendingUI(false);
   }
 }
 
