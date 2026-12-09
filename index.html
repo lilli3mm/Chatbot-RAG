@@ -1,500 +1,548 @@
-  <!DOCTYPE html>
-  <html lang="vi">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Gia sư AI Vật lý Cánh Diều (Lớp 7–12)</title>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gia sư AI Vật lý Cánh Diều (Lớp 7–12)</title>
 
-    <!-- KaTeX hiển thị công thức toán - lý -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-    <!-- Marked.js định dạng Markdown -->
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <!-- KaTeX hiển thị công thức toán - lý -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <!-- Marked.js định dạng Markdown -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 
-    <style>
-      :root {
-        --bg: #f8fafc; --surface: #ffffff; --surface-2: #f1f5f9;
-        --border: #e2e8f0; --border-strong: #cbd5e1;
-        --text: #0f172a; --text-2: #334155; --muted: #475569;
-        --primary: #1d4ed8; --primary-soft: #eff6ff; --primary-border: #bfdbfe; --primary-hover: #1e40af;
-        --user-bubble: #1d4ed8; --bot-bubble: #ffffff;
-        --ok-bg: #ecfdf5; --ok-text: #047857; --ok-border: #a7f3d0;
-        --warn-bg: #fef2f2; --warn-text: #b91c1c; --warn-border: #fecaca;
-        --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
-        --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
-        --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.14);
-        --sidebar-w: 274px; --header-h: 58px;
-      }
-      body.dark {
-        --bg: #0b1120; --surface: #111827; --surface-2: #1e293b;
-        --border: #263244; --border-strong: #3b4b63;
-        --text: #f8fafc; --text-2: #e2e8f0; --muted: #94a3b8;
-        --primary: #3b82f6; --primary-soft: rgba(59, 130, 246, 0.16); --primary-border: rgba(96, 165, 250, 0.35); --primary-hover: #2563eb;
-        --user-bubble: #2563eb; --bot-bubble: #111827;
-        --ok-bg: rgba(16, 185, 129, 0.16); --ok-text: #34d399; --ok-border: rgba(16, 185, 129, 0.35);
-        --warn-bg: rgba(239, 68, 68, 0.16); --warn-text: #f87171; --warn-border: rgba(239, 68, 68, 0.35);
-        --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.28);
-        --shadow: 0 4px 18px rgba(0, 0, 0, 0.34);
-        --shadow-lg: 0 16px 38px rgba(0, 0, 0, 0.5);
-      }
+  <style>
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --surface-2: #f1f5f9;
+      --border: #e2e8f0; --border-strong: #cbd5e1;
+      --text: #0f172a; --text-2: #334155; --muted: #475569;
+      --primary: #1d4ed8; --primary-soft: #eff6ff; --primary-border: #bfdbfe; --primary-hover: #1e40af;
+      --user-bubble: #1d4ed8; --bot-bubble: #ffffff;
+      --ok-bg: #ecfdf5; --ok-text: #047857; --ok-border: #a7f3d0;
+      --warn-bg: #fef2f2; --warn-text: #b91c1c; --warn-border: #fecaca;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.14);
+      --sidebar-w: 274px; --header-h: 58px;
+    }
+    body.dark {
+      --bg: #0b1120; --surface: #111827; --surface-2: #1e293b;
+      --border: #263244; --border-strong: #3b4b63;
+      --text: #f8fafc; --text-2: #e2e8f0; --muted: #94a3b8;
+      --primary: #3b82f6; --primary-soft: rgba(59, 130, 246, 0.16); --primary-border: rgba(96, 165, 250, 0.35); --primary-hover: #2563eb;
+      --user-bubble: #2563eb; --bot-bubble: #111827;
+      --ok-bg: rgba(16, 185, 129, 0.16); --ok-text: #34d399; --ok-border: rgba(16, 185, 129, 0.35);
+      --warn-bg: rgba(239, 68, 68, 0.16); --warn-text: #f87171; --warn-border: rgba(239, 68, 68, 0.35);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.28);
+      --shadow: 0 4px 18px rgba(0, 0, 0, 0.34);
+      --shadow-lg: 0 16px 38px rgba(0, 0, 0, 0.5);
+    }
 
-      * { box-sizing: border-box; margin: 0; padding: 0; }
-      body {
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-        background: var(--bg); color: var(--text); height: 100dvh;
-        display: flex; flex-direction: column; overflow: hidden; -webkit-font-smoothing: antialiased;
-      }
-      button { font-family: inherit; }
-      :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg); color: var(--text); height: 100dvh;
+      display: flex; flex-direction: column; overflow: hidden; -webkit-font-smoothing: antialiased;
+    }
+    button { font-family: inherit; }
+    :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 
-      /* MINIMAL HEADER */
-      header {
-        height: var(--header-h); display: flex; align-items: center; justify-content: space-between;
-        padding: 0 16px; background: var(--surface); border-bottom: 1px solid var(--border);
-        flex-shrink: 0; z-index: 40;
-      }
-      .header-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-      .menu-toggle {
-        width: 38px; height: 38px; background: transparent; border: none; color: var(--text);
-        font-size: 19px; cursor: pointer; border-radius: 10px; display: grid; place-items: center; flex-shrink: 0;
-      }
-      .menu-toggle:hover { background: var(--surface-2); }
-      .logo-box {
-        width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
-        background: linear-gradient(135deg, #1d4ed8, #0284c7);
-        display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 17px;
-        box-shadow: 0 2px 8px rgba(29, 78, 216, 0.22);
-      }
-      .title-wrap { display: flex; flex-direction: column; min-width: 0; }
-      .title-row { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; white-space: nowrap; }
-      .grade-pill {
-        font-size: 11px; padding: 2px 8px; border-radius: 999px; font-weight: 600;
-        background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-border);
-      }
-      .subtitle-row { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    /* MINIMAL HEADER */
+    header {
+      height: var(--header-h); display: flex; align-items: center; justify-content: space-between;
+      padding: 0 16px; background: var(--surface); border-bottom: 1px solid var(--border);
+      flex-shrink: 0; z-index: 40;
+    }
+    .header-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .menu-toggle {
+      width: 38px; height: 38px; background: transparent; border: none; color: var(--text);
+      font-size: 19px; cursor: pointer; border-radius: 10px; display: grid; place-items: center; flex-shrink: 0;
+    }
+    .menu-toggle:hover { background: var(--surface-2); }
+    .logo-box {
+      width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
+      background: linear-gradient(135deg, #1d4ed8, #0284c7);
+      display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 17px;
+      box-shadow: 0 2px 8px rgba(29, 78, 216, 0.22);
+    }
+    .title-wrap { display: flex; flex-direction: column; min-width: 0; }
+    .title-row { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; white-space: nowrap; }
+    .grade-pill {
+      font-size: 11px; padding: 2px 8px; border-radius: 999px; font-weight: 600;
+      background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-border);
+    }
+    .subtitle-row { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-      .header-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-      .btn {
-        min-height: 36px; background: var(--surface); border: 1px solid var(--border); color: var(--text);
-        padding: 6px 12px; border-radius: 10px; font-size: 13px; font-weight: 500;
-        cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-        transition: all 0.14s; white-space: nowrap;
-      }
-      .btn:hover { border-color: var(--border-strong); background: var(--surface-2); }
-      .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 600; }
-      .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); color: #fff; }
-      .btn-handbook { background: var(--primary-soft); border-color: var(--primary-border); color: var(--primary); font-weight: 600; }
-      .btn-handbook:hover { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .header-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .btn {
+      min-height: 36px; background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      padding: 6px 12px; border-radius: 10px; font-size: 13px; font-weight: 500;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: all 0.14s; white-space: nowrap;
+    }
+    .btn:hover { border-color: var(--border-strong); background: var(--surface-2); }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 600; }
+    .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); color: #fff; }
+    .btn-handbook { background: var(--primary-soft); border-color: var(--primary-border); color: var(--primary); font-weight: 600; }
+    .btn-handbook:hover { background: var(--primary); border-color: var(--primary); color: #fff; }
 
-      .pop-anchor { position: relative; }
-      .icon-trigger {
-        width: 38px; height: 38px; border-radius: 10px; background: var(--surface);
-        border: 1px solid var(--border); color: var(--text); font-size: 17px;
-        cursor: pointer; display: grid; place-items: center; position: relative; transition: all 0.14s;
-      }
-      .icon-trigger:hover, .icon-trigger[aria-expanded="true"] { background: var(--surface-2); border-color: var(--border-strong); }
-      .status-dot {
-        position: absolute; top: 5px; right: 5px; width: 9px; height: 9px; border-radius: 50%;
-        border: 2px solid var(--surface); background: #ef4444;
-      }
-      .status-dot.ok { background: #10b981; }
+    .pop-anchor { position: relative; }
+    .icon-trigger {
+      width: 38px; height: 38px; border-radius: 10px; background: var(--surface);
+      border: 1px solid var(--border); color: var(--text); font-size: 17px;
+      cursor: pointer; display: grid; place-items: center; position: relative; transition: all 0.14s;
+    }
+    .icon-trigger:hover, .icon-trigger[aria-expanded="true"] { background: var(--surface-2); border-color: var(--border-strong); }
+    .status-dot {
+      position: absolute; top: 5px; right: 5px; width: 9px; height: 9px; border-radius: 50%;
+      border: 2px solid var(--surface); background: #ef4444;
+    }
+    .status-dot.ok { background: #10b981; }
 
-      /* POPOVERS */
-      .popover {
-        position: absolute; background: var(--surface); border: 1px solid var(--border);
-        border-radius: 14px; box-shadow: var(--shadow-lg); padding: 8px;
-        display: none; flex-direction: column; gap: 4px; z-index: 70;
-        animation: popIn 0.14s ease-out;
-      }
-      .popover.open { display: flex; }
-      @keyframes popIn { from { opacity: 0; transform: translateY(4px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
-      .popover-header-menu { top: calc(100% + 8px); right: 0; width: 256px; max-width: calc(100vw - 24px); }
-      .popover-up { bottom: calc(100% + 8px); left: 0; }
-      .grade-popover { width: 276px; max-width: calc(100vw - 24px); padding: 11px; gap: 8px; }
-      .mode-popover { width: 308px; max-width: calc(100vw - 24px); padding: 10px; gap: 6px; }
-      .attach-popover { bottom: calc(100% + 10px); left: 0; width: 236px; max-width: calc(100vw - 24px); }
+    /* POPOVERS */
+    .popover {
+      position: absolute; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; box-shadow: var(--shadow-lg); padding: 8px;
+      display: none; flex-direction: column; gap: 4px; z-index: 70;
+      animation: popIn 0.14s ease-out;
+    }
+    .popover.open { display: flex; }
+    @keyframes popIn { from { opacity: 0; transform: translateY(4px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .popover-header-menu { top: calc(100% + 8px); right: 0; width: 256px; max-width: calc(100vw - 24px); }
+    .popover-up { bottom: calc(100% + 8px); left: 0; }
+    .grade-popover { width: 276px; max-width: calc(100vw - 24px); padding: 11px; gap: 8px; }
+    .mode-popover { width: 308px; max-width: calc(100vw - 24px); padding: 10px; gap: 6px; }
+    .attach-popover { bottom: calc(100% + 10px); left: 0; width: 236px; max-width: calc(100vw - 24px); }
 
-      .pop-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); padding: 0 2px; }
-      .menu-item {
-        width: 100%; min-height: 38px; padding: 8px 10px; border-radius: 10px; border: none;
-        background: transparent; color: var(--text); font-size: 13px; font-weight: 500;
-        text-align: left; cursor: pointer; display: flex; align-items: center; gap: 9px;
-      }
-      .menu-item:hover { background: var(--surface-2); }
-      .menu-divider { height: 1px; background: var(--border); margin: 4px 2px; }
-      .menu-hint { font-size: 11px; color: var(--muted); padding: 3px 10px 5px; line-height: 1.4; }
+    .pop-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); padding: 0 2px; }
+    .menu-item {
+      width: 100%; min-height: 38px; padding: 8px 10px; border-radius: 10px; border: none;
+      background: transparent; color: var(--text); font-size: 13px; font-weight: 500;
+      text-align: left; cursor: pointer; display: flex; align-items: center; gap: 9px;
+    }
+    .menu-item:hover { background: var(--surface-2); }
+    .menu-divider { height: 1px; background: var(--border); margin: 4px 2px; }
+    .menu-hint { font-size: 11px; color: var(--muted); padding: 3px 10px 5px; line-height: 1.4; }
 
-      .status-badge {
-        width: 100%; display: flex; align-items: center; justify-content: space-between;
-        font-size: 12.5px; font-weight: 600; padding: 9px 11px; border-radius: 10px;
-        cursor: pointer; border: 1px solid transparent;
-      }
-      .status-ok { background: var(--ok-bg); color: var(--ok-text); border-color: var(--ok-border); }
-      .status-warn { background: var(--warn-bg); color: var(--warn-text); border-color: var(--warn-border); }
+    .status-badge {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      font-size: 12.5px; font-weight: 600; padding: 9px 11px; border-radius: 10px;
+      cursor: pointer; border: 1px solid transparent;
+    }
+    .status-ok { background: var(--ok-bg); color: var(--ok-text); border-color: var(--ok-border); }
+    .status-warn { background: var(--warn-bg); color: var(--warn-text); border-color: var(--warn-border); }
 
-      /* WORKSPACE & FOCUS SIDEBAR */
-      .workspace { flex: 1; display: flex; overflow: hidden; position: relative; }
-      .sidebar-backdrop { display: none; position: fixed; inset: var(--header-h) 0 0 0; background: rgba(15, 23, 42, 0.38); z-index: 25; }
-      .sidebar-backdrop.open { display: block; }
+    /* WORKSPACE & FOCUS SIDEBAR */
+    .workspace { flex: 1; display: flex; overflow: hidden; position: relative; }
+    .sidebar-backdrop { display: none; position: fixed; inset: var(--header-h) 0 0 0; background: rgba(15, 23, 42, 0.38); z-index: 25; }
+    .sidebar-backdrop.open { display: block; }
 
-      aside.sidebar {
-        width: var(--sidebar-w); background: var(--surface); border-right: 1px solid var(--border);
-        display: flex; flex-direction: column; padding: 14px; gap: 14px;
-        overflow: hidden; flex-shrink: 0; transition: margin-left 0.2s ease; z-index: 30;
-      }
-      aside.sidebar.collapsed { margin-left: calc(-1 * var(--sidebar-w)); }
-      .new-chat-btn {
-        width: 100%; min-height: 40px; padding: 10px 14px; border-radius: 11px;
-        background: var(--primary); color: #fff; border: none; font-weight: 600; font-size: 13.5px;
-        cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
-        box-shadow: 0 2px 8px rgba(29, 78, 216, 0.2); flex-shrink: 0;
-      }
-      .new-chat-btn:hover { background: var(--primary-hover); }
+    aside.sidebar {
+      width: var(--sidebar-w); background: var(--surface); border-right: 1px solid var(--border);
+      display: flex; flex-direction: column; padding: 14px; gap: 14px;
+      overflow: hidden; flex-shrink: 0; transition: margin-left 0.2s ease; z-index: 30;
+    }
+    aside.sidebar.collapsed { margin-left: calc(-1 * var(--sidebar-w)); }
+    .new-chat-btn {
+      width: 100%; min-height: 40px; padding: 10px 14px; border-radius: 11px;
+      background: var(--primary); color: #fff; border: none; font-weight: 600; font-size: 13.5px;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+      box-shadow: 0 2px 8px rgba(29, 78, 216, 0.2); flex-shrink: 0;
+    }
+    .new-chat-btn:hover { background: var(--primary-hover); }
 
-      .history-section { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
-      .side-section-title {
-        font-size: 11px; font-weight: 700; letter-spacing: 0.05em; color: var(--muted);
-        text-transform: uppercase; display: flex; justify-content: space-between; align-items: center;
-      }
-      .history-wrap { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; padding-right: 2px; }
-      .history-item {
-        display: flex; align-items: center; justify-content: space-between; gap: 6px;
-        padding: 9px 10px; border-radius: 10px; border: 1px solid transparent; cursor: pointer; transition: all 0.14s;
-      }
-      .history-item:hover { background: var(--surface-2); }
-      .history-item.active { background: var(--primary-soft); border-color: var(--primary-border); }
-      .history-meta { min-width: 0; flex: 1; }
-      .history-title { font-size: 13px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      .history-item.active .history-title { color: var(--primary); }
-      .history-time { font-size: 11px; color: var(--muted); margin-top: 2px; }
-      .history-del {
-        width: 28px; height: 28px; border-radius: 7px; background: transparent; border: none;
-        color: var(--muted); cursor: pointer; font-size: 13px; display: grid; place-items: center; opacity: 0.65; flex-shrink: 0;
-      }
-      .history-del:hover { color: #dc2626; background: rgba(239, 68, 68, 0.12); opacity: 1; }
+    .history-section { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+    .side-section-title {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.05em; color: var(--muted);
+      text-transform: uppercase; display: flex; justify-content: space-between; align-items: center;
+    }
+    .history-wrap { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; padding-right: 2px; }
+    .history-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 9px 10px; border-radius: 10px; border: 1px solid transparent; cursor: pointer; transition: all 0.14s;
+    }
+    .history-item:hover { background: var(--surface-2); }
+    .history-item.active { background: var(--primary-soft); border-color: var(--primary-border); }
+    .history-meta { min-width: 0; flex: 1; }
+    .history-title { font-size: 13px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .history-item.active .history-title { color: var(--primary); }
+    .history-time { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .history-del {
+      width: 28px; height: 28px; border-radius: 7px; background: transparent; border: none;
+      color: var(--muted); cursor: pointer; font-size: 13px; display: grid; place-items: center; opacity: 0.65; flex-shrink: 0;
+    }
+    .history-del:hover { color: #dc2626; background: rgba(239, 68, 68, 0.12); opacity: 1; }
 
-      .profile-box {
-        width: 100%; text-align: left; padding: 10px 12px; border-radius: 12px;
-        background: var(--surface-2); border: 1px solid var(--border);
-        display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; flex-shrink: 0;
-      }
-      .profile-box:hover { border-color: var(--primary); }
-      .profile-box small { display: block; font-size: 10.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
-      .profile-box strong { display: block; font-size: 12.5px; color: var(--text); margin-top: 2px; }
+    .profile-box {
+      width: 100%; text-align: left; padding: 10px 12px; border-radius: 12px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; flex-shrink: 0;
+    }
+    .profile-box:hover { border-color: var(--primary); }
+    .profile-box small { display: block; font-size: 10.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .profile-box strong { display: block; font-size: 12.5px; color: var(--text); margin-top: 2px; }
 
-      /* MAIN CHAT AREA & WELCOME HERO */
-      .chat-area { flex: 1; display: flex; flex-direction: column; overflow: hidden; background: var(--bg); min-width: 0; }
-      #chatBox {
-        flex: 1; overflow-y: auto; padding: 24px 20px; display: flex; flex-direction: column;
-        gap: 18px; max-width: 840px; width: 100%; margin: 0 auto;
-      }
-      .welcome-card {
-        margin: auto 0; padding: 18px 6px 10px; display: flex; flex-direction: column;
-        align-items: center; text-align: center; gap: 18px;
-      }
-      .welcome-emblem {
-        width: 54px; height: 54px; border-radius: 16px; background: var(--primary-soft);
-        border: 1px solid var(--primary-border); color: var(--primary);
-        display: grid; place-items: center; font-size: 25px; font-weight: 700; box-shadow: var(--shadow-sm);
-      }
-      .welcome-copy h2 { font-size: clamp(1.22rem, 2.2vw, 1.52rem); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 6px; }
-      .welcome-copy p { font-size: 14px; color: var(--muted); max-width: 530px; margin: 0 auto; line-height: 1.55; }
+    /* MAIN CHAT AREA & WELCOME HERO */
+    .chat-area { flex: 1; display: flex; flex-direction: column; overflow: hidden; background: var(--bg); min-width: 0; }
+    #chatBox {
+      flex: 1; overflow-y: auto; padding: 24px 20px; display: flex; flex-direction: column;
+      gap: 18px; max-width: 840px; width: 100%; margin: 0 auto;
+    }
+    .welcome-card {
+      margin: auto 0; padding: 18px 6px 10px; display: flex; flex-direction: column;
+      align-items: center; text-align: center; gap: 18px;
+    }
+    .welcome-emblem {
+      width: 54px; height: 54px; border-radius: 16px; background: var(--primary-soft);
+      border: 1px solid var(--primary-border); color: var(--primary);
+      display: grid; place-items: center; font-size: 25px; font-weight: 700; box-shadow: var(--shadow-sm);
+    }
+    .welcome-copy h2 { font-size: clamp(1.22rem, 2.2vw, 1.52rem); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 6px; }
+    .welcome-copy p { font-size: 14px; color: var(--muted); max-width: 530px; margin: 0 auto; line-height: 1.55; }
 
-      .prompt-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; max-width: 680px; }
-      .prompt-card {
-        background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-        padding: 13px 14px; text-align: left; cursor: pointer; display: flex; align-items: flex-start; gap: 11px;
-        box-shadow: var(--shadow-sm); transition: transform 0.14s, border-color 0.14s, box-shadow 0.14s;
-      }
-      .prompt-card:hover { border-color: var(--primary); box-shadow: var(--shadow); transform: translateY(-1px); }
-      .prompt-card-icon { width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0; display: grid; place-items: center; font-size: 16px; background: var(--surface-2); }
-      .prompt-card-body strong { display: block; font-size: 13.5px; color: var(--text); margin-bottom: 3px; }
-      .prompt-card-body span { display: block; font-size: 12.2px; color: var(--muted); line-height: 1.45; }
+    .prompt-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; max-width: 680px; }
+    .prompt-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 13px 14px; text-align: left; cursor: pointer; display: flex; align-items: flex-start; gap: 11px;
+      box-shadow: var(--shadow-sm); transition: transform 0.14s, border-color 0.14s, box-shadow 0.14s;
+    }
+    .prompt-card:hover { border-color: var(--primary); box-shadow: var(--shadow); transform: translateY(-1px); }
+    .prompt-card-icon { width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0; display: grid; place-items: center; font-size: 16px; background: var(--surface-2); }
+    .prompt-card-body strong { display: block; font-size: 13.5px; color: var(--text); margin-bottom: 3px; }
+    .prompt-card-body span { display: block; font-size: 12.2px; color: var(--muted); line-height: 1.45; }
 
-      .welcome-guide-btn {
-        background: transparent; border: 1px solid var(--border); color: var(--text-2);
-        padding: 8px 15px; border-radius: 999px; font-size: 13px; font-weight: 500;
-        cursor: pointer; display: inline-flex; align-items: center; gap: 7px; transition: all 0.14s;
-      }
-      .welcome-guide-btn:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+    .welcome-guide-btn {
+      background: transparent; border: 1px solid var(--border); color: var(--text-2);
+      padding: 8px 15px; border-radius: 999px; font-size: 13px; font-weight: 500;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 7px; transition: all 0.14s;
+    }
+    .welcome-guide-btn:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
 
-      /* MESSAGES, KATEX, TABLES, SVG & GEOGEBRA LAUNCH CARD */
-      .msg { display: flex; gap: 11px; max-width: 100%; }
-      .msg.user { justify-content: flex-end; }
-      .avatar {
-        width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0; margin-top: 2px;
-        display: grid; place-items: center; font-size: 15px; font-weight: 700; background: var(--primary); color: #fff;
-      }
-      .bubble {
-        padding: 14px 17px; border-radius: 16px; line-height: 1.66; font-size: 14.5px;
-        max-width: 84%; min-width: 0; word-wrap: break-word; box-shadow: var(--shadow-sm);
-      }
-      .msg.user .bubble { background: var(--user-bubble); color: #fff; border-bottom-right-radius: 5px; }
-      .msg.bot .bubble { background: var(--bot-bubble); border: 1px solid var(--border); border-bottom-left-radius: 5px; }
-      .bubble p { margin-bottom: 9px; }
-      .bubble p:last-child { margin-bottom: 0; }
-      .bubble ul, .bubble ol { padding-left: 22px; margin: 7px 0; }
-      .bubble li { margin-bottom: 4px; }
-      .bubble hr { border: none; border-top: 1px solid var(--border); margin: 12px 0; }
-      .bubble img.preview-img { max-width: 240px; max-height: 220px; border-radius: 10px; display: block; margin-bottom: 8px; }
-      .katex-display { overflow-x: auto; overflow-y: hidden; padding: 6px 2px; margin: 8px 0 !important; }
-      .stream-preview { white-space: pre-wrap; word-break: break-word; }
-      .stream-cursor { display: inline-block; width: 7px; height: 1em; margin-left: 2px; vertical-align: -2px; background: var(--primary); border-radius: 2px; animation: blinkCursor 0.85s steps(1) infinite; }
-      @keyframes blinkCursor { 50% { opacity: 0; } }
+    /* MESSAGES, KATEX, TABLES, SVG, SGK CROP & SIM CARD */
+    .msg { display: flex; gap: 11px; max-width: 100%; }
+    .msg.user { justify-content: flex-end; }
+    .avatar {
+      width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0; margin-top: 2px;
+      display: grid; place-items: center; font-size: 15px; font-weight: 700; background: var(--primary); color: #fff;
+    }
+    .bubble {
+      padding: 14px 17px; border-radius: 16px; line-height: 1.66; font-size: 14.5px;
+      max-width: 84%; min-width: 0; word-wrap: break-word; box-shadow: var(--shadow-sm);
+    }
+    .msg.user .bubble { background: var(--user-bubble); color: #fff; border-bottom-right-radius: 5px; }
+    .msg.bot .bubble { background: var(--bot-bubble); border: 1px solid var(--border); border-bottom-left-radius: 5px; }
+    .bubble p { margin-bottom: 9px; }
+    .bubble p:last-child { margin-bottom: 0; }
+    .bubble ul, .bubble ol { padding-left: 22px; margin: 7px 0; }
+    .bubble li { margin-bottom: 4px; }
+    .bubble hr { border: none; border-top: 1px solid var(--border); margin: 12px 0; }
+    .bubble img.preview-img { max-width: 240px; max-height: 220px; border-radius: 10px; display: block; margin-bottom: 8px; }
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 6px 2px; margin: 8px 0 !important; }
+    .stream-preview { white-space: pre-wrap; word-break: break-word; }
+    .stream-cursor { display: inline-block; width: 7px; height: 1em; margin-left: 2px; vertical-align: -2px; background: var(--primary); border-radius: 2px; animation: blinkCursor 0.85s steps(1) infinite; }
+    @keyframes blinkCursor { 50% { opacity: 0; } }
 
-      .bubble .table-wrap { width: 100%; overflow-x: auto; margin: 12px 0; border-radius: 10px; border: 1px solid var(--border); }
-      .bubble table { width: 100%; border-collapse: collapse; font-size: 13.5px; background: var(--surface); }
-      .bubble th, .bubble td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; vertical-align: top; }
-      .bubble th { background: var(--surface-2); font-weight: 700; }
+    .bubble .table-wrap { width: 100%; overflow-x: auto; margin: 12px 0; border-radius: 10px; border: 1px solid var(--border); }
+    .bubble table { width: 100%; border-collapse: collapse; font-size: 13.5px; background: var(--surface); }
+    .bubble th, .bubble td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; vertical-align: top; }
+    .bubble th { background: var(--surface-2); font-weight: 700; }
 
-      .bubble .svg-wrap {
-        margin: 12px 0; padding: 12px; background: #ffffff; border: 1px solid var(--border-strong);
-        border-radius: 12px; overflow-x: auto; text-align: center; color: #0f172a;
-      }
-      body.dark .bubble .svg-wrap { background: #f8fafc; border-color: #475569; }
-      .bubble .svg-wrap svg { max-width: 100%; width: auto; height: auto; display: block; margin: 0 auto; }
+    .bubble .svg-wrap {
+      margin: 12px 0; padding: 12px; background: #ffffff; border: 1px solid var(--border-strong);
+      border-radius: 12px; overflow-x: auto; text-align: center; color: #0f172a;
+    }
+    body.dark .bubble .svg-wrap { background: #f8fafc; border-color: #475569; }
+    .bubble .svg-wrap svg { max-width: 100%; width: auto; height: auto; display: block; margin: 0 auto; }
 
-      /* GEOGEBRA LAUNCH CARD TRONG TIN NHẮN */
-      .ggb-launch-card {
-        margin: 12px 0; padding: 12px 14px; border-radius: 12px;
-        background: var(--primary-soft); border: 1px solid var(--primary-border);
-        display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-      }
-      .ggb-launch-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-      .ggb-launch-info strong { font-size: 13.5px; color: var(--primary); }
-      .ggb-launch-info span { font-size: 12px; color: var(--muted); }
+    /* KHUNG HIỂN THỊ ẢNH CROP TỪ SÁCH GIÁO KHOA CÁNH DIỀU */
+    .sgk-fig-card {
+      margin: 12px 0; padding: 12px; background: #ffffff;
+      border: 1px solid var(--primary-border); border-radius: 12px;
+      color: #0f172a; box-shadow: var(--shadow-sm);
+    }
+    .sgk-fig-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11.5px; font-weight: 700; color: #1d4ed8;
+      background: #eff6ff; border: 1px solid #bfdbfe;
+      padding: 3px 9px; border-radius: 999px; margin-bottom: 8px;
+    }
+    .sgk-fig-card img.sgk-crop-img {
+      max-width: 100%; max-height: 340px; width: auto; height: auto;
+      display: block; margin: 4px auto 8px; border-radius: 8px;
+      border: 1px solid #e2e8f0; cursor: zoom-in; background: #ffffff;
+    }
+    .sgk-fig-caption {
+      font-size: 12.5px; color: #334155; line-height: 1.45;
+      text-align: center; font-style: italic;
+    }
 
-      .mcq-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
-      .mcq-btn, .hint-btn {
-        min-height: 36px; padding: 6px 15px; border-radius: 10px; font-weight: 600; font-size: 13px;
-        border: 1px solid var(--primary); background: var(--primary-soft); color: var(--primary); cursor: pointer;
-      }
-      .mcq-btn:hover, .hint-btn:hover { background: var(--primary); color: #fff; }
+    /* KHUNG TỰ VẼ & MÔ PHỎNG VẬT LÝ TƯƠNG TÁC (HTML5 CANVAS) */
+    .sim-card {
+      margin: 12px 0; padding: 12px; background: #ffffff;
+      border: 1px solid var(--border-strong); border-radius: 12px;
+      color: #0f172a; box-shadow: var(--shadow-sm);
+    }
+    .sim-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; margin-bottom: 8px; flex-wrap: wrap;
+    }
+    .sim-head strong { font-size: 13.5px; color: #1d4ed8; }
+    .sim-card canvas {
+      display: block; margin: 0 auto; border-radius: 8px;
+      border: 1px solid #e2e8f0; background: #ffffff;
+    }
+    .sim-controls {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px;
+      margin-top: 10px; padding-top: 8px; border-top: 1px dashed #cbd5e1;
+      font-size: 12px; color: #334155;
+    }
+    .sim-controls label { display: inline-flex; align-items: center; gap: 6px; }
+    .sim-controls input[type="range"] { width: 88px; accent-color: #1d4ed8; }
+    .sim-controls .sim-chk { cursor: pointer; font-weight: 600; }
+    .sim-info {
+      display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 8px;
+      padding: 7px 10px; border-radius: 8px; background: #f8fafc;
+      border: 1px solid #e2e8f0; font-size: 12px; color: #0f172a;
+    }
 
-      .bot-tools {
-        margin-top: 11px; padding-top: 9px; border-top: 1px dashed var(--border);
-        display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12px;
-      }
-      .chip-btn {
-        min-height: 28px; background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
-        padding: 4px 10px; border-radius: 999px; cursor: pointer; font-size: 11.5px; font-weight: 600;
-      }
-      .chip-btn:hover, .chip-btn.active { color: var(--primary); border-color: var(--primary); background: var(--primary-soft); }
-      .chip-btn.saved { color: var(--ok-text); border-color: var(--ok-border); background: var(--ok-bg); }
+    /* GEOGEBRA LAUNCH CARD TRONG TIN NHẮN */
+    .ggb-launch-card {
+      margin: 12px 0; padding: 12px 14px; border-radius: 12px;
+      background: var(--primary-soft); border: 1px solid var(--primary-border);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .ggb-launch-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .ggb-launch-info strong { font-size: 13.5px; color: var(--primary); }
+    .ggb-launch-info span { font-size: 12px; color: var(--muted); }
 
-      .sub-panel {
-        margin-top: 9px; padding: 11px 13px; border-radius: 10px;
-        background: var(--surface-2); border: 1px solid var(--border); font-size: 12.5px; display: none;
-      }
-      .sub-panel.open { display: block; }
-      .rag-item { padding: 6px 0; border-bottom: 1px solid var(--border); }
-      .rag-item:last-child { border-bottom: none; }
-      .score-tag { display: inline-block; padding: 1px 7px; border-radius: 6px; background: var(--ok-bg); color: var(--ok-text); font-weight: 600; font-size: 11px; }
-      .rubric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 8px; margin-bottom: 9px; }
-      .rubric-grid label { display: block; font-size: 11.5px; color: var(--muted); margin-bottom: 3px; font-weight: 600; }
-      .rubric-grid select { width: 100%; padding: 6px 8px; border-radius: 8px; background: var(--surface); color: var(--text); border: 1px solid var(--border); font-size: 12.5px; }
+    .mcq-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .mcq-btn, .hint-btn {
+      min-height: 36px; padding: 6px 15px; border-radius: 10px; font-weight: 600; font-size: 13px;
+      border: 1px solid var(--primary); background: var(--primary-soft); color: var(--primary); cursor: pointer;
+    }
+    .mcq-btn:hover, .hint-btn:hover { background: var(--primary); color: #fff; }
 
-      /* SMART COMPOSER */
-      .composer-wrap {
-        padding: 8px 20px 16px; max-width: 840px; width: 100%; margin: 0 auto;
-        display: flex; flex-direction: column; gap: 8px; flex-shrink: 0;
-      }
-      .composer-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-      .control-pill {
-        min-height: 34px; padding: 5px 12px; border-radius: 999px; background: var(--surface);
-        border: 1px solid var(--border); color: var(--text); font-size: 12.5px; font-weight: 600;
-        cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: var(--shadow-sm);
-      }
-      .control-pill:hover, .control-pill[aria-expanded="true"] { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+    .bot-tools {
+      margin-top: 11px; padding-top: 9px; border-top: 1px dashed var(--border);
+      display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12px;
+    }
+    .chip-btn {
+      min-height: 28px; background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
+      padding: 4px 10px; border-radius: 999px; cursor: pointer; font-size: 11.5px; font-weight: 600;
+    }
+    .chip-btn:hover, .chip-btn.active { color: var(--primary); border-color: var(--primary); background: var(--primary-soft); }
+    .chip-btn.saved { color: var(--ok-text); border-color: var(--ok-border); background: var(--ok-bg); }
 
-      .grade-all-btn {
-        width: 100%; min-height: 36px; padding: 7px 10px; border-radius: 10px; border: 1px solid var(--border);
-        background: var(--surface-2); color: var(--text); font-weight: 600; font-size: 12.5px; cursor: pointer;
-      }
-      .grade-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-      .grade-btn {
-        min-height: 36px; padding: 6px 4px; border-radius: 9px; border: 1px solid var(--border);
-        background: var(--surface); color: var(--text); font-weight: 600; font-size: 12.5px; cursor: pointer; text-align: center;
-      }
-      .grade-all-btn:hover, .grade-btn:hover { border-color: var(--primary); color: var(--primary); }
-      .grade-all-btn.active, .grade-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .sub-panel {
+      margin-top: 9px; padding: 11px 13px; border-radius: 10px;
+      background: var(--surface-2); border: 1px solid var(--border); font-size: 12.5px; display: none;
+    }
+    .sub-panel.open { display: block; }
+    .rag-item { padding: 6px 0; border-bottom: 1px solid var(--border); }
+    .rag-item:last-child { border-bottom: none; }
+    .score-tag { display: inline-block; padding: 1px 7px; border-radius: 6px; background: var(--ok-bg); color: var(--ok-text); font-weight: 600; font-size: 11px; }
+    .rubric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 8px; margin-bottom: 9px; }
+    .rubric-grid label { display: block; font-size: 11.5px; color: var(--muted); margin-bottom: 3px; font-weight: 600; }
+    .rubric-grid select { width: 100%; padding: 6px 8px; border-radius: 8px; background: var(--surface); color: var(--text); border: 1px solid var(--border); font-size: 12.5px; }
 
-      .mode-list { display: flex; flex-direction: column; gap: 6px; }
-      .mode-card {
-        width: 100%; display: flex; align-items: flex-start; gap: 10px; padding: 9px 10px; border-radius: 11px;
-        border: 1px solid var(--border); background: var(--surface); cursor: pointer; text-align: left;
-      }
-      .mode-card:hover { border-color: var(--primary); background: var(--surface-2); }
-      .mode-card.active { background: var(--primary-soft); border-color: var(--primary-border); }
-      .mode-icon { width: 30px; height: 30px; border-radius: 8px; flex-shrink: 0; display: grid; place-items: center; font-size: 15px; }
-      .mode-info strong { display: block; font-size: 13px; color: var(--text); margin-bottom: 2px; }
-      .mode-card.active .mode-info strong { color: var(--primary); }
-      .mode-info span { display: block; font-size: 11.5px; color: var(--muted); line-height: 1.35; }
+    /* SMART COMPOSER */
+    .composer-wrap {
+      padding: 8px 20px 16px; max-width: 840px; width: 100%; margin: 0 auto;
+      display: flex; flex-direction: column; gap: 8px; flex-shrink: 0;
+    }
+    .composer-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .control-pill {
+      min-height: 34px; padding: 5px 12px; border-radius: 999px; background: var(--surface);
+      border: 1px solid var(--border); color: var(--text); font-size: 12.5px; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: var(--shadow-sm);
+    }
+    .control-pill:hover, .control-pill[aria-expanded="true"] { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
 
-      .formula-palette {
-        display: none; flex-direction: column; gap: 9px; background: var(--surface);
-        border: 1px solid var(--border); border-radius: 14px; padding: 11px 13px; box-shadow: var(--shadow);
-      }
-      .formula-palette.open { display: flex; }
-      .palette-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
-      .palette-tabs { display: flex; flex-wrap: wrap; gap: 5px; }
-      .pal-tab {
-        min-height: 28px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border);
-        background: var(--surface-2); color: var(--muted); font-size: 11.5px; font-weight: 600; cursor: pointer;
-      }
-      .pal-tab.active { background: var(--primary); border-color: var(--primary); color: #fff; }
-      .symbol-grid { display: flex; flex-wrap: wrap; gap: 6px; }
-      .sym-btn {
-        min-height: 32px; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border);
-        background: var(--surface-2); color: var(--text); font-size: 13px; cursor: pointer; font-family: "Cambria Math", "Times New Roman", serif;
-      }
-      .sym-btn:hover { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+    .grade-all-btn {
+      width: 100%; min-height: 36px; padding: 7px 10px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-weight: 600; font-size: 12.5px; cursor: pointer;
+    }
+    .grade-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .grade-btn {
+      min-height: 36px; padding: 6px 4px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-weight: 600; font-size: 12.5px; cursor: pointer; text-align: center;
+    }
+    .grade-all-btn:hover, .grade-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .grade-all-btn.active, .grade-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
 
-      .img-staging {
-        display: none; align-items: center; gap: 10px; background: var(--surface);
-        border: 1px solid var(--border); padding: 6px 10px; border-radius: 12px; width: fit-content; font-size: 12.5px;
-      }
-      .img-staging img { height: 42px; border-radius: 7px; }
-      .img-staging.optimizing #stagedName { color: var(--muted); font-style: italic; }
+    .mode-list { display: flex; flex-direction: column; gap: 6px; }
+    .mode-card {
+      width: 100%; display: flex; align-items: flex-start; gap: 10px; padding: 9px 10px; border-radius: 11px;
+      border: 1px solid var(--border); background: var(--surface); cursor: pointer; text-align: left;
+    }
+    .mode-card:hover { border-color: var(--primary); background: var(--surface-2); }
+    .mode-card.active { background: var(--primary-soft); border-color: var(--primary-border); }
+    .mode-icon { width: 30px; height: 30px; border-radius: 8px; flex-shrink: 0; display: grid; place-items: center; font-size: 15px; }
+    .mode-info strong { display: block; font-size: 13px; color: var(--text); margin-bottom: 2px; }
+    .mode-card.active .mode-info strong { color: var(--primary); }
+    .mode-info span { display: block; font-size: 11.5px; color: var(--muted); line-height: 1.35; }
 
-      .input-bar {
-        display: flex; align-items: center; gap: 6px; background: var(--surface);
-        border: 1.5px solid var(--border); border-radius: 999px; padding: 6px 8px; box-shadow: var(--shadow);
-      }
-      .input-bar:focus-within { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft), var(--shadow); }
-      .tool-icon {
-        width: 36px; height: 36px; background: transparent; border: none; color: var(--muted);
-        cursor: pointer; font-size: 18px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
-      }
-      .tool-icon:hover, .tool-icon[aria-expanded="true"] { color: var(--primary); background: var(--surface-2); }
-      .attach-btn { background: var(--surface-2); color: var(--text); font-size: 20px; }
-      .attach-btn:hover, .attach-btn[aria-expanded="true"] { background: var(--primary-soft); color: var(--primary); }
-      .formula-pill-btn {
-        min-height: 34px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
-        padding: 5px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
-        cursor: pointer; display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
-      }
-      .formula-pill-btn:hover, .formula-pill-btn.active { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
-      #chatInput { flex: 1; background: transparent; border: none; outline: none; color: var(--text); font-size: 14.5px; padding: 7px 6px; min-width: 0; }
-      #chatInput::placeholder { color: var(--muted); }
-      .send-btn {
-        width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0; background: var(--primary);
-        border: none; color: #fff; cursor: pointer; font-size: 17px; font-weight: 700; display: grid; place-items: center;
-      }
-      .send-btn:disabled { opacity: 0.55; cursor: not-allowed; }
-      .send-btn.stop-mode { background: #dc2626; font-size: 13px; }
-      .send-btn:hover:not(:disabled) { background: var(--primary-hover); }
-      .send-btn.stop-mode:hover { background: #b91c1c; }
+    .formula-palette {
+      display: none; flex-direction: column; gap: 9px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 14px; padding: 11px 13px; box-shadow: var(--shadow);
+    }
+    .formula-palette.open { display: flex; }
+    .palette-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .palette-tabs { display: flex; flex-wrap: wrap; gap: 5px; }
+    .pal-tab {
+      min-height: 28px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--muted); font-size: 11.5px; font-weight: 600; cursor: pointer;
+    }
+    .pal-tab.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .symbol-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+    .sym-btn {
+      min-height: 32px; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 13px; cursor: pointer; font-family: "Cambria Math", "Times New Roman", serif;
+    }
+    .sym-btn:hover { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
 
-      /* MODALS */
-      .modal-backdrop {
-        position: fixed; inset: 0; background: rgba(15, 23, 42, 0.56); backdrop-filter: blur(2px);
-        display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100;
-      }
-      .modal-backdrop.open { display: flex; }
-      .modal {
-        background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
-        width: 100%; max-width: 800px; max-height: 90vh; display: flex; flex-direction: column;
-        overflow: hidden; box-shadow: var(--shadow-lg); animation: popIn 0.16s ease-out;
-      }
-      .modal-header { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-      .modal-body { padding: 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
-      .modal-footer { padding: 12px 18px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .img-staging {
+      display: none; align-items: center; gap: 10px; background: var(--surface);
+      border: 1px solid var(--border); padding: 6px 10px; border-radius: 12px; width: fit-content; font-size: 12.5px;
+    }
+    .img-staging img { height: 42px; border-radius: 7px; }
+    .img-staging.optimizing #stagedName { color: var(--muted); font-style: italic; }
 
-      .form-group { display: flex; flex-direction: column; gap: 5px; }
-      .form-group label { font-size: 12.5px; font-weight: 600; color: var(--muted); }
-      .form-group input, .form-group select, .form-group textarea {
-        background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
-        border-radius: 10px; padding: 9px 11px; font-size: 13.5px; outline: none; font-family: inherit;
-      }
-      .key-action-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
-      .tabs { display: flex; gap: 6px; flex-wrap: wrap; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
-      .tab-btn {
-        min-height: 34px; padding: 6px 13px; border-radius: 9px; border: 1px solid var(--border);
-        background: var(--surface-2); color: var(--muted); cursor: pointer; font-size: 13px; font-weight: 600;
-      }
-      .tab-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
-      .tab-pane { display: none; flex-direction: column; gap: 12px; }
-      .tab-pane.active { display: flex; }
+    .input-bar {
+      display: flex; align-items: center; gap: 6px; background: var(--surface);
+      border: 1.5px solid var(--border); border-radius: 999px; padding: 6px 8px; box-shadow: var(--shadow);
+    }
+    .input-bar:focus-within { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft), var(--shadow); }
+    .tool-icon {
+      width: 36px; height: 36px; background: transparent; border: none; color: var(--muted);
+      cursor: pointer; font-size: 18px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .tool-icon:hover, .tool-icon[aria-expanded="true"] { color: var(--primary); background: var(--surface-2); }
+    .attach-btn { background: var(--surface-2); color: var(--text); font-size: 20px; }
+    .attach-btn:hover, .attach-btn[aria-expanded="true"] { background: var(--primary-soft); color: var(--primary); }
+    .formula-pill-btn {
+      min-height: 34px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      padding: 5px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
+    }
+    .formula-pill-btn:hover, .formula-pill-btn.active { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
 
-      /* GEOGEBRA MODAL */
-      .ggb-stage {
-        position: relative; width: 100%; min-height: 420px; background: #ffffff;
-        border: 1px solid var(--border-strong); border-radius: 12px; overflow: hidden;
-      }
-      .ggb-loading {
-        position: absolute; inset: 0; background: rgba(255, 255, 255, 0.92); color: #0f172a;
-        display: none; align-items: center; justify-content: center; flex-direction: column; gap: 8px;
-        font-size: 13.5px; font-weight: 600; z-index: 5; text-align: center; padding: 16px;
-      }
-      .ggb-loading.open { display: flex; }
-      .ggb-cmd-details {
-        background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px;
-      }
-      .ggb-cmd-details summary {
-        cursor: pointer; font-size: 12.5px; font-weight: 600; color: var(--text); user-select: none;
-      }
-      .ggb-cmd-area {
-        width: 100%; margin-top: 8px; min-height: 92px; padding: 8px 10px; border-radius: 8px;
-        border: 1px solid var(--border); background: var(--surface); color: var(--text);
-        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; line-height: 1.5;
-      }
+    #chatInput { flex: 1; background: transparent; border: none; outline: none; color: var(--text); font-size: 14.5px; padding: 7px 6px; min-width: 0; }
+    #chatInput::placeholder { color: var(--muted); }
+    .send-btn {
+      width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0; background: var(--primary);
+      border: none; color: #fff; cursor: pointer; font-size: 17px; font-weight: 700; display: grid; place-items: center;
+    }
+    .send-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .send-btn.stop-mode { background: #dc2626; font-size: 13px; }
+    .send-btn:hover:not(:disabled) { background: var(--primary-hover); }
+    .send-btn.stop-mode:hover { background: #b91c1c; }
 
-      /* GUIDE MODAL */
-      .guide-intro {
-        font-size: 13.5px; color: var(--text-2); line-height: 1.6;
-        background: var(--primary-soft); border: 1px solid var(--primary-border); border-radius: 12px; padding: 12px 14px;
-      }
-      .principle-card {
-        display: flex; align-items: flex-start; gap: 12px; padding: 13px 14px; border-radius: 13px;
-        background: var(--surface-2); border: 1px solid var(--border);
-      }
-      .principle-num {
-        width: 30px; height: 30px; border-radius: 9px; flex-shrink: 0; background: var(--primary);
-        color: #fff; font-weight: 700; font-size: 14px; display: grid; place-items: center;
-      }
-      .principle-card h4 { font-size: 14px; margin-bottom: 4px; }
-      .principle-card p { font-size: 13px; color: var(--muted); line-height: 1.55; }
-      .tool-guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-      .tool-guide-item { padding: 12px 13px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 5px; }
-      .tool-guide-item strong { font-size: 13.5px; }
-      .tool-guide-item p { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+    /* MODALS */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.56); backdrop-filter: blur(2px);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      width: 100%; max-width: 800px; max-height: 90vh; display: flex; flex-direction: column;
+      overflow: hidden; box-shadow: var(--shadow-lg); animation: popIn 0.16s ease-out;
+    }
+    .modal-header { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .modal-body { padding: 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+    .modal-footer { padding: 12px 18px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
 
-      /* HANDBOOK & KPDL */
-      .chapter-pills { display: flex; flex-wrap: wrap; gap: 6px; }
-      .chapter-group-title { font-size: 13.5px; font-weight: 700; color: var(--primary); padding: 7px 11px; background: var(--primary-soft); border-radius: 9px; margin-top: 4px; }
-      .formula-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 13px 14px; display: flex; flex-direction: column; gap: 7px; }
-      .formula-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
-      .formula-card h4 { font-size: 14px; }
-      .formula-box { background: var(--surface); border: 1px solid var(--border); border-radius: 9px; padding: 8px 12px; overflow-x: auto; }
-      .theory-text { font-size: 13.2px; line-height: 1.6; }
-      .cond { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
-      .card-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
-      .personal-banner { background: var(--primary-soft); border: 1px solid var(--primary-border); border-radius: 12px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-      .custom-note-form { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; display: none; flex-direction: column; gap: 8px; }
-      .custom-note-form.open { display: flex; }
-      .bar-row { display: flex; align-items: center; gap: 10px; font-size: 12.5px; margin-bottom: 6px; }
-      .bar-track { flex: 1; height: 9px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
-      .bar-fill { height: 100%; background: var(--primary); border-radius: 999px; }
-      table.eval-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-      table.eval-table th, table.eval-table td { border: 1px solid var(--border); padding: 7px 8px; text-align: left; }
-      table.eval-table th { background: var(--surface-2); }
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group label { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+    .form-group input, .form-group select, .form-group textarea {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 9px 11px; font-size: 13.5px; outline: none; font-family: inherit;
+    }
+    .key-action-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+    .tab-btn {
+      min-height: 34px; padding: 6px 13px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--muted); cursor: pointer; font-size: 13px; font-weight: 600;
+    }
+    .tab-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .tab-pane { display: none; flex-direction: column; gap: 12px; }
+    .tab-pane.active { display: flex; }
 
-      @media (max-width: 768px) {
-        header { padding: 0 10px; }
-        .subtitle-row, .header-btn-label, .f-label { display: none; }
-        aside.sidebar { position: fixed; top: var(--header-h); bottom: 0; left: 0; box-shadow: var(--shadow-lg); }
-        #chatBox { padding: 16px 12px; }
-        .composer-wrap { padding: 8px 12px 12px; }
-        .prompt-grid, .tool-guide-grid { grid-template-columns: 1fr; }
-        .bubble { max-width: 92%; font-size: 14px; }
-        .mode-popover { left: auto; right: 0; }
-        .ggb-stage { min-height: 320px; }
-      }
-    </style>
-  </head>
-  <body>
+    /* GEOGEBRA MODAL */
+    .ggb-stage {
+      position: relative; width: 100%; min-height: 420px; background: #ffffff;
+      border: 1px solid var(--border-strong); border-radius: 12px; overflow: hidden;
+    }
+    .ggb-loading {
+      position: absolute; inset: 0; background: rgba(255, 255, 255, 0.92); color: #0f172a;
+      display: none; align-items: center; justify-content: center; flex-direction: column; gap: 8px;
+      font-size: 13.5px; font-weight: 600; z-index: 5; text-align: center; padding: 16px;
+    }
+    .ggb-loading.open { display: flex; }
+    .ggb-cmd-details { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
+    .ggb-cmd-details summary { cursor: pointer; font-size: 12.5px; font-weight: 600; color: var(--text); user-select: none; }
+    .ggb-cmd-area {
+      width: 100%; margin-top: 8px; min-height: 92px; padding: 8px 10px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; line-height: 1.5;
+    }
+
+    /* GUIDE MODAL */
+    .guide-intro {
+      font-size: 13.5px; color: var(--text-2); line-height: 1.6;
+      background: var(--primary-soft); border: 1px solid var(--primary-border); border-radius: 12px; padding: 12px 14px;
+    }
+    .principle-card {
+      display: flex; align-items: flex-start; gap: 12px; padding: 13px 14px; border-radius: 13px;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .principle-num {
+      width: 30px; height: 30px; border-radius: 9px; flex-shrink: 0; background: var(--primary);
+      color: #fff; font-weight: 700; font-size: 14px; display: grid; place-items: center;
+    }
+    .principle-card h4 { font-size: 14px; margin-bottom: 4px; }
+    .principle-card p { font-size: 13px; color: var(--muted); line-height: 1.55; }
+    .tool-guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .tool-guide-item { padding: 12px 13px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 5px; }
+    .tool-guide-item strong { font-size: 13.5px; }
+    .tool-guide-item p { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+    /* HANDBOOK & KPDL */
+    .chapter-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chapter-group-title { font-size: 13.5px; font-weight: 700; color: var(--primary); padding: 7px 11px; background: var(--primary-soft); border-radius: 9px; margin-top: 4px; }
+    .formula-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 13px 14px; display: flex; flex-direction: column; gap: 7px; }
+    .formula-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
+    .formula-card h4 { font-size: 14px; }
+    .formula-box { background: var(--surface); border: 1px solid var(--border); border-radius: 9px; padding: 8px 12px; overflow-x: auto; }
+    .theory-text { font-size: 13.2px; line-height: 1.6; }
+    .cond { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+    .card-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+    .personal-banner { background: var(--primary-soft); border: 1px solid var(--primary-border); border-radius: 12px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .custom-note-form { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; display: none; flex-direction: column; gap: 8px; }
+    .custom-note-form.open { display: flex; }
+    .bar-row { display: flex; align-items: center; gap: 10px; font-size: 12.5px; margin-bottom: 6px; }
+    .bar-track { flex: 1; height: 9px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--primary); border-radius: 999px; }
+    table.eval-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    table.eval-table th, table.eval-table td { border: 1px solid var(--border); padding: 7px 8px; text-align: left; }
+    table.eval-table th { background: var(--surface-2); }
+
+    @media (max-width: 768px) {
+      header { padding: 0 10px; }
+      .subtitle-row, .header-btn-label, .f-label { display: none; }
+      aside.sidebar { position: fixed; top: var(--header-h); bottom: 0; left: 0; box-shadow: var(--shadow-lg); }
+      #chatBox { padding: 16px 12px; }
+      .composer-wrap { padding: 8px 12px 12px; }
+      .prompt-grid, .tool-guide-grid { grid-template-columns: 1fr; }
+      .bubble { max-width: 92%; font-size: 14px; }
+      .mode-popover { left: auto; right: 0; }
+      .ggb-stage { min-height: 320px; }
+    }
+  </style>
+</head>
+<body>
 
   <header>
     <div class="header-left">
@@ -514,7 +562,7 @@
 
       <div class="pop-anchor">
         <button id="settingsMenuBtn" class="icon-trigger" onclick="toggleDropdown('settingsPopover', this)" aria-label="Mở menu tiện ích và cài đặt" aria-expanded="false" aria-haspopup="true" title="Tiện ích & Cài đặt">
-          <span aria-hidden="true">⚙️</span>
+          <span aria-hidden="true">⚙</span>
           <span id="settingsStatusDot" class="status-dot" aria-hidden="true"></span>
         </button>
         <div id="settingsPopover" class="popover popover-header-menu" role="menu" aria-label="Tiện ích và cài đặt">
@@ -603,7 +651,7 @@
               <div class="mode-list">
                 <button class="mode-card active" data-mode="explain" onclick="selectMode('explain'); closeAllPopovers();">
                   <div class="mode-icon" style="background:#dbeafe; color:#1d4ed8;" aria-hidden="true">💡</div>
-                  <div class="mode-info"><strong>Hỏi đáp &amp; Giải thích</strong><span>Hiểu bản chất, đọc hình, vẽ sơ đồ &amp; kẻ bảng</span></div>
+                  <div class="mode-info"><strong>Hỏi đáp &amp; Giải thích</strong><span>Hiểu bản chất, ảnh SGK, mô phỏng &amp; kẻ bảng</span></div>
                 </button>
                 <button class="mode-card" data-mode="quiz" onclick="selectMode('quiz'); closeAllPopovers();">
                   <div class="mode-icon" style="background:#fef3c7; color:#b45309;" aria-hidden="true">⚡</div>
@@ -614,7 +662,7 @@
                   <div class="mode-info"><strong>Chấm lỗi &amp; Phân tích</strong><span>Sửa lỗi 3 bước kèm 3 nấc gợi ý tự lực</span></div>
                 </button>
                 <button class="mode-card" data-mode="feynman" onclick="selectMode('feynman'); closeAllPopovers();">
-                  <div class="mode-icon" style="background:#ede9fe; color:#6d28d9;" aria-hidden="true">🧑‍🏫</div>
+                  <div class="mode-icon" style="background:#ede9fe; color:#6d28d9;" aria-hidden="true">🗣️</div>
                   <div class="mode-info"><strong>Giảng lại cho AI (Feynman)</strong><span>Đảo vai giải thích cho bạn học &amp; chấm 3 ý bản chất</span></div>
                 </button>
               </div>
@@ -631,7 +679,7 @@
             <button id="attachBtn" class="tool-icon attach-btn" onclick="toggleDropdown('attachPopover', this)" aria-label="Đính kèm ảnh đề bài hoặc bài làm" aria-expanded="false" aria-haspopup="true" title="Đính kèm ảnh">＋</button>
             <div id="attachPopover" class="popover attach-popover" role="menu" aria-label="Tùy chọn đính kèm ảnh">
               <button class="menu-item" role="menuitem" onclick="closeAllPopovers(); document.getElementById('cameraInput').click()"><span aria-hidden="true">📷</span> Chụp ảnh đề bài</button>
-              <button class="menu-item" role="menuitem" onclick="closeAllPopovers(); document.getElementById('galleryInput').click()"><span aria-hidden="true">🖼️</span> Chọn ảnh từ máy</button>
+              <button class="menu-item" role="menuitem" onclick="closeAllPopovers(); document.getElementById('galleryInput').click()"><span aria-hidden="true">🖼</span> Chọn ảnh từ máy</button>
               <div class="menu-divider"></div>
               <div class="menu-hint">Hoặc dán trực tiếp ảnh bằng <strong>Ctrl+V</strong>.</div>
             </div>
@@ -651,7 +699,7 @@
       <div class="modal-header">
         <strong id="ggbModalTitle">📐 Bảng vẽ tương tác GeoGebra Geometry</strong>
         <div style="display:flex; align-items:center; gap:6px;">
-          <button class="btn" style="min-height:32px; padding:4px 10px; font-size:12px;" onclick="resetGeoGebraBoard()">🗑️ Xóa bảng</button>
+          <button class="btn" style="min-height:32px; padding:4px 10px; font-size:12px;" onclick="resetGeoGebraBoard()">🗑 Xóa bảng</button>
           <button class="tool-icon" onclick="closeModal('ggbModal')" aria-label="Đóng bảng vẽ GeoGebra">✕</button>
         </div>
       </div>
@@ -665,7 +713,7 @@
         </div>
 
         <details id="ggbCmdDetails" class="ggb-cmd-details">
-          <summary>⚙️ Xem &amp; chỉnh sửa lệnh GeoGebra (tự thử thay đổi tọa độ, góc hoặc vectơ)</summary>
+          <summary>⚙ Xem &amp; chỉnh sửa lệnh GeoGebra (tự thử thay đổi tọa độ, góc hoặc vectơ)</summary>
           <textarea id="ggbCommandInput" class="ggb-cmd-area" placeholder="Mỗi dòng 1 lệnh GeoGebra (VD: O = (0,0)&#10;P = Vector(O, (0,-3)))"></textarea>
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:8px; flex-wrap:wrap;">
             <span id="ggbStatusText" style="font-size:12px; color:var(--muted);">Bạn có thể kéo thả điểm, cuộn chuột để phóng to/thu nhỏ trực tiếp trên bảng.</span>
@@ -686,7 +734,7 @@
       <div class="modal-body">
         <div class="tabs" role="tablist">
           <button id="guideTabPrinciples" class="tab-btn active" role="tab" aria-selected="true" onclick="switchGuideTab('principles')">🌟 3 nguyên tắc học cùng AI</button>
-          <button id="guideTabTools" class="tab-btn" role="tab" aria-selected="false" onclick="switchGuideTab('tools')">🛠️ Hướng dẫn nhanh công cụ</button>
+          <button id="guideTabTools" class="tab-btn" role="tab" aria-selected="false" onclick="switchGuideTab('tools')">🛠 Hướng dẫn nhanh công cụ</button>
         </div>
 
         <div id="guide-principles" class="tab-pane active">
@@ -704,7 +752,7 @@
             <div class="principle-num">2</div>
             <div>
               <h4>Kiểm chứng độ hiểu bằng chế độ "Giảng lại cho AI"</h4>
-              <p>Chọn <strong>🧑‍🏫 Giảng lại cho AI (Feynman)</strong> để đóng vai người giải thích cho bạn học. Nếu bạn diễn đạt trôi chảy và đủ điều kiện áp dụng, nghĩa là bạn đã thật sự nắm vững bản chất.</p>
+              <p>Chọn <strong>🗣️ Giảng lại cho AI (Feynman)</strong> để đóng vai người giải thích cho bạn học. Nếu bạn diễn đạt trôi chảy và đủ điều kiện áp dụng, nghĩa là bạn đã thật sự nắm vững bản chất.</p>
             </div>
           </div>
           <div class="principle-card">
@@ -727,15 +775,15 @@
               <p>Bấm nút <strong>＋</strong> để chụp ảnh đề bài hoặc chọn ảnh từ máy. Trên máy tính, chỉ cần chụp màn hình và nhấn <strong>Ctrl+V</strong> vào ô chat.</p>
             </div>
             <div class="tool-guide-item">
-              <strong>📐 Hình vẽ tương tác GeoGebra</strong>
-              <p>Khi yêu cầu vẽ sơ đồ lực, mặt phẳng nghiêng, tia sáng hay đồ thị, bấm nút <em>Mở trên GeoGebra</em> dưới câu trả lời để xoay, phóng to và kéo thả trực tiếp.</p>
+              <strong>📖 Ảnh gốc SGK &amp; 📐 Mô phỏng tương tác</strong>
+              <p>Hệ thống ưu tiên trích xuất ảnh gốc từ bộ dữ liệu SGK Cánh Diều và cung cấp mô phỏng tương tác trực tiếp ngay trong khung chat (mặt phẳng nghiêng, ném ngang, dao động, thấu kính, hợp lực).</p>
             </div>
             <div class="tool-guide-item">
               <strong>Σ Gõ nhanh &amp; 📖 Sổ tay 7–12</strong>
               <p>Chèn nhanh ký hiệu, công thức chia theo lớp; tra cứu lý thuyết theo chương và lưu riêng phần kiến thức bạn cần ôn theo từng hồ sơ.</p>
             </div>
             <div class="tool-guide-item" style="grid-column:1 / -1;">
-              <strong>⚙️ Nút Tiện ích &amp; Cài đặt ở góc trên bên phải</strong>
+              <strong>⚙ Nút Tiện ích &amp; Cài đặt ở góc trên bên phải</strong>
               <p>Nhập <em>Gemini API Key</em> (chấm xanh = sẵn sàng, chấm đỏ = cần nhập Key), đổi <em>Hồ sơ học sinh</em>, mở nhanh <em>Bảng vẽ GeoGebra</em>, bật <em>Chế độ Tối</em>, hoặc xem <em>Thống kê KPDL</em>.</p>
             </div>
           </div>
@@ -752,7 +800,7 @@
   <div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" onclick="if(event.target===this) closeModal('settingsModal')">
     <div class="modal" style="max-width:540px;">
       <div class="modal-header">
-        <strong id="settingsTitle">⚙️ Hồ sơ học sinh &amp; API Key</strong>
+        <strong id="settingsTitle">⚙ Hồ sơ học sinh &amp; API Key</strong>
         <button class="tool-icon" onclick="closeModal('settingsModal')" aria-label="Đóng cài đặt">✕</button>
       </div>
       <div class="modal-body">
@@ -798,7 +846,7 @@
         </div>
 
         <div style="display:flex; justify-content:space-between; gap:8px; margin-top:6px;">
-          <button class="btn" style="color:#dc2626;" onclick="deleteCurrentProfile()">🗑️ Xóa hồ sơ này</button>
+          <button class="btn" style="color:#dc2626;" onclick="deleteCurrentProfile()">🗑 Xóa hồ sơ này</button>
           <button class="btn btn-primary" onclick="saveSettingsAndProfile()">💾 Lưu &amp; Áp dụng</button>
         </div>
       </div>
@@ -896,18 +944,17 @@
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button class="btn btn-primary" onclick="exportLogsCSV()">📥 Xuất Nhật ký &amp; Lỗi sai (.CSV)</button>
             <button class="btn" onclick="exportDatasetJSON()">📦 Xuất Kho Chunks (.JSON)</button>
-            <button class="btn" onclick="clearLogs()">🗑️ Xóa nhật ký</button>
+            <button class="btn" onclick="clearLogs()">🗑 Xóa nhật ký</button>
           </div>
           <div id="logTableWrap" style="overflow-x:auto;"></div>
         </div>
       </div>
     </div>
   </div>
-
   <script>
   /* =========================================================================
-  1. KHO LÝ THUYẾT & CÔNG THỨC TRỌNG TÂM SGK CÁNH DIỀU (LỚP 7 - 12)
-    ========================================================================= */
+     1. KHO LÝ THUYẾT & CÔNG THỨC TRỌNG TÂM SGK CÁNH DIỀU (LỚP 7 - 12)
+     ========================================================================= */
   const KNOWLEDGE_BASE = [
     // --- LỚP 7 ---
     {
@@ -1111,6 +1158,116 @@
     }
   ];
 
+  /* =========================================================================
+     1B. BỘ DỮ LIỆU HÌNH ẢNH CROP TỪ SÁCH GIÁO KHOA CÁNH DIỀU (LỚP 7 - 12)
+     Đặt các file ảnh đã cắt (crop) vào thư mục images/ ngang hàng với index.html
+     ========================================================================= */
+  const SGK_IMAGE_DATASET = {
+    "L7-C1-01": [
+      {
+        src: "images/L7-C1-01.png",
+        caption: "Hình 8.2 – Đồ thị quãng đường – thời gian (SGK KHTN 7 Cánh Diều)",
+        desc: "Đồ thị trục tung s (quãng đường), trục hoành t (thời gian): đường thẳng xiên góc biểu diễn chuyển động đều, đoạn nằm ngang vật đứng yên."
+      }
+    ],
+    "L7-C3-01": [
+      {
+        src: "images/L7-C3-01.png",
+        caption: "Hình 15.2 – Thí nghiệm kiểm tra định luật phản xạ ánh sáng (SGK KHTN 7 Cánh Diều)",
+        desc: "Đèn chiếu tia tới SI tới gương phẳng tại điểm I, pháp tuyến IN vuông góc mặt gương, tia phản xạ IR trên bảng chia độ."
+      }
+    ],
+    "L8-C1-02": [
+      {
+        src: "images/L8-C1-02.png",
+        caption: "Hình 17.2 – Thí nghiệm đo lực đẩy Archimedes (SGK KHTN 8 Cánh Diều)",
+        desc: "Giá đỡ treo lực kế móc vật nặng nhúng chìm trong bình tràn/bình chia độ đựng chất lỏng."
+      }
+    ],
+    "L9-C2-01": [
+      {
+        src: "images/L9-C2-01.png",
+        caption: "Hình 6.2 – Thí nghiệm khúc xạ ánh sáng và thấu kính mỏng (SGK KHTN 9 Cánh Diều)",
+        desc: "Nguồn sáng chiếu tia tới qua bản bán trụ thủy tinh hoặc thấu kính trên bảng chia độ."
+      }
+    ],
+    "L9-C3-01": [
+      {
+        src: "images/L9-C3-01.png",
+        caption: "Hình 11.1 – Sơ đồ mạch điện thí nghiệm định luật Ohm (SGK KHTN 9 Cánh Diều)",
+        desc: "Mạch gồm nguồn điện, khóa K, biến trở, ampe kế mắc nối tiếp với điện trở R và vôn kế mắc song song hai đầu R."
+      }
+    ],
+    "L10-C2-01": [
+      {
+        src: "images/L10-C2-01.png",
+        caption: "Hình 14.2 – Bố trí thí nghiệm kiểm chứng định luật II Newton (SGK Vật lý 10 Cánh Diều)",
+        desc: "Máng trượt ngang, xe trượt gắn tấm cản quang đi qua 2 cổng quang điện nối đồng hồ đo thời gian hiện số, dây vắt qua ròng rọc nối quả nặng."
+      }
+    ],
+    "L11-C2-01": [
+      {
+        src: "images/L11-C2-01.png",
+        caption: "Hình 8.2 – Thí nghiệm giao thoa ánh sáng với khe Young (SGK Vật lý 11 Cánh Diều)",
+        desc: "Đèn laser chiếu qua màn chắn chứa hai khe hẹp S1, S2 cách nhau khoảng a, thu hệ vân sáng tối xen kẽ trên màn quan sát cách hai khe khoảng D."
+      }
+    ],
+    "L12-C1-01": [
+      {
+        src: "images/L12-C1-01.png",
+        caption: "Hình 3.2 – Thí nghiệm đo nhiệt dung riêng / nhiệt nóng chảy riêng (SGK Vật lý 12 Cánh Diều)",
+        desc: "Bình nhiệt lượng kế có dây điện trở đun nóng, nhiệt kế đo nhiệt độ, oát kế đo công suất/điện năng và cân điện tử."
+      }
+    ],
+    "L12-C3-01": [
+      {
+        src: "images/L12-C3-01.png",
+        caption: "Hình 10.2 – Thí nghiệm đo cảm ứng từ bằng cân dòng điện (SGK Vật lý 12 Cánh Diều)",
+        desc: "Khung dây dẫn mang dòng điện đặt trong từ trường đều của nam châm chữ U treo trên đòn cân lực từ."
+      }
+    ]
+  };
+
+  const sgkImgBase64Cache = {};
+  async function loadSgkImageAsInlineData(src) {
+    if (!src) return null;
+    if (sgkImgBase64Cache[src]) return sgkImgBase64Cache[src];
+    try {
+      const res = await fetch(src);
+      if (!res.ok) return null;
+      const blob = await res.blob();
+      if (!blob.type || !blob.type.startsWith("image/")) return null;
+      return await new Promise(resolve => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const dataUrl = String(reader.result || "");
+          const base64 = dataUrl.split(",")[1];
+          if (!base64) { resolve(null); return; }
+          const item = { mimeType: blob.type, data: base64 };
+          sgkImgBase64Cache[src] = item;
+          resolve(item);
+        };
+        reader.onerror = () => resolve(null);
+        reader.readAsDataURL(blob);
+      });
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function renderSgkFigureHtml(docId) {
+    const figs = SGK_IMAGE_DATASET[String(docId || "").trim().toUpperCase()];
+    if (!Array.isArray(figs) || !figs.length) return "";
+    return figs.map(fig => `
+      <div class="sgk-fig-card">
+        <div class="sgk-fig-badge">📖 Hình ảnh trích từ SGK Vật lý Cánh Diều (${escapeHtml(docId)})</div>
+        <img class="sgk-crop-img" src="${escapeHtml(fig.src)}" alt="${escapeHtml(fig.caption)}" loading="lazy"
+             onclick="window.open(this.src, '_blank')" title="Bấm để mở ảnh gốc kích thước đầy đủ"
+             onerror="this.closest('.sgk-fig-card').style.display='none'" />
+        <div class="sgk-fig-caption">${escapeHtml(fig.caption)}</div>
+      </div>`).join("");
+  }
+
   /* BỘ GÕ NHANH CÔNG THỨC & KÝ HIỆU CHIA THEO LỚP */
   const QUICK_PALETTE_BY_GRADE = {
     "common": [
@@ -1192,8 +1349,8 @@
   ];
 
   /* =========================================================================
-  2. BỘ TRUY XUẤT TF-IDF + COSINE SIMILARITY
-    ========================================================================= */
+     2. BỘ TRUY XUẤT TF-IDF + COSINE SIMILARITY
+     ========================================================================= */
   const VN_STOPWORDS = new Set([
     "là","của","và","các","có","trong","cho","với","được","khi","như","một","những","này","đó",
     "thì","ở","tại","về","theo","từ","đến","để","tính","hỏi","làm","sao","bạn","em","tôi","mình",
@@ -1201,7 +1358,7 @@
   ]);
 
   function normalizeAndTokenize(text) {
-    return text.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, " ").split(/\s+/).filter(w => w.length > 1 && !VN_STOPWORDS.has(w));
+    return String(text || "").toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, " ").split(/\s+/).filter(w => w.length > 1 && !VN_STOPWORDS.has(w));
   }
 
   const TFIDF_INDEX = (() => {
@@ -1259,8 +1416,8 @@
   }
 
   /* =========================================================================
-  3. QUẢN LÝ TRẠNG THÁI, HỒ SƠ (KÈM SỔ TAY CÁ NHÂN) & LỊCH SỬ TRÒ CHUYỆN
-    ========================================================================= */
+     3. QUẢN LÝ TRẠNG THÁI, HỒ SƠ (KÈM SỔ TAY CÁ NHÂN) & LỊCH SỬ TRÒ CHUYỆN
+     ========================================================================= */
   function safeReadStorage(key, fallback) {
     try {
       const val = localStorage.getItem(key);
@@ -1314,7 +1471,6 @@
   }));
 
   const isUnsupportedModel = (name) => !name || /tts|audio|image|live|embed|veo|imagen|robotics/i.test(name);
-
   let state = {
     apiKey: rawState.apiKey || "",
     model: isUnsupportedModel(rawState.model) ? "gemini-2.5-flash" : rawState.model,
@@ -1442,7 +1598,7 @@
       explain: "💡 Hỏi đáp",
       quiz: "⚡ Trắc nghiệm",
       diagnostic: "✅ Chấm lỗi 3 bước",
-      feynman: "🧑‍🏫 Giảng lại (Feynman)"
+      feynman: "🗣️ Giảng lại (Feynman)"
     };
     document.querySelectorAll(".mode-card").forEach(card => {
       card.classList.toggle("active", card.dataset.mode === state.mode);
@@ -1484,8 +1640,8 @@
   }
 
   /* =========================================================================
-    3B. ĐIỀU KHIỂN MENU DROPDOWN, PHÍM ESC & HƯỚNG DẪN LẦN ĐẦU
-    ========================================================================= */
+     3B. ĐIỀU KHIỂN MENU DROPDOWN, PHÍM ESC & HƯỚNG DẪN LẦN ĐẦU
+     ========================================================================= */
   function closeAllPopovers() {
     document.querySelectorAll(".popover.open").forEach(p => p.classList.remove("open"));
     document.querySelectorAll("[aria-expanded='true']").forEach(b => b.setAttribute("aria-expanded", "false"));
@@ -1539,8 +1695,8 @@
   }
 
   /* =========================================================================
-    3C. TÍCH HỢP KHUNG VẼ TƯƠNG TÁC GEOGEBRA GEOMETRY (MODAL DÙNG CHUNG)
-    ========================================================================= */
+     3C. TÍCH HỢP KHUNG VẼ TƯƠNG TÁC GEOGEBRA GEOMETRY (ĐÃ VÁ LỖI POPUP)
+     ========================================================================= */
   let ggbApi = null;
   let ggbScriptLoadPromise = null;
   let ggbInitializing = false;
@@ -1597,9 +1753,7 @@
 
   function sanitizeGeoGebraCommand(cmd) {
     let line = cmd.trim();
-    // 1. Sửa lỗi AI viết TenDiem = Point(DiemCoSan) -> TenDiem = DiemCoSan
     line = line.replace(/^([A-Za-z0-9_]+)\s*=\s*Point\(\s*([A-Za-z0-9_]+)\s*\)$/i, "$1 = $2");
-    // 2. Bỏ lệnh Rename dễ làm mất tham chiếu biến ở các dòng sau
     if (/^Rename\s*\(/i.test(line)) return "";
     return line;
   }
@@ -1608,7 +1762,7 @@
     if (!ggbApi) return;
     const statusEl = document.getElementById("ggbStatusText");
     try {
-      ggbApi.setErrorDialogsActive(false); // QUAN TRỌNG: Chặn tuyệt đối popup lỗi giữa màn hình
+      ggbApi.setErrorDialogsActive(false);
       ggbApi.reset();
       ggbApi.setAxesVisible(true, true);
       ggbApi.setGridVisible(true);
@@ -1631,7 +1785,6 @@
         const ok = ggbApi.evalCommand(cmd);
         if (ok !== false) {
           okCount++;
-          // Nếu có SetCaption(obj, "..."), tự ép chế độ nhãn sang Caption (3) để hiện đúng tên đẹp
           const capMatch = cmd.match(/^SetCaption\(\s*([A-Za-z0-9_]+)\s*,/i);
           if (capMatch && typeof ggbApi.setLabelMode === "function") {
             ggbApi.setLabelMode(capMatch[1], 3);
@@ -1732,8 +1885,379 @@
   }
 
   /* =========================================================================
-  4. THANH GÕ NHANH CHIA THEO LỚP
-    ========================================================================= */
+     3D. BỘ MÁY TỰ VẼ & MÔ PHỎNG VẬT LÝ TƯƠNG TÁC (HTML5 CANVAS)
+     Hỗ trợ: incline, projectile, harmonic, lens, vectors
+     ========================================================================= */
+  const simConfigCache = {};
+  let simSeq = 0;
+
+  function drawArrow(ctx, x1, y1, x2, y2, color, lw = 2.4, label = "", off = { dx: 8, dy: -6 }) {
+    const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy);
+    if (len < 2) return;
+    const ang = Math.atan2(dy, dx), head = Math.min(11, Math.max(7, len * 0.25));
+    ctx.save();
+    ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2 - Math.cos(ang) * head * 0.7, y2 - Math.sin(ang) * head * 0.7); ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - head * Math.cos(ang - Math.PI / 6), y2 - head * Math.sin(ang - Math.PI / 6));
+    ctx.lineTo(x2 - head * Math.cos(ang + Math.PI / 6), y2 - head * Math.sin(ang + Math.PI / 6));
+    ctx.closePath(); ctx.fill();
+    if (label) { ctx.font = "bold 13px Arial, sans-serif"; ctx.fillText(label, x2 + (off.dx || 0), y2 + (off.dy || 0)); }
+    ctx.restore();
+  }
+
+  function downloadSimCanvasPng(btn) {
+    const canvas = btn.closest(".sim-card")?.querySelector("canvas");
+    if (!canvas) return;
+    canvas.toBlob(blob => {
+      if (!blob) return;
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "mo_phong_vat_ly.png";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    }, "image/png");
+  }
+
+  function initPhysicsSims(container) {
+    if (!container) return;
+    container.querySelectorAll(".sim-card[data-sim-id]").forEach(card => {
+      if (card.dataset.simMounted === "1") return;
+      card.dataset.simMounted = "1";
+      const cfg = simConfigCache[card.dataset.simId];
+      if (cfg) mountPhysicsSim(card, cfg);
+    });
+  }
+
+  function mountPhysicsSim(card, cfg) {
+    const type = String(cfg.type || "incline").toLowerCase();
+    const canvas = card.querySelector("canvas");
+    const controlsEl = card.querySelector(".sim-controls");
+    const infoEl = card.querySelector(".sim-info");
+    if (!canvas || !controlsEl || !infoEl) return;
+
+    const W = 540, H = 310, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    canvas.style.width = "100%"; canvas.style.maxWidth = W + "px"; canvas.style.height = "auto";
+    const ctx = canvas.getContext("2d");
+
+    const clearBg = () => {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = "#f1f5f9"; ctx.lineWidth = 1;
+      for (let x = 20; x < W; x += 25) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+      for (let y = 20; y < H; y += 25) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+    };
+
+    if (type === "incline") {
+      let angleDeg = Math.min(60, Math.max(10, Number(cfg.angle) || 30));
+      let mass = Math.min(20, Math.max(0.5, Number(cfg.mass) || 2));
+      let mu = Math.min(1, Math.max(0, cfg.mu !== undefined ? Number(cfg.mu) : 0.2));
+      let showComp = cfg.showComponents !== false;
+      const g = Number(cfg.g) || 10;
+      let playing = false, sPos = 0, vel = 0, lastTs = 0;
+
+      controlsEl.innerHTML = `
+        <label>Góc α: <b class="v-ang">${angleDeg}°</b><input type="range" class="s-ang" min="10" max="60" step="1" value="${angleDeg}"></label>
+        <label>Khối lượng m: <b class="v-m">${mass} kg</b><input type="range" class="s-m" min="0.5" max="10" step="0.5" value="${mass}"></label>
+        <label>Ma sát μ: <b class="v-mu">${mu.toFixed(2)}</b><input type="range" class="s-mu" min="0" max="0.8" step="0.05" value="${mu}"></label>
+        <label class="sim-chk"><input type="checkbox" class="s-comp" ${showComp ? "checked" : ""}> Hiện Px, Py</label>
+        <button type="button" class="chip-btn sim-play">▶ Thả vật</button>
+        <button type="button" class="chip-btn sim-reset">↺ Đặt lại</button>`;
+
+      const draw = () => {
+        clearBg();
+        const rad = (angleDeg * Math.PI) / 180;
+        const baseY = 268, leftX = 65;
+        let baseW = 370, triH = baseW * Math.tan(rad);
+        if (triH > 195) { triH = 195; baseW = triH / Math.tan(rad); }
+        const rightX = leftX + baseW, topY = baseY - triH, slopeLen = Math.hypot(baseW, triH);
+
+        ctx.strokeStyle = "#64748b"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(25, baseY); ctx.lineTo(W - 25, baseY); ctx.stroke();
+        ctx.fillStyle = "#e0f2fe"; ctx.strokeStyle = "#0284c7"; ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.moveTo(leftX, baseY); ctx.lineTo(rightX, baseY); ctx.lineTo(rightX, topY); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+
+        ctx.strokeStyle = "#0369a1"; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.arc(leftX, baseY, 36, -rad, 0); ctx.stroke();
+        ctx.fillStyle = "#0369a1"; ctx.font = "bold 12px Arial, sans-serif";
+        ctx.fillText(`α = ${angleDeg}°`, leftX + 42, baseY - 8);
+
+        const ux = -Math.cos(rad), uy = Math.sin(rad);
+        const nx = -Math.sin(rad), ny = -Math.cos(rad);
+        const startDist = slopeLen * 0.34, maxSlide = Math.max(20, slopeLen - startDist - 36);
+        const dist = Math.min(startDist + sPos, startDist + maxSlide);
+        const bw = 46, bh = 30;
+        const ox = rightX + ux * dist + nx * (bh / 2), oy = topY + uy * dist + ny * (bh / 2);
+
+        ctx.save(); ctx.translate(ox, oy); ctx.rotate(-rad);
+        ctx.fillStyle = "#fef3c7"; ctx.strokeStyle = "#b45309"; ctx.lineWidth = 2;
+        ctx.fillRect(-bw / 2, -bh / 2, bw, bh); ctx.strokeRect(-bw / 2, -bh / 2, bw, bh);
+        ctx.fillStyle = "#78350f"; ctx.font = "bold 12px Arial, sans-serif"; ctx.textAlign = "center";
+        ctx.fillText("m", 0, 4); ctx.restore();
+
+        const P = mass * g, Px = P * Math.sin(rad), Py = P * Math.cos(rad), N = Py;
+        const FmsMax = mu * N, Fms = Px <= FmsMax ? Px : FmsMax;
+        const accel = Px > FmsMax ? (Px - FmsMax) / mass : 0;
+        const sc = 78 / Math.max(P, 1);
+
+        ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(ox - ux * 65, oy - uy * 65); ctx.lineTo(ox + ux * 95, oy + uy * 95);
+        ctx.moveTo(ox - nx * 85, oy - ny * 85); ctx.lineTo(ox + nx * 85, oy + ny * 85);
+        ctx.stroke(); ctx.restore();
+        ctx.fillStyle = "#64748b"; ctx.font = "italic 11px Arial, sans-serif";
+        ctx.fillText("Ox", ox + ux * 98 - 6, oy + uy * 98 + 12);
+        ctx.fillText("Oy", ox + nx * 86 - 14, oy + ny * 86 - 4);
+
+        if (showComp) {
+          const pxX = ox + ux * Px * sc, pxY = oy + uy * Px * sc;
+          const pyX = ox - nx * Py * sc, pyY = oy - ny * Py * sc;
+          ctx.save(); ctx.setLineDash([4, 3]); ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 1.3;
+          ctx.beginPath(); ctx.moveTo(ox, oy + P * sc); ctx.lineTo(pxX, pxY); ctx.moveTo(ox, oy + P * sc); ctx.lineTo(pyX, pyY); ctx.stroke(); ctx.restore();
+          drawArrow(ctx, ox, oy, pxX, pxY, "#7c3aed", 2, "Px", { dx: -22, dy: 4 });
+          drawArrow(ctx, ox, oy, pyX, pyY, "#0d9488", 2, "Py", { dx: 6, dy: 12 });
+        }
+        drawArrow(ctx, ox, oy, ox, oy + P * sc, "#dc2626", 2.6, "P", { dx: 8, dy: 4 });
+        drawArrow(ctx, ox, oy, ox + nx * N * sc, oy + ny * N * sc, "#2563eb", 2.6, "N", { dx: -16, dy: -4 });
+        if (Fms * sc > 2) drawArrow(ctx, ox, oy, ox - ux * Fms * sc, oy - uy * Fms * sc, "#d97706", 2.5, "Fms", { dx: 6, dy: -6 });
+        ctx.fillStyle = "#0f172a"; ctx.beginPath(); ctx.arc(ox, oy, 3.2, 0, Math.PI * 2); ctx.fill();
+
+        const st = accel > 0.001 ? `Trượt xuống (a = ${accel.toFixed(2)} m/s²)` : "Đứng yên (Px ≤ Fms max)";
+        infoEl.innerHTML = `<span><b>P</b> = ${P.toFixed(1)} N</span><span><b>N</b> = ${N.toFixed(1)} N</span><span><b>Fms</b> = ${Fms.toFixed(1)} N</span><span><b>Trạng thái:</b> ${st}</span>`;
+      };
+
+      const tick = ts => {
+        if (!playing || !canvas.isConnected) return;
+        const dt = Math.min(0.05, (ts - lastTs) / 1000 || 0.016); lastTs = ts;
+        const rad = (angleDeg * Math.PI) / 180, a = Math.max(0, g * (Math.sin(rad) - mu * Math.cos(rad)));
+        if (a <= 0.001) { playing = false; controlsEl.querySelector(".sim-play").textContent = "▶ Thả vật"; draw(); return; }
+        vel += a * 38 * dt; sPos += vel * dt;
+        if (sPos > 210) { playing = false; controlsEl.querySelector(".sim-play").textContent = "▶ Thả vật"; }
+        draw(); if (playing) requestAnimationFrame(tick);
+      };
+
+      controlsEl.querySelector(".s-ang").oninput = e => { angleDeg = Number(e.target.value); controlsEl.querySelector(".v-ang").textContent = angleDeg + "°"; sPos = 0; vel = 0; draw(); };
+      controlsEl.querySelector(".s-m").oninput = e => { mass = Number(e.target.value); controlsEl.querySelector(".v-m").textContent = mass + " kg"; draw(); };
+      controlsEl.querySelector(".s-mu").oninput = e => { mu = Number(e.target.value); controlsEl.querySelector(".v-mu").textContent = mu.toFixed(2); sPos = 0; vel = 0; draw(); };
+      controlsEl.querySelector(".s-comp").onchange = e => { showComp = e.target.checked; draw(); };
+      controlsEl.querySelector(".sim-play").onclick = e => {
+        if (playing) { playing = false; e.target.textContent = "▶ Thả vật"; }
+        else { if (sPos > 190) { sPos = 0; vel = 0; } playing = true; lastTs = performance.now(); e.target.textContent = "⏸ Dừng"; requestAnimationFrame(tick); }
+      };
+      controlsEl.querySelector(".sim-reset").onclick = () => { playing = false; sPos = 0; vel = 0; controlsEl.querySelector(".sim-play").textContent = "▶ Thả vật"; draw(); };
+      draw();
+    } else if (type === "projectile") {
+      let v0 = Math.min(40, Math.max(5, Number(cfg.v0) || 15));
+      let h0 = Math.min(60, Math.max(0, cfg.h !== undefined ? Number(cfg.h) : 20));
+      let thetaDeg = Math.min(75, Math.max(0, Number(cfg.angle) || 0));
+      const g = Number(cfg.g) || 10;
+      let playing = false, tSim = 0, lastTs = 0;
+
+      controlsEl.innerHTML = `
+        <label>v₀: <b class="v-v0">${v0} m/s</b><input type="range" class="s-v0" min="5" max="35" step="1" value="${v0}"></label>
+        <label>Độ cao h: <b class="v-h">${h0} m</b><input type="range" class="s-h" min="0" max="50" step="2" value="${h0}"></label>
+        <label>Góc ném: <b class="v-th">${thetaDeg}°</b><input type="range" class="s-th" min="0" max="75" step="5" value="${thetaDeg}"></label>
+        <button type="button" class="chip-btn sim-play">▶ Phóng vật</button>
+        <button type="button" class="chip-btn sim-reset">↺ Đặt lại</button>`;
+
+      const calc = () => {
+        const rad = (thetaDeg * Math.PI) / 180, vx = v0 * Math.cos(rad), vy0 = v0 * Math.sin(rad);
+        const tFlight = (vy0 + Math.sqrt(vy0 * vy0 + 2 * g * h0)) / g;
+        return { vx, vy0, tFlight, L: vx * tFlight, hMax: h0 + (vy0 * vy0) / (2 * g) };
+      };
+
+      const draw = () => {
+        clearBg();
+        const { vx, vy0, tFlight, L, hMax } = calc();
+        const ox = 60, groundY = 268, sc = Math.min((W - 110) / Math.max(L * 1.12, 20), (groundY - 45) / Math.max(hMax * 1.18, 15));
+        ctx.strokeStyle = "#475569"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(25, groundY); ctx.lineTo(W - 20, groundY); ctx.stroke();
+        if (h0 > 0) { ctx.fillStyle = "#cbd5e1"; ctx.strokeStyle = "#64748b"; ctx.fillRect(ox - 24, groundY - h0 * sc, 24, h0 * sc); ctx.strokeRect(ox - 24, groundY - h0 * sc, 24, h0 * sc); }
+
+        ctx.save(); ctx.setLineDash([5, 4]); ctx.strokeStyle = "#2563eb"; ctx.lineWidth = 2; ctx.beginPath();
+        for (let i = 0; i <= 60; i++) {
+          const ti = (tFlight * i) / 60, xi = ox + vx * ti * sc, yi = groundY - (h0 + vy0 * ti - 0.5 * g * ti * ti) * sc;
+          if (i === 0) ctx.moveTo(xi, yi); else ctx.lineTo(xi, yi);
+        }
+        ctx.stroke(); ctx.restore();
+
+        const tc = Math.min(tSim, tFlight), bx = ox + vx * tc * sc, by = groundY - Math.max(0, h0 + vy0 * tc - 0.5 * g * tc * tc) * sc;
+        const vyNow = vy0 - g * tc, vSc = 2.6;
+        drawArrow(ctx, bx, by, bx + vx * vSc, by, "#2563eb", 2, "vx", { dx: 4, dy: -4 });
+        if (Math.abs(vyNow) > 0.5) drawArrow(ctx, bx, by, bx, by - vyNow * vSc, "#059669", 2, "vy", { dx: 6, dy: 4 });
+        drawArrow(ctx, bx, by, bx + vx * vSc, by - vyNow * vSc, "#dc2626", 2.5, "v", { dx: 6, dy: -4 });
+        ctx.fillStyle = "#f59e0b"; ctx.strokeStyle = "#b45309"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(bx, by, 7, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#0f172a"; ctx.font = "bold 12px Arial, sans-serif";
+        ctx.fillText(`L = ${L.toFixed(1)} m`, Math.min(W - 85, ox + L * sc - 24), groundY + 18);
+        infoEl.innerHTML = `<span><b>Thời gian t</b> = ${tFlight.toFixed(2)} s</span><span><b>Tầm xa L</b> = ${L.toFixed(1)} m</span><span><b>Độ cao max</b> = ${hMax.toFixed(1)} m</span>`;
+      };
+
+      const tick = ts => {
+        if (!playing || !canvas.isConnected) return;
+        const dt = Math.min(0.05, (ts - lastTs) / 1000 || 0.016); lastTs = ts;
+        const { tFlight } = calc(); tSim += dt;
+        if (tSim >= tFlight) { tSim = tFlight; playing = false; controlsEl.querySelector(".sim-play").textContent = "▶ Phóng vật"; }
+        draw(); if (playing) requestAnimationFrame(tick);
+      };
+
+      controlsEl.querySelector(".s-v0").oninput = e => { v0 = Number(e.target.value); controlsEl.querySelector(".v-v0").textContent = v0 + " m/s"; tSim = 0; draw(); };
+      controlsEl.querySelector(".s-h").oninput = e => { h0 = Number(e.target.value); controlsEl.querySelector(".v-h").textContent = h0 + " m"; tSim = 0; draw(); };
+      controlsEl.querySelector(".s-th").oninput = e => { thetaDeg = Number(e.target.value); controlsEl.querySelector(".v-th").textContent = thetaDeg + "°"; tSim = 0; draw(); };
+      controlsEl.querySelector(".sim-play").onclick = e => {
+        const { tFlight } = calc();
+        if (playing) { playing = false; e.target.textContent = "▶ Phóng vật"; }
+        else { if (tSim >= tFlight - 0.01) tSim = 0; playing = true; lastTs = performance.now(); e.target.textContent = "⏸ Dừng"; requestAnimationFrame(tick); }
+      };
+      controlsEl.querySelector(".sim-reset").onclick = () => { playing = false; tSim = 0; controlsEl.querySelector(".sim-play").textContent = "▶ Phóng vật"; draw(); };
+      draw();
+    } else if (type === "harmonic") {
+      let A = Math.min(10, Math.max(2, Number(cfg.A) || 6));
+      let omega = Math.min(6, Math.max(1, Number(cfg.omega) || 2.5));
+      let playing = true, tSim = 0, lastTs = performance.now();
+
+      controlsEl.innerHTML = `
+        <label>Biên độ A: <b class="v-a">${A} cm</b><input type="range" class="s-a" min="2" max="10" step="1" value="${A}"></label>
+        <label>Tần số góc ω: <b class="v-w">${omega} rad/s</b><input type="range" class="s-w" min="1" max="6" step="0.5" value="${omega}"></label>
+        <button type="button" class="chip-btn sim-play">⏸ Tạm dừng</button>`;
+
+      const draw = () => {
+        clearBg();
+        const xVal = A * Math.cos(omega * tSim), vVal = -omega * A * Math.sin(omega * tSim), aVal = -omega * omega * xVal;
+        const trackY = 90, wallX = 36, eqX = 270, px = 14, massX = eqX + xVal * px;
+        ctx.fillStyle = "#94a3b8"; ctx.fillRect(wallX - 10, trackY - 36, 10, 72);
+        ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(wallX, trackY + 22); ctx.lineTo(W - 35, trackY + 22); ctx.stroke();
+        ctx.strokeStyle = "#475569"; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(wallX, trackY);
+        for (let i = 1; i < 12; i++) ctx.lineTo(wallX + ((massX - 20 - wallX) * i) / 12, trackY + (i % 2 === 0 ? -11 : 11));
+        ctx.lineTo(massX - 20, trackY); ctx.stroke();
+
+        ctx.setLineDash([4, 3]); ctx.strokeStyle = "#94a3b8"; ctx.beginPath(); ctx.moveTo(eqX, 38); ctx.lineTo(eqX, 132); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = "#475569"; ctx.font = "12px Arial, sans-serif";
+        ctx.fillText("O", eqX - 4, 146); ctx.fillText("-A", eqX - A * px - 8, 146); ctx.fillText("+A", eqX + A * px - 8, 146);
+        ctx.fillStyle = "#dbeafe"; ctx.strokeStyle = "#1d4ed8"; ctx.lineWidth = 2.2;
+        ctx.fillRect(massX - 20, trackY - 20, 40, 40); ctx.strokeRect(massX - 20, trackY - 20, 40, 40);
+        ctx.fillStyle = "#1e3a8a"; ctx.font = "bold 12px Arial, sans-serif"; ctx.fillText("m", massX - 5, trackY + 4);
+        drawArrow(ctx, massX, trackY - 30, massX + vVal * 2.2, trackY - 30, "#2563eb", 2.2, "v", { dx: 4, dy: -4 });
+        drawArrow(ctx, massX, trackY - 48, massX + aVal * 0.7, trackY - 48, "#dc2626", 2.2, "a", { dx: 4, dy: -4 });
+
+        const gOx = 52, gOy = 232, gW = 450, gH = 52;
+        ctx.strokeStyle = "#64748b"; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(gOx, gOy); ctx.lineTo(gOx + gW, gOy); ctx.moveTo(gOx, gOy - gH); ctx.lineTo(gOx, gOy + gH); ctx.stroke();
+        ctx.fillStyle = "#334155"; ctx.font = "11px Arial, sans-serif"; ctx.fillText("x(t)", gOx - 26, gOy - gH + 8); ctx.fillText("t", gOx + gW - 6, gOy + 14);
+        ctx.strokeStyle = "#1d4ed8"; ctx.lineWidth = 2.2; ctx.beginPath();
+        for (let i = 0; i <= 150; i++) {
+          const gx = gOx + (i / 150) * gW, gy = gOy - (A * Math.cos(omega * (tSim - 6 + (i / 150) * 6)) / 10) * (gH - 6);
+          if (i === 0) ctx.moveTo(gx, gy); else ctx.lineTo(gx, gy);
+        }
+        ctx.stroke();
+        ctx.fillStyle = "#dc2626"; ctx.beginPath(); ctx.arc(gOx + gW, gOy - (xVal / 10) * (gH - 6), 4.5, 0, Math.PI * 2); ctx.fill();
+        infoEl.innerHTML = `<span><b>T</b> = ${(2 * Math.PI / omega).toFixed(2)} s</span><span><b>x</b> = ${xVal.toFixed(1)} cm</span><span><b>v</b> = ${vVal.toFixed(1)} cm/s</span><span><b>a</b> = ${aVal.toFixed(1)} cm/s²</span>`;
+      };
+
+      const tick = ts => {
+        if (!canvas.isConnected) return;
+        if (playing) { tSim += Math.min(0.05, (ts - lastTs) / 1000 || 0.016); draw(); }
+        lastTs = ts; requestAnimationFrame(tick);
+      };
+      controlsEl.querySelector(".s-a").oninput = e => { A = Number(e.target.value); controlsEl.querySelector(".v-a").textContent = A + " cm"; draw(); };
+      controlsEl.querySelector(".s-w").oninput = e => { omega = Number(e.target.value); controlsEl.querySelector(".v-w").textContent = omega + " rad/s"; draw(); };
+      controlsEl.querySelector(".sim-play").onclick = e => { playing = !playing; e.target.textContent = playing ? "⏸ Tạm dừng" : "▶ Tiếp tục"; };
+      draw(); requestAnimationFrame(tick);
+    } else if (type === "lens") {
+      let f = Number(cfg.f); if (!f || isNaN(f)) f = 12;
+      let d = Math.min(40, Math.max(4, Number(cfg.d) || 20));
+      const hObj = 48;
+      controlsEl.innerHTML = `
+        <label>Tiêu cự f: <b class="v-f">${f > 0 ? "+" + f : f} cm</b><input type="range" class="s-f" min="-24" max="24" step="2" value="${f}"></label>
+        <label>Khoảng cách d: <b class="v-d">${d} cm</b><input type="range" class="s-d" min="4" max="38" step="1" value="${d}"></label>`;
+
+      const draw = () => {
+        clearBg();
+        const fEff = f === 0 ? 2 : f, cx = W / 2, cy = H / 2 + 10, px = 6.2;
+        ctx.strokeStyle = "#64748b"; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(20, cy); ctx.lineTo(W - 20, cy); ctx.stroke();
+        ctx.strokeStyle = "#0284c7"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(cx, 42); ctx.lineTo(cx, H - 36); ctx.stroke();
+        const dir = fEff > 0 ? 1 : -1;
+        ctx.beginPath();
+        ctx.moveTo(cx - 8, 42 + 10 * dir); ctx.lineTo(cx, 42); ctx.lineTo(cx + 8, 42 + 10 * dir);
+        ctx.moveTo(cx - 8, H - 36 - 10 * dir); ctx.lineTo(cx, H - 36); ctx.lineTo(cx + 8, H - 36 - 10 * dir); ctx.stroke();
+
+        const fx1 = cx - fEff * px, fx2 = cx + fEff * px;
+        ctx.fillStyle = "#0284c7"; ctx.font = "bold 12px Arial, sans-serif";
+        [fx1, fx2].forEach((fx, i) => { ctx.beginPath(); ctx.arc(fx, cy, 3.5, 0, Math.PI * 2); ctx.fill(); ctx.fillText(i ? "F'" : "F", fx - 5, cy + 18); });
+        ctx.fillText("O", cx + 5, cy + 16);
+
+        const objX = cx - d * px, objTopY = cy - hObj;
+        drawArrow(ctx, objX, cy, objX, objTopY, "#1d4ed8", 2.8, "B", { dx: -16, dy: 2 });
+        ctx.fillStyle = "#1d4ed8"; ctx.fillText("A", objX - 6, cy + 16);
+
+        if (Math.abs(d - fEff) < 0.05) { infoEl.innerHTML = `<span><b>Ảnh ở vô cực (d = f)</b></span>`; return; }
+        const dP = (d * fEff) / (d - fEff), k = -dP / d, imgX = cx + dP * px, imgTopY = cy - hObj * k;
+
+        ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.moveTo(objX, objTopY); ctx.lineTo(cx, objTopY); ctx.stroke();
+        const s1 = (cy - objTopY) / (fx2 - cx);
+        ctx.beginPath(); ctx.moveTo(cx, objTopY); ctx.lineTo(W - 20, objTopY + s1 * (W - 20 - cx)); ctx.stroke();
+        ctx.strokeStyle = "#10b981";
+        const s2 = (cy - objTopY) / (cx - objX);
+        ctx.beginPath(); ctx.moveTo(objX, objTopY); ctx.lineTo(W - 20, objTopY + s2 * (W - 20 - objX)); ctx.stroke();
+        if (dP < 0) { ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = "#94a3b8"; ctx.beginPath(); ctx.moveTo(cx, objTopY); ctx.lineTo(imgX, imgTopY); ctx.stroke(); ctx.restore(); }
+
+        ctx.save(); if (dP < 0) ctx.setLineDash([5, 3]);
+        drawArrow(ctx, imgX, cy, imgX, imgTopY, "#dc2626", 2.8, "B'", { dx: 6, dy: k > 0 ? -2 : 12 }); ctx.restore();
+        ctx.fillStyle = "#dc2626"; ctx.fillText("A'", imgX - 6, cy + (k > 0 ? 16 : -6));
+        const nat = `${dP > 0 ? "Ảnh thật" : "Ảnh ảo"}, ${k > 0 ? "cùng chiều" : "ngược chiều"}, ${Math.abs(k) > 1.02 ? "lớn hơn vật" : Math.abs(k) < 0.98 ? "nhỏ hơn vật" : "bằng vật"}`;
+        infoEl.innerHTML = `<span><b>${fEff > 0 ? "Hội tụ" : "Phân kì"}</b></span><span><b>d'</b> = ${dP.toFixed(1)} cm</span><span><b>k</b> = ${k.toFixed(2)}</span><span>${nat}</span>`;
+      };
+      controlsEl.querySelector(".s-f").oninput = e => { let v = Number(e.target.value); f = v === 0 ? 2 : v; controlsEl.querySelector(".v-f").textContent = (f > 0 ? "+" + f : f) + " cm"; draw(); };
+      controlsEl.querySelector(".s-d").oninput = e => { d = Number(e.target.value); controlsEl.querySelector(".v-d").textContent = d + " cm"; draw(); };
+      draw();
+    } else if (type === "vectors") {
+      const forces = Array.isArray(cfg.forces) && cfg.forces.length ? cfg.forces : [
+        { label: "F1", mag: 40, angle: 0, color: "#2563eb" },
+        { label: "F2", mag: 30, angle: 60, color: "#059669" }
+      ];
+      let showRes = true;
+      controlsEl.innerHTML = `<label class="sim-chk"><input type="checkbox" class="s-res" checked> Hiện hợp lực F_hl</label>`;
+
+      const draw = () => {
+        clearBg();
+        const ox = W / 2, oy = H / 2 + 10;
+        let rx = 0, ry = 0, maxM = 10;
+        forces.forEach(f => {
+          const rad = ((Number(f.angle) || 0) * Math.PI) / 180, m = Math.max(0.1, Number(f.mag) || 10);
+          rx += m * Math.cos(rad); ry += m * Math.sin(rad); if (m > maxM) maxM = m;
+        });
+        const rMag = Math.hypot(rx, ry); if (rMag > maxM) maxM = rMag;
+        const sc = 110 / maxM;
+        drawArrow(ctx, 40, oy, W - 30, oy, "#94a3b8", 1.4, "x", { dx: 4, dy: 4 });
+        drawArrow(ctx, ox, H - 25, ox, 25, "#94a3b8", 1.4, "y", { dx: 6, dy: 4 });
+
+        if (showRes && forces.length === 2) {
+          const r1 = ((Number(forces[0].angle) || 0) * Math.PI) / 180, r2 = ((Number(forces[1].angle) || 0) * Math.PI) / 180;
+          ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(ox + forces[0].mag * Math.cos(r1) * sc, oy - forces[0].mag * Math.sin(r1) * sc); ctx.lineTo(ox + rx * sc, oy - ry * sc);
+          ctx.moveTo(ox + forces[1].mag * Math.cos(r2) * sc, oy - forces[1].mag * Math.sin(r2) * sc); ctx.lineTo(ox + rx * sc, oy - ry * sc);
+          ctx.stroke(); ctx.restore();
+        }
+        const pal = ["#2563eb", "#059669", "#d97706", "#7c3aed"];
+        forces.forEach((f, i) => {
+          const rad = ((Number(f.angle) || 0) * Math.PI) / 180, m = Number(f.mag) || 10;
+          drawArrow(ctx, ox, oy, ox + m * Math.cos(rad) * sc, oy - m * Math.sin(rad) * sc, f.color || pal[i % pal.length], 2.4, `${f.label || "F" + (i + 1)} (${m}N)`);
+        });
+        if (showRes && rMag > 0.05) drawArrow(ctx, ox, oy, ox + rx * sc, oy - ry * sc, "#dc2626", 3, `F_hl (${rMag.toFixed(1)}N)`, { dx: 6, dy: -8 });
+        infoEl.innerHTML = `<span><b>Fx</b> = ${rx.toFixed(1)} N</span><span><b>Fy</b> = ${ry.toFixed(1)} N</span><span><b>Hợp lực F_hl</b> = ${rMag.toFixed(1)} N</span><span><b>Góc</b> = ${(Math.atan2(ry, rx) * 180 / Math.PI).toFixed(1)}°</span>`;
+      };
+      controlsEl.querySelector(".s-res").onchange = e => { showRes = e.target.checked; draw(); };
+      draw();
+    }
+  }
+  /* =========================================================================
+     4. THANH GÕ NHANH CHIA THEO LỚP
+     ========================================================================= */
   function toggleFormulaPalette() {
     const p = document.getElementById("formulaPalette");
     const btn = document.getElementById("formulaToggleBtn");
@@ -1778,8 +2302,8 @@
   }
 
   /* =========================================================================
-  5. SỔ TAY CÁ NHÂN HÓA (PHẦN ĐANG YẾU) & KHO LÝ THUYẾT CÔNG THỨC 7-12
-    ========================================================================= */
+     5. SỔ TAY CÁ NHÂN HÓA (PHẦN ĐANG YẾU) & KHO LÝ THUYẾT CÔNG THỨC 7-12
+     ========================================================================= */
   function switchHandbookView(view) {
     activeHandbookView = view;
     document.getElementById("hbTabPersonal").classList.toggle("active", view === "personal");
@@ -1911,7 +2435,7 @@
             <div class="theory-text">${renderSafeMarkdown(n.content)}</div>
             <div class="card-actions">
               <button class="chip-btn" onclick="askCustomNote('${n.id}')">⚡ Hỏi AI ôn lại mục này</button>
-              <button class="chip-btn" style="color:#dc2626;" onclick="deleteCustomNote('${n.id}')">🗑️ Xóa ghi chú</button>
+              <button class="chip-btn" style="color:#dc2626;" onclick="deleteCustomNote('${n.id}')">🗑 Xóa ghi chú</button>
             </div>
           </div>`;
       });
@@ -1919,6 +2443,7 @@
 
     listEl.innerHTML = html;
     typesetMath(listEl);
+    initPhysicsSims(listEl);
   }
 
   function reviewWeakTopicsWithAI() {
@@ -2038,8 +2563,8 @@
   }
 
   /* =========================================================================
-  6. LỊCH SỬ TRÒ CHUYỆN THEO NGÀY THÁNG GIỜ
-    ========================================================================= */
+     6. LỊCH SỬ TRÒ CHUYỆN THEO NGÀY THÁNG GIỜ
+     ========================================================================= */
   function renderHistorySidebar() {
     const el = document.getElementById("historyList");
     if (!conversations.length) {
@@ -2086,6 +2611,7 @@
     activeConvId = conv.id;
     clearObjectKeys(botReplyCache);
     clearObjectKeys(ggbScriptCache);
+    clearObjectKeys(simConfigCache);
     const box = document.getElementById("chatBox");
     box.innerHTML = "";
     if (!conv.messages.length) {
@@ -2095,7 +2621,7 @@
       conv.messages.forEach(m => {
         if (m.role === "user") {
           lastUserQuery = m.text;
-          const imgNote = m.hasImg ? `<div style="font-size:12px; opacity:0.85; margin-bottom:4px;">🖼️ [Đã đính kèm ảnh bài tập]</div>` : "";
+          const imgNote = m.hasImg ? `<div style="font-size:12px; opacity:0.85; margin-bottom:4px;">🖼 [Đã đính kèm ảnh bài tập]</div>` : "";
           appendMessage("user", `${imgNote}<div>${escapeHtml(m.text)}</div>`);
         } else {
           appendMessage("bot", renderSafeMarkdown(m.rawReply), {
@@ -2127,6 +2653,7 @@
       conversations = [];
       clearObjectKeys(botReplyCache);
       clearObjectKeys(ggbScriptCache);
+      clearObjectKeys(simConfigCache);
       persistConversations();
       startNewChat();
     }
@@ -2137,14 +2664,15 @@
     activeConvId = null;
     clearObjectKeys(botReplyCache);
     clearObjectKeys(ggbScriptCache);
+    clearObjectKeys(simConfigCache);
     showWelcomeCard();
     renderHistorySidebar();
     if (window.innerWidth <= 768 && !document.getElementById("sidebar").classList.contains("collapsed")) toggleSidebar();
   }
 
   /* =========================================================================
-  7. CHỐNG XSS (SVG + MARKDOWN), BẢO VỆ LATEX & GEOGEBRA, STREAMING GEMINI
-    ========================================================================= */
+     7. CHỐNG XSS, ẢNH CROP SGK, MÔ PHỎNG CANVAS, LATEX & STREAMING GEMINI
+     ========================================================================= */
   function isUnsafeUrl(val) {
     const normalized = String(val || "").replace(/[\u0000-\u0020]+/g, "").toLowerCase();
     return (
@@ -2256,141 +2784,175 @@
   }
 
   function downloadSvgRaw(btn) {
-  const svgEl = btn.closest(".svg-wrap")?.querySelector("svg");
-  if (!svgEl) return;
-  const xml = new XMLSerializer().serializeToString(svgEl);
-  downloadBlob(xml, "so_do_thi_nghiem_vat_ly.svg", "image/svg+xml;charset=utf-8");
-}
+    const svgEl = btn.closest(".svg-wrap")?.querySelector("svg");
+    if (!svgEl) return;
+    const xml = new XMLSerializer().serializeToString(svgEl);
+    downloadBlob(xml, "so_do_thi_nghiem_vat_ly.svg", "image/svg+xml;charset=utf-8");
+  }
 
-function downloadSvgAsPng(btn) {
-  const svgEl = btn.closest(".svg-wrap")?.querySelector("svg");
-  if (!svgEl) return;
-  const xml = new XMLSerializer().serializeToString(svgEl);
-  const svgBlob = new Blob([xml], { type: "image/svg+xml;charset=utf-8" });
-  const url = URL.createObjectURL(svgBlob);
-  const img = new Image();
-  img.onload = () => {
-    const w = Number(svgEl.getAttribute("width")) || 540;
-    const h = Number(svgEl.getAttribute("height")) || 320;
-    const canvas = document.createElement("canvas");
-    canvas.width = w * 2;
-    canvas.height = h * 2;
-    const ctx = canvas.getContext("2d");
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.scale(2, 2);
-    ctx.drawImage(img, 0, 0, w, h);
-    URL.revokeObjectURL(url);
-    canvas.toBlob(blob => {
-      if (!blob) return;
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "so_do_thi_nghiem_vat_ly.png";
-      a.click();
-    }, "image/png");
-  };
-  img.src = url;
-}
+  function downloadSvgAsPng(btn) {
+    const svgEl = btn.closest(".svg-wrap")?.querySelector("svg");
+    if (!svgEl) return;
+    const xml = new XMLSerializer().serializeToString(svgEl);
+    const svgBlob = new Blob([xml], { type: "image/svg+xml;charset=utf-8" });
+    const url = URL.createObjectURL(svgBlob);
+    const img = new Image();
+    img.onload = () => {
+      const w = Number(svgEl.getAttribute("width")) || 540;
+      const h = Number(svgEl.getAttribute("height")) || 320;
+      const canvas = document.createElement("canvas");
+      canvas.width = w * 2;
+      canvas.height = h * 2;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.scale(2, 2);
+      ctx.drawImage(img, 0, 0, w, h);
+      URL.revokeObjectURL(url);
+      canvas.toBlob(blob => {
+        if (!blob) return;
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "so_do_thi_nghiem_vat_ly.png";
+        a.click();
+      }, "image/png");
+    };
+    img.src = url;
+  }
 
-function sanitizeMarkedHtml(html) {
-  const tpl = document.createElement("template");
-  tpl.innerHTML = String(html || "");
-  const forbiddenTags = new Set([
-    "script", "iframe", "object", "embed", "link", "meta", "base", "style", "form", "svg", "math"
-  ]);
-  const nodes = Array.from(tpl.content.querySelectorAll("*"));
-  nodes.forEach(el => {
-    if (!el.parentNode) return;
-    const tag = el.tagName.toLowerCase();
-    if (forbiddenTags.has(tag)) {
-      el.remove();
-      return;
-    }
-    Array.from(el.attributes).forEach(attr => {
-      const name = attr.name.toLowerCase();
-      const val = attr.value || "";
-      if (name.startsWith("on")) {
-        el.removeAttribute(attr.name);
+  function sanitizeMarkedHtml(html) {
+    const tpl = document.createElement("template");
+    tpl.innerHTML = String(html || "");
+    const forbiddenTags = new Set([
+      "script", "iframe", "object", "embed", "link", "meta", "base", "style", "form", "svg", "math"
+    ]);
+    const nodes = Array.from(tpl.content.querySelectorAll("*"));
+    nodes.forEach(el => {
+      if (!el.parentNode) return;
+      const tag = el.tagName.toLowerCase();
+      if (forbiddenTags.has(tag)) {
+        el.remove();
         return;
       }
-      if (["href", "src", "xlink:href", "action", "formaction", "poster"].includes(name)) {
-        if (isUnsafeUrl(val)) {
+      Array.from(el.attributes).forEach(attr => {
+        const name = attr.name.toLowerCase();
+        const val = attr.value || "";
+        if (name.startsWith("on")) {
           el.removeAttribute(attr.name);
           return;
         }
-      }
-      if (name === "style" && /expression\s*\(|javascript:|vbscript:|url\s*\(\s*["']?\s*(?:javascript:|data:ttext\/html)/i.test(val)) {
-        el.removeAttribute(attr.name);
+        if (["href", "src", "xlink:href", "action", "formaction", "poster"].includes(name)) {
+          if (isUnsafeUrl(val)) {
+            el.removeAttribute(attr.name);
+            return;
+          }
+        }
+        if (name === "style" && /expression\s*\(|javascript:|vbscript:|url\s*\(\s*["']?\s*(?:javascript:|data:text\/html)/i.test(val)) {
+          el.removeAttribute(attr.name);
+        }
+      });
+      if (tag === "a" && el.hasAttribute("href")) {
+        el.setAttribute("rel", "noopener noreferrer");
+        el.setAttribute("target", "_blank");
       }
     });
-    if (tag === "a" && el.hasAttribute("href")) {
-      el.setAttribute("rel", "noopener noreferrer");
-      el.setAttribute("target", "_blank");
-    }
-  });
-  return tpl.innerHTML;
-}
+    return tpl.innerHTML;
+  }
 
-function renderSafeMarkdown(text) {
-  const ggbStore = [];
-  const svgStore = [];
-  const mathStore = [];
+  function renderSafeMarkdown(text) {
+    const sgkFigStore = [];
+    const simStore = [];
+    const ggbStore = [];
+    const svgStore = [];
+    const mathStore = [];
 
-  // 1. Tách khối lệnh GeoGebra
-  let cleaned = String(text || "").replace(/\x60{3}(?:geogebra|ggb)\s*([\s\S]*?)\x60{3}/gi, (_, body) => {
-    const cmds = body.trim();
-    if (!cmds) return "";
-    const ggbId = "ggb_" + (++ggbSeq);
-    setBoundedCache(ggbScriptCache, ggbId, cmds);
-    const lineCount = parseGeoGebraLines(cmds).length;
-    const cardHtml = `
-      <div class="ggb-launch-card">
-        <div class="ggb-launch-info">
-          <strong>📐 Hình vẽ tương tác GeoGebra Geometry</strong>
-          <span>Sẵn sàng ${lineCount} lệnh dựng hình – bấm để mở, kéo thả và phóng to.</span>
-        </div>
-        <button class="btn btn-primary" onclick="openGeoGebraById('${ggbId}')">Mở trên GeoGebra</button>
-      </div>`;
-    return `\n\n@@GGB_${ggbStore.push(cardHtml) - 1}@@\n\n`;
-  });
+    // 0A. Tách thẻ trích dẫn hình ảnh crop từ SGK ([HINH_SGK: MÃ_ID])
+    let cleaned = String(text || "").replace(/\[HINH_SGK:\s*([A-Z0-9-]+)\]/gi, (_, rawId) => {
+      const figHtml = renderSgkFigureHtml(rawId);
+      if (!figHtml) return "";
+      return `\n\n@@SGKFIG_${sgkFigStore.push(figHtml) - 1}@@\n\n`;
+    });
 
-  // 2. Gỡ khung mã nếu AI lỡ bọc <svg> trong khối code markdown
-  cleaned = cleaned.replace(/\x60{3}(?:svg|xml|html)?\s*(<svg[\s\S]*?<\/svg>)\s*\x60{3}/gi, "$1");
+    // 0B. Tách khối mô phỏng tương tác tự vẽ (sim / physics-sim)
+    cleaned = cleaned.replace(/\x60{3}(?:sim|physics-sim)\s*([\s\S]*?)\x60{3}/gi, (_, body) => {
+      try {
+        const cfg = JSON.parse(body.trim());
+        const simId = "sim_" + (++simSeq);
+        setBoundedCache(simConfigCache, simId, cfg);
+        const title = escapeHtml(cfg.title || "Mô phỏng Vật lý tương tác");
+        const cardHtml = `
+          <div class="sim-card" data-sim-id="${simId}">
+            <div class="sim-head">
+              <strong>🧪 ${title}</strong>
+              <button type="button" class="chip-btn" onclick="downloadSimCanvasPng(this)">Tải ảnh (.PNG)</button>
+            </div>
+            <canvas></canvas>
+            <div class="sim-controls"></div>
+            <div class="sim-info"></div>
+          </div>`;
+        return `\n\n@@SIM_${simStore.push(cardHtml) - 1}@@\n\n`;
+      } catch (e) {
+        return "";
+      }
+    });
 
-  // 3. Tách và làm sạch triệt để toàn bộ khối <svg>...</svg> trước khi chạy Marked & KaTeX
-  cleaned = cleaned.replace(/<svg[\s\S]*?<\/svg>/gi, (svgBlock) => {
-    const safeSvg = sanitizeSvg(svgBlock);
-    if (!safeSvg) return "";
-    return `\n\n@@SVG_${svgStore.push(safeSvg) - 1}@@\n\n`;
-  });
+    // 1. Tách khối lệnh GeoGebra (chỉ khi học sinh yêu cầu riêng)
+    cleaned = cleaned.replace(/\x60{3}(?:geogebra|ggb)\s*([\s\S]*?)\x60{3}/gi, (_, body) => {
+      const cmds = body.trim();
+      if (!cmds) return "";
+      const ggbId = "ggb_" + (++ggbSeq);
+      setBoundedCache(ggbScriptCache, ggbId, cmds);
+      const lineCount = parseGeoGebraLines(cmds).length;
+      const cardHtml = `
+        <div class="ggb-launch-card">
+          <div class="ggb-launch-info">
+            <strong>📐 Hình vẽ tương tác GeoGebra Geometry</strong>
+            <span>Sẵn sàng ${lineCount} lệnh dựng hình – bấm để mở, kéo thả và phóng to.</span>
+          </div>
+          <button class="btn btn-primary" onclick="openGeoGebraById('${ggbId}')">Mở trên GeoGebra</button>
+        </div>`;
+      return `\n\n@@GGB_${ggbStore.push(cardHtml) - 1}@@\n\n`;
+    });
 
-  // 4. Bảo vệ công thức LaTeX
-  cleaned = cleaned.replace(/\$\$[\s\S]+?\$\$|\$[^\n\$]+?\$/g, m => `@@MATH_${mathStore.push(m) - 1}@@`);
+    // 2. Gỡ khung mã nếu AI lỡ bọc <svg> trong khối code markdown
+    cleaned = cleaned.replace(/\x60{3}(?:svg|xml|html)?\s*(<svg[\s\S]*?<\/svg>)\s*\x60{3}/gi, "$1");
 
-  // 5. Chuyển Markdown sang HTML và làm sạch XSS đầu ra từ Marked
-  let html = marked.parse(cleaned, { breaks: true, gfm: true });
-  html = sanitizeMarkedHtml(html);
+    // 3. Tách và làm sạch khối <svg>...</svg>
+    cleaned = cleaned.replace(/<svg[\s\S]*?<\/svg>/gi, (svgBlock) => {
+      const safeSvg = sanitizeSvg(svgBlock);
+      if (!safeSvg) return "";
+      return `\n\n@@SVG_${svgStore.push(safeSvg) - 1}@@\n\n`;
+    });
 
-  // 6. Bọc bảng trong khung cuộn ngang
-  html = html.replace(/<table[\s\S]*?<\/table>/gi, t => `<div class="table-wrap">${t}</div>`);
+    // 4. Bảo vệ công thức LaTeX
+    cleaned = cleaned.replace(/\$\$[\s\S]+?\$\$|\$[^\n\$]+?\$/g, m => `@@MATH_${mathStore.push(m) - 1}@@`);
 
-  // 7. Khôi phục công thức, hình vẽ SVG đã làm sạch và thẻ mở GeoGebra
-  html = html.replace(/@@MATH_(\d+)@@/g, (_, i) => mathStore[Number(i)]);
-  html = html.replace(/(?:<p>\s*)?@@SVG_(\d+)@@(?:\s*<\/p>)?/g, (_, i) => {
-    const svgIdx = Number(i);
-    return `
-      <div class="svg-wrap">
-        ${svgStore[svgIdx]}
-        <div style="display:flex; justify-content:flex-end; gap:6px; margin-top:8px; padding-top:6px; border-top:1px dashed var(--border);">
-          <button type="button" class="chip-btn" onclick="downloadSvgAsPng(this)">Tải ảnh sơ đồ (.PNG)</button>
-          <button type="button" class="chip-btn" onclick="downloadSvgRaw(this)">Tải file vector (.SVG)</button>
-        </div>
-      </div>`;
-  });
-  html = html.replace(/(?:<p>\s*)?@@GGB_(\d+)@@(?:\s*<\/p>)?/g, (_, i) => ggbStore[Number(i)]);
+    // 5. Chuyển Markdown sang HTML và làm sạch XSS
+    let html = marked.parse(cleaned, { breaks: true, gfm: true });
+    html = sanitizeMarkedHtml(html);
 
-  return html;
-}
+    // 6. Bọc bảng trong khung cuộn ngang
+    html = html.replace(/<table[\s\S]*?<\/table>/gi, t => `<div class="table-wrap">${t}</div>`);
+
+    // 7. Khôi phục công thức, ảnh crop SGK, mô phỏng Canvas, sơ đồ SVG và GeoGebra
+    html = html.replace(/@@MATH_(\d+)@@/g, (_, i) => mathStore[Number(i)]);
+    html = html.replace(/(?:<p>\s*)?@@SGKFIG_(\d+)@@(?:\s*<\/p>)?/g, (_, i) => sgkFigStore[Number(i)]);
+    html = html.replace(/(?:<p>\s*)?@@SIM_(\d+)@@(?:\s*<\/p>)?/g, (_, i) => simStore[Number(i)]);
+    html = html.replace(/(?:<p>\s*)?@@SVG_(\d+)@@(?:\s*<\/p>)?/g, (_, i) => {
+      const svgIdx = Number(i);
+      return `
+        <div class="svg-wrap">
+          ${svgStore[svgIdx]}
+          <div style="display:flex; justify-content:flex-end; gap:6px; margin-top:8px; padding-top:6px; border-top:1px dashed var(--border);">
+            <button type="button" class="chip-btn" onclick="downloadSvgAsPng(this)">Tải ảnh sơ đồ (.PNG)</button>
+            <button type="button" class="chip-btn" onclick="downloadSvgRaw(this)">Tải file vector (.SVG)</button>
+          </div>
+        </div>`;
+    });
+    html = html.replace(/(?:<p>\s*)?@@GGB_(\d+)@@(?:\s*<\/p>)?/g, (_, i) => ggbStore[Number(i)]);
+
+    return html;
+  }
 
   function renderStreamingPreview(rawPartial) {
     const cleanPreview = String(rawPartial || "")
@@ -2440,14 +3002,18 @@ function renderSafeMarkdown(text) {
 
   function buildSystemPrompt(retrievedChunks, options = {}) {
     const { hintLevel = 0, repeatedWeakness = null } = options;
-    const contextText = retrievedChunks.map((item, i) =>
-      `[${i + 1}] (${item.doc.id} | Lớp ${item.doc.grade} - ${item.doc.chapter} | Cosine=${item.score.toFixed(3)}):
+    const contextText = retrievedChunks.map((item, i) => {
+      const figs = SGK_IMAGE_DATASET[item.doc.id];
+      const figLine = Array.isArray(figs) && figs.length
+        ? `\n  - HÌNH ẢNH CROP TỪ SGK TRONG BỘ DỮ LIỆU: [HINH_SGK: ${item.doc.id}] — ${figs.map(f => `${f.caption} (${f.desc})`).join("; ")}`
+        : "";
+      return `[${i + 1}] (${item.doc.id} | Lớp ${item.doc.grade} - ${item.doc.chapter} | Cosine = ${item.score.toFixed(3)}):
   - Tiêu đề: ${item.doc.title}
   - Lý thuyết: ${item.doc.theory}
   - Công thức chuẩn: ${item.doc.formula}
   - Điều kiện áp dụng: ${item.doc.conditions}
-  - Lỗi học sinh thường gặp: ${item.doc.common_errors}`
-    ).join("\n\n");
+  - Lỗi học sinh thường gặp: ${item.doc.common_errors}${figLine}`;
+    }).join("\n\n");
 
     const prof = getActiveProfile();
     const weakTopics = (prof.savedIds || [])
@@ -2510,20 +3076,23 @@ function renderSafeMarkdown(text) {
   - Trong phần văn bản và bảng Markdown, dùng LaTeX ($...$ hoặc $$...$$) cho công thức.
   - Khi lập bảng so sánh, dùng bảng Markdown chuẩn (có dòng phân cách |---|---|).
 
-  QUY TẮC THIẾT KẾ BỘ THÍ NGHIỆM & VẼ HÌNH MINH HỌA (CHUẨN SGK CÁNH DIỀU):
-1. KHI HỌC SINH YÊU CẦU THIẾT KẾ THÍ NGHIỆM HOẶC VẼ SƠ ĐỒ BỐ TRÍ DỤNG CỤ:
-   - Trình bày đủ 4 mục gọn gàng: (1) Mục đích & Cơ sở lý thuyết, (2) Bảng dụng cụ thí nghiệm, (3) Hình vẽ bố trí thí nghiệm trực quan (SVG), (4) Các bước tiến hành & Lưu ý giảm sai số.
-   - BẮT BUỘC dùng thẻ <svg viewBox="0 0 540 320" width="540" height="320" xmlns="http://www.w3.org/2000/svg">...</svg> (xuất trực tiếp, KHÔNG bọc trong khối mã markdown).
-   - Khai báo sẵn <defs> ở đầu thẻ <svg> gồm:
-     + Mũi tên vectơ lực/tia sáng: <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/></marker>
-     + Mũi tên trục/kích thước: <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/></marker>
-     + Nền tường/giá đỡ gạch chéo: <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.5"/></pattern>
-   - Quy chuẩn màu sắc & nét vẽ: Giá đỡ/khung thí nghiệm tô #475569; vật nặng/lò xo/chất lỏng tô màu phân biệt (#dbeafe, #fef3c7, #e2e8f0); vectơ lực dùng stroke="#dc2626" hoặc "#2563eb" kèm marker-end="url(#arr)"; đường gióng/pháp tuyến/quỹ đạo dùng stroke-dasharray="5,4"; nhãn chú thích rõ ràng bằng <text font-family="Arial, sans-serif" font-size="13" fill="#0f172a"> (không dùng LaTeX hay thẻ <style> bên trong SVG).
+  QUY TẮC BẮT BUỘC THAM KHẢO HÌNH ẢNH CROP TỪ SGK & MÔ PHỎNG TƯƠNG TÁC (CHỐNG BỊA HÌNH):
+  1. ƯU TIÊN SỐ 1 — BẮT BUỘC THAM KHẢO ẢNH CROP GỐC TỪ BỘ DỮ LIỆU SGK CÁNH DIỀU:
+     - Nếu trong phần NGỮ CẢNH TRUY XUẤT bên dưới có dòng "HÌNH ẢNH CROP TỪ SGK TRONG BỘ DỮ LIỆU: [HINH_SGK: <MÃ>]", BẮT BUỘC phải chèn đúng thẻ [HINH_SGK: <MÃ>] vào câu trả lời (đặc biệt khi giải thích hiện tượng, đọc đồ thị, sơ đồ mạch điện hoặc thiết kế bố trí thí nghiệm).
+     - Giải thích trực tiếp dựa trên các dụng cụ, ký hiệu và chi tiết có trên bức ảnh crop SGK đó.
 
-2. KHI CẦN DỰNG HÌNH TƯƠNG TÁC GEOGEBRA (xuất khối mã markdown ngôn ngữ geogebra, mở đầu bằng 3 dấu nháy ngược kèm chữ geogebra và kết thúc bằng 3 dấu nháy ngược):
-   - Chỉ dùng cho hình học vectơ, mặt phẳng nghiêng, quỹ đạo ném, tia sáng thấu kính.
-   - CHỈ dùng các lệnh cơ bản: A = (x, y), Segment(A, B), Line(A, B), Ray(A, B), Circle(O, r), Polygon(A, B, C), Vector(O, (dx, dy)), SetColor(obj, r, g, b), SetCaption(obj, "nhan"), ShowLabel(obj, true), SetLineThickness(obj, 5), SetLineStyle(obj, 1).
-   - TUYỆT ĐỐI CẤM dùng Point(A) với A là điểm, CẤM Rename(), CẤM chú thích // hay # trong khối lệnh.
+  2. ƯU TIÊN SỐ 2 — MÔ PHỎNG TƯƠNG TÁC TÍNH TOÁN CHÍNH XÁC (CHỈ CHO 5 CHỦ ĐỀ CƠ - QUANG):
+     - Khi học sinh hỏi hoặc yêu cầu mô phỏng/phân tích trực quan 1 trong 5 chủ đề sau, hãy xuất 1 khối mã markdown mở đầu bằng 3 dấu nháy ngược kèm chữ sim và kết thúc bằng 3 dấu nháy ngược, bên trong là JSON hợp lệ (KHÔNG viết comment trong JSON):
+       + Mặt phẳng nghiêng: {"type":"incline","title":"Phân tích lực trên mặt phẳng nghiêng","angle":30,"mass":2,"mu":0.2,"showComponents":true}
+       + Ném ngang/xiên: {"type":"projectile","title":"Mô phỏng chuyển động ném ngang","v0":15,"h":20,"angle":0}
+       + Dao động điều hòa: {"type":"harmonic","title":"Dao động điều hòa con lắc lò xo","A":6,"omega":2.5}
+       + Thấu kính mỏng: {"type":"lens","title":"Dựng ảnh qua thấu kính hội tụ","f":12,"d":20}
+       + Hợp lực đồng quy: {"type":"vectors","title":"Tổng hợp hai lực đồng quy","forces":[{"label":"F1","mag":40,"angle":0},{"label":"F2","mag":30,"angle":60}]}
+     - Thay đổi các số liệu trong JSON khớp với đề bài học sinh đưa ra.
+
+  3. NGHIÊM CẤM TỰ BỊA HÌNH VẼ KHI CHƯA CÓ TRONG KHO SGK:
+     - TUYỆT ĐỐI KHÔNG tự ý sinh mã <svg>...</svg> hoặc mã GeoGebra để vẽ dụng cụ thí nghiệm khi chưa có ảnh crop SGK (trừ khi học sinh chỉ định rõ chữ "GeoGebra"), tránh bịa hình sai bản chất Vật lý.
+     - Nếu bài học chưa có thẻ [HINH_SGK: ...] trong ngữ cảnh, hãy trình bày chuẩn xác bằng 4 mục văn bản: (1) Mục đích & Cơ sở lý thuyết, (2) Bảng dụng cụ & cách bố trí từng bước theo đúng SGK Cánh Diều (ghi rõ tên bài/chương để đối chiếu hình trong sách), (3) Quy trình tiến hành, (4) Lưu ý giảm sai số.
 
   Ở dòng cuối cùng, luôn ghi nhãn phân loại phục vụ Khai phá dữ liệu:
   [LOAI_LOI: <chọn 1 nhãn: Không có lỗi / Hỏi lý thuyết | Quên đổi đơn vị | Nhầm dấu vectơ / Quy ước dấu | Sai điều kiện áp dụng công thức | Nhầm công thức | Hổng khái niệm bản chất>]
@@ -2784,7 +3353,6 @@ function renderSafeMarkdown(text) {
 
         if (isAuthError(lastResult)) break;
 
-        // Dự phòng an toàn về generateContent thường nếu streaming gặp lỗi mạng/CORS/định dạng
         if (!lastResult.ok && shouldFallback(lastResult)) {
           lastResult = await tryCall(modelName, true);
           if (!lastResult.ok && lastResult.status === 400 && /thinking/i.test(lastResult.data?.error?.message || "")) {
@@ -2850,8 +3418,8 @@ function renderSafeMarkdown(text) {
   }
 
   /* =========================================================================
-  8. HIỂN THỊ & GỬI TIN NHẮN (CUỘN THÔNG MINH, STREAMING, GỢI Ý 3 NẤC)
-    ========================================================================= */
+     8. HIỂN THỊ & GỬI TIN NHẮN (CUỘN THÔNG MINH, STREAMING, GỢI Ý 3 NẤC)
+     ========================================================================= */
   function isNearBottom(box, threshold = 120) {
     if (!box) return true;
     return (box.scrollHeight - box.scrollTop - box.clientHeight) <= threshold;
@@ -2874,15 +3442,15 @@ function renderSafeMarkdown(text) {
               <span>Phân biệt quãng đường và độ dịch chuyển bằng ví dụ thực tế</span>
             </div>
           </button>
-          <button class="prompt-card" onclick="selectMode('explain'); quickSend('Vẽ sơ đồ phân tích các lực tác dụng lên vật trên mặt phẳng nghiêng bằng GeoGebra')">
+          <button class="prompt-card" onclick="selectMode('explain'); quickSend('Mô phỏng trực quan và phân tích các lực tác dụng lên vật 2kg trên mặt phẳng nghiêng góc 30 độ, hệ số ma sát 0,2')">
             <div class="prompt-card-icon" aria-hidden="true">📐</div>
             <div class="prompt-card-body">
-              <strong>Vẽ sơ đồ tương tác GeoGebra</strong>
-              <span>Phân tích các lực tác dụng lên vật trên mặt phẳng nghiêng</span>
+              <strong>Mô phỏng lực mặt phẳng nghiêng</strong>
+              <span>Tự vẽ hình tương tác: đổi góc α, ma sát μ &amp; bấm thả vật ngay trong chat</span>
             </div>
           </button>
           <button class="prompt-card" onclick="selectMode('feynman'); quickSend('Bắt đầu chế độ giảng lại cho AI: Hãy đóng vai bạn cùng lớp và hỏi mình 1 hiện tượng Vật lý để mình giải thích nhé!')">
-            <div class="prompt-card-icon" aria-hidden="true">🧑‍🏫</div>
+            <div class="prompt-card-icon" aria-hidden="true">🗣️</div>
             <div class="prompt-card-body">
               <strong>Đảo vai giảng lại cho AI</strong>
               <span>Luyện kỹ thuật Feynman: tự giải thích hiện tượng &amp; nhận chấm 3 ý</span>
@@ -2895,20 +3463,20 @@ function renderSafeMarkdown(text) {
               <span>Sửa lỗi bài mẫu kèm 3 nút gợi ý theo nấc — hoặc dán bài của bạn</span>
             </div>
           </button>
-          <button class="prompt-card" onclick="selectMode('explain'); quickSend('Thiết kế bộ thí nghiệm kiểm chứng định luật II Newton theo SGK Vật lý Cánh Diều kèm sơ đồ bố trí dụng cụ chi tiết')">
-        <div class="prompt-card-icon" aria-hidden="true">🧪</div>
-        <div class="prompt-card-body">
-          <strong>Thiết kế bộ thí nghiệm</strong>
-          <span>Lập danh mục dụng cụ, quy trình đo &amp; vẽ sơ đồ bố trí SVG trực quan</span>
-        </div>
-      </button>
-      <button class="prompt-card" onclick="selectMode('quiz'); quickSend('Ra 1 câu hỏi trắc nghiệm Vật lý Cánh Diều có kèm tình huống thực tế để em luyện tập')">
-        <div class="prompt-card-icon" aria-hidden="true">📝</div>
-        <div class="prompt-card-body">
-          <strong>Luyện trắc nghiệm A/B/C/D</strong>
-          <span>Thử sức câu hỏi bám sát chương trình kèm giải thích chi tiết</span>
-        </div>
-      </button>
+          <button class="prompt-card" onclick="selectMode('explain'); quickSend('Thiết kế bộ thí nghiệm kiểm chứng định luật II Newton dựa trên hình ảnh SGK Vật lý 10 Cánh Diều')">
+            <div class="prompt-card-icon" aria-hidden="true">🧪</div>
+            <div class="prompt-card-body">
+              <strong>Thí nghiệm chuẩn SGK Cánh Diều</strong>
+              <span>Trích xuất hình ảnh gốc SGK kèm danh mục dụng cụ &amp; quy trình đo</span>
+            </div>
+          </button>
+          <button class="prompt-card" onclick="selectMode('quiz'); quickSend('Ra 1 câu hỏi trắc nghiệm Vật lý Cánh Diều có kèm tình huống thực tế để em luyện tập')">
+            <div class="prompt-card-icon" aria-hidden="true">📝</div>
+            <div class="prompt-card-body">
+              <strong>Luyện trắc nghiệm A/B/C/D</strong>
+              <span>Thử sức câu hỏi bám sát chương trình kèm giải thích chi tiết</span>
+            </div>
+          </button>
         </div>
         <button class="welcome-guide-btn" onclick="openModal('guideModal')">📘 Cách học Vật lý hiệu quả với Gia sư AI</button>
       </div>`;
@@ -2999,6 +3567,7 @@ function renderSafeMarkdown(text) {
 
     box.appendChild(wrap);
     typesetMath(wrap);
+    initPhysicsSims(wrap);
     if (options?.autoScroll !== false) {
       box.scrollTop = box.scrollHeight;
     } else {
@@ -3113,11 +3682,25 @@ function renderSafeMarkdown(text) {
       const repeatedWeakness = detectRepeatedFoundationalWeakness();
       const prereqTriggered = !!(repeatedWeakness && (state.mode === "explain" || state.mode === "diagnostic") && currentHintLevel < 3);
       const systemPrompt = buildSystemPrompt(retrieved, { hintLevel: currentHintLevel, repeatedWeakness });
-      loadingEl = appendMessage("bot", `<span style="color:var(--muted);">⏳ Gia sư đang phân tích kiến thức SGK để trả lời bạn...</span>`);
+      loadingEl = appendMessage("bot", `<span style="color:var(--muted);">⏳ Gia sư đang phân tích kiến thức &amp; hình ảnh SGK để trả lời bạn...</span>`);
 
       const userParts = [];
       if (text) userParts.push({ text });
       if (currentImg) userParts.push({ inline_data: { mime_type: currentImg.mimeType, data: currentImg.base64 } });
+
+      // Tự động nạp ảnh crop gốc từ SGK (nếu bài học Top-1 có trong SGK_IMAGE_DATASET) để AI quan sát trực tiếp
+      const topDocId = retrieved[0]?.doc.id;
+      const topSgkFigs = topDocId ? SGK_IMAGE_DATASET[topDocId] : null;
+      if (Array.isArray(topSgkFigs) && topSgkFigs.length) {
+        const inlineSgk = await loadSgkImageAsInlineData(topSgkFigs[0].src);
+        if (inlineSgk) {
+          userParts.push({
+            text: `[Hình ảnh crop gốc từ SGK Cánh Diều thuộc mã ${topDocId} – "${topSgkFigs[0].caption}": Hãy quan sát kỹ hình ảnh này để giải thích bám sát từng ký hiệu, dụng cụ cho học sinh và chèn thẻ [HINH_SGK: ${topDocId}] trong câu trả lời.]`
+          });
+          userParts.push({ inline_data: { mime_type: inlineSgk.mimeType, data: inlineSgk.data } });
+        }
+      }
+
       const contents = [...conv.apiHistory.slice(-6), { role: "user", parts: userParts }];
 
       const data = await callGeminiWithAutoFallback(
@@ -3188,6 +3771,7 @@ function renderSafeMarkdown(text) {
         doc: { id: r.doc.id, grade: r.doc.grade, chapter: r.doc.chapter, title: r.doc.title },
         score: r.score
       }));
+
       conv.messages.push({ role: "bot", rawReply, retrieved: compactRetrieved, logIndex, errorType: detectedError, hasMcq, hasHints });
       conv.apiHistory.push({ role: "user", parts: [{ text: text || "[Ảnh bài tập]" }] });
       conv.apiHistory.push({ role: "model", parts: [{ text: rawReply }] });
@@ -3219,8 +3803,8 @@ function renderSafeMarkdown(text) {
   }
 
   /* =========================================================================
-  9. HỒ SƠ, NÉN ẢNH TỰ ĐỘNG & CÔNG CỤ KHAI PHÁ DỮ LIỆU
-    ========================================================================= */
+     9. HỒ SƠ, NÉN ẢNH TỰ ĐỘNG & CÔNG CỤ KHAI PHÁ DỮ LIỆU
+     ========================================================================= */
   function renderProfileModalFields() {
     document.getElementById("cfgKey").value = state.apiKey;
     const fb = document.getElementById("keyClearFeedback");
@@ -3559,5 +4143,5 @@ function renderSafeMarkdown(text) {
   maybeShowFirstTimeGuide();
   window.addEventListener("load", () => typesetMath(document.body));
   </script>
-  </body>
-  </html>
+</body>
+</html>
