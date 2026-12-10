@@ -827,6 +827,15 @@ body.dark .brand-mark {
                 <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
                 <span>Đính kèm từ máy</span>
               </button>
+              <button type="button" id="micBtn" class="composer-tool-btn" onclick="toggleVoiceInput()" title="Nhập câu hỏi bằng giọng nói (Tiếng Việt)">
+  <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+    <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+    <line x1="12" y1="19" x2="12" y2="23"/>
+    <line x1="8" y1="23" x2="16" y2="23"/>
+  </svg>
+  <span id="micBtnLabel">Nói</span>
+</button>
               <button type="button" class="composer-tool-btn" onclick="openGoogleDrivePicker()" title="Chọn file trực tiếp từ Google Drive">
                 <svg class="ic ic-sm" viewBox="0 0 87.3 78" style="stroke:none;" aria-hidden="true">
                   <path d="M6.6 66.85l3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8H0c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/>
@@ -1069,7 +1078,7 @@ body.dark .brand-mark {
         </div>
       </div>
       <div class="modal-footer">
-        <span style="font-size:12px; color:var(--muted);">Luôn mở lại được ở nút <strong>•••</strong> góc trên bên phải.</span>
+        <span style="font-size:12px; color:var(--muted);">Luôn mở lại được ở nút Hướng dẫn ở góc trên bên phải.</span>
         <button type="button" class="btn btn-primary" onclick="dismissGuideModal()">Đã hiểu, bắt đầu học</button>
       </div>
     </div>
@@ -1215,6 +1224,68 @@ body.dark .brand-mark {
       </div>
     </div>
   </div>
+
+<!-- MODAL BỘ CÔNG CỤ ADMIN -->
+<div id="adminToolkitModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="adminToolkitTitle" onclick="if(event.target===this) closeModal('adminToolkitModal')">
+  <div class="modal" style="max-width:620px;">
+    <div class="modal-header">
+      <strong id="adminToolkitTitle">Bộ công cụ Admin &amp; Kiểm thử Demo</strong>
+      <button type="button" class="icon-btn icon-btn-ghost" onclick="closeModal('adminToolkitModal')" aria-label="Đóng bộ công cụ Admin">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="modal-body" style="gap:12px;">
+      <div class="tool-guide-grid">
+        <div class="tool-guide-item">
+          <strong>1. Kiểm tra kết nối &amp; Model</strong>
+          <p>Kiểm tra nhanh API Key và model hiện tại có phản hồi tốt không trước khi demo.</p>
+          <button type="button" class="btn" onclick="runAdminApiHealthCheck()">Kiểm tra API ngay</button>
+        </div>
+
+        <div class="tool-guide-item">
+          <strong>2. Nạp nhanh kịch bản Demo</strong>
+          <p>Chuyển nhanh sang Lớp 10 + chế độ Chấm lỗi 3 bước và điền sẵn bài tập mẫu.</p>
+          <button type="button" class="btn btn-primary" onclick="runQuickDemoPreset()">Nạp kịch bản Demo</button>
+        </div>
+
+        <div class="tool-guide-item">
+          <strong>3. Link tự nạp API Key</strong>
+          <p>Tạo liên kết gắn sẵn API Key để gửi nhanh cho giảng viên hoặc thành viên nhóm.</p>
+          <button type="button" class="btn" onclick="copyAutoKeyShareLink()">Tạo link tự nạp Key</button>
+        </div>
+
+        <div class="tool-guide-item">
+          <strong>4. Cấu hình Key &amp; Google Drive</strong>
+          <p>Mở phần thiết lập Gemini API Key, OAuth Client ID và hồ sơ thử nghiệm.</p>
+          <button type="button" class="btn" onclick="closeModal('adminToolkitModal'); openModal('settingsModal');">Mở Cài đặt hệ thống</button>
+        </div>
+
+        <div class="tool-guide-item">
+          <strong>5. Xuất dữ liệu &amp; Nhật ký</strong>
+          <p>Tải nhanh file CSV nhật ký tương tác/lỗi sai hoặc JSON kho tri thức về máy.</p>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="chip-btn" onclick="exportLogsCSV()">Xuất CSV Log</button>
+            <button type="button" class="chip-btn" onclick="exportDatasetJSON()">Xuất JSON</button>
+          </div>
+        </div>
+
+        <div class="tool-guide-item">
+          <strong>6. Test luồng Học sinh mới</strong>
+          <p>Mở lại màn hình chào 3 bước hoặc thoát quyền Admin để kiểm tra giao diện người dùng.</p>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="chip-btn" onclick="closeModal('adminToolkitModal'); openOnboardingModal(1);">Mở 3 bước chào</button>
+            <button type="button" class="chip-btn" style="color:var(--err-text);" onclick="closeModal('adminToolkitModal'); toggleAdminMode(false);">Thoát Admin</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="adminToolkitStatusBox" class="sub-panel" style="font-size:12.5px; color:var(--muted);">
+        Trạng thái: Sẵn sàng thao tác cho Admin.
+      </div>
+    </div>
+  </div>
+</div>
 
   <script>
     const KNOWLEDGE_BASE = [
@@ -4796,6 +4867,119 @@ async function loadExternalMmkgDataset() {
         inp.focus();
       }
     }
+
+/* NHẬN DIỆN GIỌNG NÓI TIẾNG VIỆT (MICRO) */
+let speechRec = null;
+let isRecordingVoice = false;
+
+function toggleVoiceInput() {
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRecognition) {
+    showToast("Trình duyệt này chưa hỗ trợ nhận diện giọng nói. Hãy dùng Chrome hoặc Edge.");
+    return;
+  }
+
+  const btn = document.getElementById("micBtn");
+  const label = document.getElementById("micBtnLabel");
+  const input = document.getElementById("chatInput");
+
+  if (isRecordingVoice && speechRec) {
+    speechRec.stop();
+    return;
+  }
+
+  speechRec = new SpeechRecognition();
+  speechRec.lang = "vi-VN";
+  speechRec.interimResults = true;
+  speechRec.continuous = false;
+
+  const baseText = input ? input.value.trim() : "";
+
+  speechRec.onstart = () => {
+    isRecordingVoice = true;
+    btn?.classList.add("active");
+    if (label) label.textContent = "Đang nghe...";
+    showToast("Đang nghe giọng nói tiếng Việt — bấm lại nút để dừng.");
+  };
+
+  speechRec.onresult = (event) => {
+    let transcript = "";
+    for (let i = 0; i < event.results.length; i++) {
+      transcript += event.results[i][0].transcript;
+    }
+    if (input) {
+      input.value = (baseText ? baseText + " " : "") + transcript.trim();
+      autoResizeTextarea(input);
+    }
+  };
+
+  speechRec.onerror = (err) => {
+    showToast("Không nhận được giọng nói: " + (err.error || "hãy kiểm tra quyền Micro"));
+  };
+
+  speechRec.onend = () => {
+    isRecordingVoice = false;
+    btn?.classList.remove("active");
+    if (label) label.textContent = "Nói";
+    input?.focus();
+  };
+
+  speechRec.start();
+}
+
+/* BỘ CÔNG CỤ ADMIN & KIỂM THỬ DEMO */
+function openAdminToolkitModal() {
+  closeAllPopovers();
+  const box = document.getElementById("adminToolkitStatusBox");
+  if (box) {
+    const hasKey = !!(state?.apiKey && state.apiKey.trim());
+    box.innerHTML = `Model hiện tại: <strong class="mono">${escapeHtml(state?.model || "gemini-2.5-flash")}</strong> · API Key: <strong>${hasKey ? "Đã cấu hình" : "Chưa nhập"}</strong> · Số log đã ghi: <strong>${Array.isArray(dmLogs) ? dmLogs.length : 0}</strong>.`;
+  }
+  openModal("adminToolkitModal");
+}
+
+function runQuickDemoPreset() {
+  if (typeof selectGrade === "function") selectGrade("10");
+  if (typeof selectMode === "function") selectMode("diagnostic");
+  if (typeof switchMainView === "function") switchMainView("chat");
+  const inp = document.getElementById("chatInput");
+  if (inp) {
+    inp.value = "Kiểm tra giúp tôi bài làm này: Một ô tô đang chạy với vận tốc 54 km/h thì hãm phanh chuyển động thẳng chậm dần đều và dừng lại sau 10 s. Tôi tính gia tốc a = 54 / 10 = 5,4 m/s² có đúng không?";
+    if (typeof autoResizeTextarea === "function") autoResizeTextarea(inp);
+    inp.focus();
+  }
+  closeModal("adminToolkitModal");
+  showToast("Đã nạp kịch bản Demo (Lớp 10 · Chấm lỗi 3 bước).");
+}
+
+async function runAdminApiHealthCheck() {
+  const box = document.getElementById("adminToolkitStatusBox");
+  const key = (state?.apiKey || "").trim();
+  if (!key) {
+    if (box) box.innerHTML = `<span style="color:var(--err-text);">Chưa có Gemini API Key. Hãy mở Cài đặt hệ thống để dán Key.</span>`;
+    return;
+  }
+  if (box) box.innerHTML = `Đang kiểm tra kết nối tới model <strong class="mono">${escapeHtml(state.model || "gemini-2.5-flash")}</strong>...`;
+  try {
+    const modelName = state.model || "gemini-2.5-flash";
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(key)}`;
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        contents: [{ role: "user", parts: [{ text: "Trả lời đúng 1 từ: OK" }] }],
+        generationConfig: { maxOutputTokens: 16, temperature: 0 }
+      })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(data?.error?.message || `HTTP ${res.status}`);
+    }
+    if (box) box.innerHTML = `<span style="color:var(--ok-text);">Kết nối thành công với <strong>${escapeHtml(modelName)}</strong>! Hệ thống sẵn sàng demo.</span>`;
+  } catch (err) {
+    if (box) box.innerHTML = `<span style="color:var(--err-text);">Lỗi kết nối API: ${escapeHtml(err.message)}</span>`;
+  }
+}
 
     /* KHỞI CHẠY ỨNG DỤNG */
     applyTheme(state.theme);
