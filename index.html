@@ -602,38 +602,23 @@
       </div>
 
       <div class="topbar-right">
-        <button type="button" id="adminExitBadge" class="btn admin-badge-btn admin-only" onclick="toggleAdminMode(false)" title="Thoát chế độ Quản trị">
-          Admin (Thoát)
-        </button>
-
-        <div class="pop-anchor">
-          <button type="button" id="moreToolsBtn" class="icon-btn" onclick="toggleDropdown('morePopover', this)" aria-expanded="false" aria-haspopup="true" aria-label="Mở menu tiện ích" title="Tiện ích">
-            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="5" cy="12" r="1.75" fill="currentColor" stroke="none"/>
-              <circle cx="12" cy="12" r="1.75" fill="currentColor" stroke="none"/>
-              <circle cx="19" cy="12" r="1.75" fill="currentColor" stroke="none"/>
-            </svg>
-          </button>
-
-          <div id="morePopover" class="popover more-popover" role="menu" aria-label="Tiện ích học tập">
-            <button type="button" class="more-menu-item" role="menuitem" onclick="closeAllPopovers(); openOnboardingModal(3);">
-              <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3z"/></svg>
-              <span>Prompt mẫu theo lớp</span>
-            </button>
-            <button type="button" class="more-menu-item" role="menuitem" onclick="closeAllPopovers(); openModal('guideModal');">
-              <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-              <span>Hướng dẫn học tập</span>
-            </button>
-            <div class="more-menu-divider" role="separator"></div>
-            <button type="button" class="more-menu-item" role="menuitem" onclick="toggleTheme();">
-              <svg id="themeIconSvg" class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-              </svg>
-              <span id="themeMenuLabel">Chế độ tối</span>
-            </button>
-          </div>
-        </div>
-      </div>
+  <button type="button" class="btn" onclick="openOnboardingModal(3)" title="Xem gợi ý câu hỏi mẫu theo lớp">
+    <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3z"/></svg>
+    <span class="hide-sm">Prompt mẫu</span>
+  </button>
+  <button type="button" class="btn" onclick="openModal('guideModal')" title="Hướng dẫn sử dụng PhiTutor">
+    <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    <span class="hide-sm">Hướng dẫn</span>
+  </button>
+  <button type="button" id="adminExitBadge" class="btn admin-badge-btn admin-only" onclick="toggleAdminMode(false)" title="Thoát chế độ Quản trị">
+    Admin (Thoát)
+  </button>
+  <button type="button" class="icon-btn" onclick="toggleTheme()" title="Đổi chế độ Sáng / Tối" aria-label="Đổi chế độ Sáng / Tối">
+    <svg id="themeIconSvg" class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+    </svg>
+  </button>
+</div>
     </header>
 
     <!-- VIEW 1: HỘI THOẠI -->
@@ -1499,7 +1484,7 @@
         qNorm += w * w;
       });
       qNorm = Math.sqrt(qNorm) || 1;
-      const scored = KNOWLEDGE_BASE.map((doc, idx) => {
+      const scored = AI_RAG_BASE.map((doc, idx) => {
         const { vec, norm } = TFIDF_INDEX.vectors[idx];
         let dot = 0;
         Object.keys(qVec).forEach(t => { if (vec[t]) dot += qVec[t] * vec[t]; });
@@ -3891,72 +3876,60 @@ ${contextText}`;
     }
 
     /* NẠP DỮ LIỆU THẬT TỪ mmkg_dataset.json */
-    let MMKG_UNANSWERABLE = [];
-    async function loadExternalMmkgDataset() {
-      try {
-        const res = await fetch("mmkg_dataset.json");
-        if (!res.ok) return;
-        const payload = await res.json();
-        const nodes = Array.isArray(payload) ? payload : (payload.nodes || []);
-        if (!nodes.length) return;
-        KNOWLEDGE_BASE.length = 0;
-        nodes.forEach(n => {
-          KNOWLEDGE_BASE.push(n);
-          if (Array.isArray(n.related_images) && n.related_images.length) {
-            SGK_IMAGE_DATASET[n.id] = n.related_images;
-          }
-        });
-        if (Array.isArray(payload.eval_samples) && payload.eval_samples.length) {
-          BENCHMARK_QUERIES.length = 0;
-          payload.eval_samples.forEach((s, idx) => {
-    BENCHMARK_QUERIES.push({ query: s.question, expectedId: s.expected_id });
-    const evalId = s.expected_id || ("EVAL_" + idx);
-    const matchedNode = KNOWLEDGE_BASE.find(n => n.id === evalId);
-    const extraText = matchedNode ? `\n\nTham chiếu chuẩn:\n${matchedNode.theory}` : "";
-    KNOWLEDGE_BASE.push({
-      id: evalId + "_Q" + idx,
-      grade: matchedNode?.grade || "7",
-      chapter: matchedNode?.chapter || "Ngân hàng câu hỏi đánh giá",
-      type: "Câu hỏi đánh giá",
-      title: s.question,
-      theory: `Câu hỏi: ${s.question}\nĐáp án tham chiếu: ${s.answer || s.expected_answer || ""}${extraText}`,
-      formula: matchedNode?.formula || "",
-      insertText: "",
-      conditions: matchedNode?.conditions || "Nguồn: Bộ câu hỏi đánh giá mmkg_dataset.json.",
-      common_errors: matchedNode?.common_errors || "",
-      concepts: matchedNode?.concepts || ["Vật lý"],
-      related_images: matchedNode?.related_images || []
+let AI_RAG_BASE = KNOWLEDGE_BASE.slice();
+let MMKG_UNANSWERABLE = [];
+
+async function loadExternalMmkgDataset() {
+  try {
+    const res = await fetch("mmkg_dataset.json");
+    if (!res.ok) return;
+    const payload = await res.json();
+    const nodes = Array.isArray(payload) ? payload : (payload.nodes || []);
+    if (!nodes.length) return;
+
+    AI_RAG_BASE = [];
+    nodes.forEach(n => {
+      AI_RAG_BASE.push(n);
+      if (Array.isArray(n.related_images) && n.related_images.length) {
+        SGK_IMAGE_DATASET[n.id] = n.related_images;
+      }
     });
-  });
-        }
-        if (Array.isArray(payload.unanswerable_samples)) {
-          MMKG_UNANSWERABLE = payload.unanswerable_samples;
-        }
-        const docsTokens = KNOWLEDGE_BASE.map(doc =>
-          normalizeAndTokenize(`${doc.title} ${doc.title} ${doc.chapter} lớp ${doc.grade} ${doc.theory} ${doc.conditions} ${(doc.concepts || []).join(" ")}`)
-        );
-        const df = {};
-        docsTokens.forEach(tokens => new Set(tokens).forEach(t => { df[t] = (df[t] || 0) + 1; }));
-        const N = KNOWLEDGE_BASE.length;
-        Object.keys(TFIDF_INDEX.idf).forEach(k => delete TFIDF_INDEX.idf[k]);
-        Object.keys(df).forEach(t => { TFIDF_INDEX.idf[t] = Math.log((N + 1) / (df[t] + 1)) + 1; });
-        TFIDF_INDEX.vectors = docsTokens.map(tokens => {
-          const tf = {};
-          tokens.forEach(t => { tf[t] = (tf[t] || 0) + 1; });
-          const vec = {};
-          let norm = 0;
-          Object.keys(tf).forEach(t => {
-            const w = (tf[t] / Math.max(tokens.length, 1)) * (TFIDF_INDEX.idf[t] || 1);
-            vec[t] = w;
-            norm += w * w;
-          });
-          return { vec, norm: Math.sqrt(norm) || 1 };
-        });
-        syncUIState();
-        showToast(`Đã nạp ${KNOWLEDGE_BASE.length} đơn vị kiến thức Vật lý.`);
-      } catch (e) {}
+
+    if (Array.isArray(payload.eval_samples) && payload.eval_samples.length) {
+      BENCHMARK_QUERIES.length = 0;
+      payload.eval_samples.forEach(s => {
+        BENCHMARK_QUERIES.push({ query: s.question, expectedId: s.expected_id });
+      });
     }
 
+    if (Array.isArray(payload.unanswerable_samples)) {
+      MMKG_UNANSWERABLE = payload.unanswerable_samples;
+    }
+
+    const docsTokens = AI_RAG_BASE.map(doc =>
+      normalizeAndTokenize(`${doc.title} ${doc.title} ${doc.chapter} lớp ${doc.grade} ${doc.theory} ${doc.conditions} ${(doc.concepts || []).join(" ")}`)
+    );
+    const df = {};
+    docsTokens.forEach(tokens => new Set(tokens).forEach(t => { df[t] = (df[t] || 0) + 1; }));
+    const N = AI_RAG_BASE.length;
+    Object.keys(TFIDF_INDEX.idf).forEach(k => delete TFIDF_INDEX.idf[k]);
+    Object.keys(df).forEach(t => { TFIDF_INDEX.idf[t] = Math.log((N + 1) / (df[t] + 1)) + 1; });
+    TFIDF_INDEX.vectors = docsTokens.map(tokens => {
+      const tf = {};
+      tokens.forEach(t => { tf[t] = (tf[t] || 0) + 1; });
+      const vec = {};
+      let norm = 0;
+      Object.keys(tf).forEach(t => {
+        const w = (tf[t] / Math.max(tokens.length, 1)) * (TFIDF_INDEX.idf[t] || 1);
+        vec[t] = w;
+        norm += w * w;
+      });
+      return { vec, norm: Math.sqrt(norm) || 1 };
+    });
+
+    syncUIState();
+  } catch (e) {}
+}
     /* XÁC THỰC, PHÂN QUYỀN & PROMPT MẪU 4 THÀNH PHẦN */
     const ADMIN_EMAILS = ["thanhliem2007a@gmail.com"];
     const ADMIN_PIN = "2026";
