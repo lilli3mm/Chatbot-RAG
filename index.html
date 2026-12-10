@@ -15,6 +15,14 @@
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
   <style>
+    .hb-tree-btn span:last-child {
+  flex-shrink: 0;
+  margin-left: 8px;
+}
+#formulaList, #personalHandbookList, .formula-card, .theory-text, .cond {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
     :root {
       --bg: #FAF9F6; --surface: #FFFFFF; --surface-2: #F3EFE6; --surface-hover: #ECE7DC;
       --border: rgba(30, 58, 95, 0.11); --border-strong: rgba(30, 58, 95, 0.22);
@@ -752,11 +760,11 @@
               <p>Dành cho giáo viên và nhóm nghiên cứu: đánh giá truy xuất (Recall@3, Precision@3, MRR), thống kê lỗi sai và xuất dữ liệu.</p>
             </div>
           </div>
-          <div class="tabs">
-            <button type="button" class="tab-btn active" onclick="switchDmTab('eda', this)">1. Thống kê bộ dữ liệu</button>
-            <button type="button" class="tab-btn" onclick="switchDmTab('ir', this)">2. Đo Precision@3 / MRR</button>
-            <button type="button" class="tab-btn" onclick="switchDmTab('logs', this)">3. Nhật ký lỗi sai &amp; Xuất CSV</button>
-          </div>
+         <div class="tabs">
+  <button type="button" class="tab-btn active" onclick="switchDmTab('eda', this)">1. Thống kê bộ dữ liệu</button>
+  <button type="button" class="tab-btn admin-only" onclick="switchDmTab('ir', this)">2. Đo Precision@3 / MRR</button>
+  <button type="button" class="tab-btn admin-only" onclick="switchDmTab('logs', this)">3. Nhật ký lỗi sai &amp; Xuất CSV</button>
+</div>
           <div id="dm-eda" class="tab-pane active">
             <div class="formula-card">
               <div id="edaSummary" style="font-size:13.5px; color:var(--text-2);"></div>
@@ -766,8 +774,8 @@
               <div id="errorBars"></div>
               <strong style="font-size:13.5px;">Mức độ tự lực (Nấc gợi ý &amp; Kiểm tra nền 10s):</strong>
               <div id="hintStats" style="font-size:13px; color:var(--muted);"></div>
-              <strong style="font-size:13.5px;">Điểm trung bình Rubric (Thang 5):</strong>
-              <div id="rubricStats" style="font-size:13px;"></div>
+              <strong class="admin-only" style="font-size:13.5px;">Điểm trung bình Rubric (Thang 5):</strong>
+<div id="rubricStats" class="admin-only" style="font-size:13px;"></div>
             </div>
           </div>
           <div id="dm-ir" class="tab-pane">
@@ -776,7 +784,7 @@
             <div id="irResults"></div>
           </div>
           <div id="dm-logs" class="tab-pane">
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <div class="admin-only" style="display:flex; gap:8px; flex-wrap:wrap;">
               <button type="button" class="btn btn-primary" onclick="exportLogsCSV()">Xuất Nhật ký &amp; Lỗi sai (.CSV)</button>
               <button type="button" class="btn" onclick="exportDatasetJSON()">Xuất Kho Chunks (.JSON)</button>
               <button type="button" class="btn" style="color:var(--err-text);" onclick="clearLogs()">Xóa nhật ký</button>
@@ -792,7 +800,7 @@
   <div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" onclick="if(event.target===this) closeModal('settingsModal')">
     <div class="modal" style="max-width:560px;">
       <div class="modal-header">
-        <strong id="settingsTitle">Cài đặt Hồ sơ, API Key &amp; Google Drive</strong>
+        <strong id="settingsTitle">Hồ sơ học tập &amp; API Key</strong>
         <button type="button" class="icon-btn icon-btn-ghost" onclick="closeModal('settingsModal')" aria-label="Đóng cài đặt">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
