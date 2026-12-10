@@ -1558,7 +1558,8 @@
       customNotes: Array.isArray(p.customNotes) ? p.customNotes : []
     }));
 
-    const isUnsupportedModel = (name) => !name || /tts|audio|image|live|embed|veo|imagen|robotics/i.test(name);
+const DEFAULT_DEMO_API_KEY = ""; // Dán Key demo tạm thời khi trình chiếu nếu cần
+const isUnsupportedModel = (name) => !name || /tts|audio|image|live|embed|veo|imagen|robotics|gemini-2\.0|gemini-1\.5|gemini-3\.5/i.test(name);
 
     let state = {
       apiKey: rawState.apiKey || "",
