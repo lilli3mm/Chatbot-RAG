@@ -666,7 +666,10 @@ body.dark .brand-mark {
           <span>Sổ tay Công thức</span>
           <span id="navHandbookBadge" class="nav-badge" style="display:none;">0</span>
         </button>
-        
+        <button type="button" id="navBtn-kpdl" class="nav-item admin-only" onclick="switchMainView('kpdl')">
+  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+  <span>Khai phá dữ liệu</span>
+</button>
       </nav>
 
       <!-- LỊCH SỬ TRÒ CHUYỆN -->
@@ -912,6 +915,59 @@ body.dark .brand-mark {
         </div>
       </div>
     </section>
+
+<!-- VIEW 3: KHAI PHÁ DỮ LIỆU (ADMIN) -->
+<section id="view-kpdl" class="view-pane admin-only" aria-label="Khai phá dữ liệu và đánh giá hệ thống">
+  <div class="page-scroll">
+    <div class="page-inner">
+      <div class="page-head">
+        <div>
+          <h2>Khai phá dữ liệu &amp; Đánh giá hệ thống (Admin)</h2>
+          <p>Theo dõi phân bố kiến thức 6–12, lỗi sai của học sinh, độ chính xác truy xuất và nhật ký tương tác.</p>
+        </div>
+        <button type="button" class="btn" onclick="switchMainView('chat')">Về Hội thoại</button>
+      </div>
+
+      <div class="tabs">
+        <button type="button" class="tab-btn active" onclick="switchDmTab('overview', this)">Tổng quan &amp; Lỗi sai</button>
+        <button type="button" class="tab-btn" onclick="switchDmTab('ir', this)">Đánh giá truy xuất (IR)</button>
+        <button type="button" class="tab-btn" onclick="switchDmTab('logs', this)">Nhật ký &amp; Xuất dữ liệu</button>
+      </div>
+
+      <div id="dm-overview" class="tab-pane active">
+        <div id="edaSummary" class="sub-panel"></div>
+        <div class="formula-card">
+          <h4>Phân bố kiến thức theo khối lớp</h4>
+          <div id="gradeBars" style="margin-top:8px;"></div>
+        </div>
+        <div class="formula-card">
+          <h4>Thống kê phân loại lỗi sai</h4>
+          <div id="errorBars" style="margin-top:8px;"></div>
+        </div>
+        <div class="sub-panel">
+          <div id="hintStats" style="margin-bottom:6px;"></div>
+          <div id="rubricStats"></div>
+        </div>
+      </div>
+
+      <div id="dm-ir" class="tab-pane">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" onclick="runIRBenchmark()">Chạy đánh giá IR Benchmark</button>
+        </div>
+        <div id="irResults"></div>
+      </div>
+
+      <div id="dm-logs" class="tab-pane">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn" onclick="exportLogsCSV()">Xuất CSV Log</button>
+          <button type="button" class="btn" onclick="exportDatasetJSON()">Xuất JSON</button>
+          <button type="button" class="btn" style="color:var(--err-text);" onclick="clearLogs()">Xóa nhật ký</button>
+        </div>
+        <div id="logTableWrap"></div>
+      </div>
+    </div>
+  </div>
+</section>
 
   <!-- MODAL CÀI ĐẶT -->
   <div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" onclick="if(event.target===this) closeModal('settingsModal')">
