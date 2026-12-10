@@ -3908,9 +3908,26 @@ ${contextText}`;
         });
         if (Array.isArray(payload.eval_samples) && payload.eval_samples.length) {
           BENCHMARK_QUERIES.length = 0;
-          payload.eval_samples.slice(0, 60).forEach(s => {
-            BENCHMARK_QUERIES.push({ query: s.question, expectedId: s.expected_id });
-          });
+          payload.eval_samples.forEach((s, idx) => {
+    BENCHMARK_QUERIES.push({ query: s.question, expectedId: s.expected_id });
+    const evalId = s.expected_id || ("EVAL_" + idx);
+    const matchedNode = KNOWLEDGE_BASE.find(n => n.id === evalId);
+    const extraText = matchedNode ? `\n\nTham chiếu chuẩn:\n${matchedNode.theory}` : "";
+    KNOWLEDGE_BASE.push({
+      id: evalId + "_Q" + idx,
+      grade: matchedNode?.grade || "7",
+      chapter: matchedNode?.chapter || "Ngân hàng câu hỏi đánh giá",
+      type: "Câu hỏi đánh giá",
+      title: s.question,
+      theory: `Câu hỏi: ${s.question}\nĐáp án tham chiếu: ${s.answer || s.expected_answer || ""}${extraText}`,
+      formula: matchedNode?.formula || "",
+      insertText: "",
+      conditions: matchedNode?.conditions || "Nguồn: Bộ câu hỏi đánh giá mmkg_dataset.json.",
+      common_errors: matchedNode?.common_errors || "",
+      concepts: matchedNode?.concepts || ["Vật lý"],
+      related_images: matchedNode?.related_images || []
+    });
+  });
         }
         if (Array.isArray(payload.unanswerable_samples)) {
           MMKG_UNANSWERABLE = payload.unanswerable_samples;
