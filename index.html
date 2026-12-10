@@ -3177,6 +3177,35 @@ function renderFormulaCards() {
   `;
 }
 
+function normalizeAndRepairMath(mathToken) {
+  const isBlock = mathToken.startsWith("$$") && mathToken.endsWith("$$") && mathToken.length > 4;
+  const delim = isBlock ? "$$" : "$";
+  let inner = mathToken.slice(delim.length, mathToken.length - delim.length);
+
+  // Tự động cân bằng dấu ngoặc nhọn { } bị thiếu hoặc dư (như \text{ s}})
+  let depth = 0;
+  let balanced = "";
+  for (let i = 0; i < inner.length; i++) {
+    const ch = inner[i];
+    const prev = i > 0 ? inner[i - 1] : "";
+    if (ch === "{" && prev !== "\\") {
+      depth++;
+      balanced += ch;
+    } else if (ch === "}" && prev !== "\\") {
+      if (depth > 0) {
+        depth--;
+        balanced += ch;
+      }
+      // Bỏ qua dấu } dư thừa khiến KaTeX báo chữ đỏ
+    } else {
+      balanced += ch;
+    }
+  }
+  if (depth > 0) balanced += "}".repeat(depth);
+
+  return `${delim}${balanced}${delim}`;
+}
+
 function renderSafeMarkdown(text) {
   const sgkFigStore = [];
   const usedFigIds = new Set();
@@ -3192,7 +3221,7 @@ function renderSafeMarkdown(text) {
     return `\n\n@@SGKFIG_${sgkFigStore.push(figHtml) - 1}@@\n\n`;
   });
 
-  // Bỏ mọi khối geogebra cũ nếu còn sót trong lịch sử trò chuyện
+  // Bỏ khối geogebra cũ nếu còn sót trong lịch sử
   cleaned = cleaned.replace(/\x60{3}(?:geogebra|ggb)\s*[\s\S]*?\x60{3}/gi, "");
 
   // Tách và làm sạch hình vẽ SVG do AI tự tạo
@@ -3204,7 +3233,17 @@ function renderSafeMarkdown(text) {
   cleaned = cleaned.replace(/\x60{3}(?:svg|xml)?\s*(<svg\b[\s\S]*?<\/svg>)\s*\x60{3}/gi, (_, svgCode) => storeSvg(svgCode));
   cleaned = cleaned.replace(/<svg\b[\s\S]*?<\/svg>/gi, (svgCode) => storeSvg(svgCode));
 
-  cleaned = cleaned.replace(/\$\$[\s\S]+?\$\$|\$[^\n\$]+?\$/g, m => `@@MATH_${mathStore.push(m) - 1}@@`);
+  // Chuẩn hóa trường hợp AI bọc công thức trong dấu nháy ngược `$ ... $` hoặc dùng \( ... \), \[ ... \]
+  cleaned = cleaned.replace(/`(\$\$[\s\S]+?\$\$|\$[^\n`$]+?\$)`/g, "$1");
+  cleaned = cleaned.replace(/\\\[([\s\S]+?)\\\]/g, (_, body) => `$$\n${body.trim()}\n$$`);
+  cleaned = cleaned.replace(/\\\(([^\n]+?)\\\)/g, (_, body) => `$${body.trim()}$`);
+
+  // Bảo vệ và tự sửa ngoặc LaTeX trước khi chạy marked.parse
+  cleaned = cleaned.replace(/\$\$[\s\S]+?\$\$|\$[^\n\$]+?\$/g, m => {
+    const fixedMath = normalizeAndRepairMath(m);
+    return `@@MATH_${mathStore.push(fixedMath) - 1}@@`;
+  });
+
   let html = marked.parse(cleaned, { breaks: true, gfm: true });
   html = sanitizeMarkedHtml(html);
   html = html.replace(/<table[\s\S]*?<\/table>/gi, t => `<div class="table-wrap">${t}</div>`);
@@ -3341,7 +3380,7 @@ TƯ DUY LIÊN KẾT LOGIC HAI CHIỀU (A ⇄ B):
 - Kết nối chặt chẽ với kiến thức nền liên quan ở cùng cấp hoặc lớp dưới để tạo thành chuỗi kiến thức thống nhất.
 
 QUY TẮC TOÁN HỌC, HÌNH ẢNH & TỰ VẼ HÌNH SVG:
-- Dùng LaTeX ($...$ hoặc $$...$$) cho mọi công thức và ký hiệu đại lượng.
+- Dùng LaTeX ($...$ hoặc $$...$$) cho mọi công thức và đại lượng (ví dụ: $t = 3\text{ s}$, $v = 6\text{ m/s}$); kiểm tra cân bằng đúng cặp ngoặc nhọn {} và tuyệt đối KHÔNG bọc công thức trong dấu nháy ngược.
 - Chỉ chèn thẻ [HINH_SGK: <MÃ>] khi trong NGỮ CẢNH TRUY XUẤT bên dưới có dòng "HÌNH MINH HỌA HỢP LỆ DUY NHẤT" và hình đó trực tiếp minh họa đúng câu hỏi hiện tại. Nếu không có dòng này, tuyệt đối KHÔNG chèn thẻ [HINH_SGK:...]. Mỗi mã ảnh chỉ xuất hiện DUY NHẤT 1 lần.
 - Khi cần minh họa sơ đồ lực, mạch điện, tia sáng phản xạ/khúc xạ hoặc đồ thị mà người dùng yêu cầu vẽ hình (hoặc cần hình trực quan), hãy tự vẽ trực tiếp bằng mã HTML <svg viewBox="0 0 460 280" xmlns="http://www.w3.org/2000/svg">...</svg> tối giản, nét vẽ rõ (#1E3A5F, #DC2626, #047857), mũi tên có marker rõ ràng, chữ nhãn thoáng không chồng đè. Tuyệt đối KHÔNG xuất mã GeoGebra.
 
