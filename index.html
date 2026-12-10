@@ -4597,31 +4597,38 @@ async function loadExternalMmkgDataset() {
     }
 
     function applyRolePermissions() {
-      const params = new URLSearchParams(window.location.search);
-      const session = getCurrentUserSession();
-      const savedEmail = (session?.email || "").toLowerCase();
-      const isAdminFlag = localStorage.getItem("phys_is_admin") === "1";
-      const isAdmin = params.get("admin") === "1" || (savedEmail && ADMIN_EMAILS.includes(savedEmail)) || isAdminFlag;
-      document.body.classList.toggle("is-admin", isAdmin);
-    }
+  const params = new URLSearchParams(window.location.search);
+  const session = getCurrentUserSession();
+  const savedEmail = (session?.email || "").toLowerCase();
+  const isAdminFlag = localStorage.getItem("phys_is_admin") === "1";
+  const explicitExit = localStorage.getItem("phys_admin_explicit_exit") === "1";
+  const emailIsAdmin = !!(savedEmail && ADMIN_EMAILS.includes(savedEmail));
+  const isAdmin = params.get("admin") === "1" || isAdminFlag || (!explicitExit && emailIsAdmin);
+  document.body.classList.toggle("is-admin", isAdmin);
+}
 
-    function toggleAdminMode(enable) {
-      if (enable) {
-        const pin = prompt("Nhập mã PIN dành cho nhóm phát triển (mặc định: 2026):");
-        if (pin !== ADMIN_PIN) {
-          if (pin !== null) showToast("Mã PIN không chính xác.");
-          return;
-        }
-        localStorage.setItem("phys_is_admin", "1");
-        applyRolePermissions();
-        showToast("Đã bật chế độ Quản trị (Admin).");
-      } else {
-        localStorage.removeItem("phys_is_admin");
-        applyRolePermissions();
-        if (activeMainView === "kpdl") switchMainView("chat");
-        showToast("Đã chuyển về giao diện Học sinh.");
-      }
+function toggleAdminMode(enable) {
+  if (enable) {
+    const pin = prompt("Nhập mã PIN dành cho nhóm phát triển (mặc định: 2026):");
+    if (pin !== ADMIN_PIN) {
+      if (pin !== null) showToast("Mã PIN không chính xác.");
+      return;
     }
+    localStorage.removeItem("phys_admin_explicit_exit");
+    localStorage.setItem("phys_is_admin", "1");
+    applyRolePermissions();
+    showToast("Đã bật chế độ Quản trị (Admin).");
+  } else {
+    localStorage.removeItem("phys_is_admin");
+    localStorage.setItem("phys_admin_explicit_exit", "1");
+    closeModal("adminToolkitModal");
+    applyRolePermissions();
+    if (typeof activeMainView !== "undefined" && activeMainView === "kpdl") {
+      switchMainView("chat");
+    }
+    showToast("Đã chuyển về giao diện người dùng.");
+  }
+}
 
     (() => {
       let tapCount = 0, tapTimer = null;
