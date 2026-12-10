@@ -15,6 +15,29 @@
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
   <style>
+    .composer-box {
+  padding: 10px 12px;
+  border-radius: 16px;
+}
+.composer-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.composer-top textarea {
+  flex: 1;
+}
+.send-btn {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  border-radius: 10px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
     .hb-tree-btn span:last-child {
   flex-shrink: 0;
   margin-left: 8px;
@@ -99,7 +122,25 @@
     }
     aside.sidebar.collapsed { margin-left: calc(-1 * var(--sidebar-w)); }
     .brand-bar { height: var(--header-h); padding: 0 14px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--border); flex-shrink: 0; }
-    .brand-mark { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; overflow: hidden; }
+    .brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.brand-copy { min-width: 0; }
+.brand-copy strong {
+  display: block;
+  font-size: 17.5px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
     .brand-copy { min-width: 0; }
     .brand-copy strong {display: block; font-size: 17.5px; font-weight: 700; line-height: 1.15; letter-spacing: 0.01em; white-space: nowrap;}
     .brand-copy span { display: block; font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -657,7 +698,14 @@
           <input type="file" id="fileUploadInput" accept="image/*,.pdf,.docx,.csv,.txt,.md" multiple hidden onchange="handleLocalFilesSelect(event)" />
           <input type="file" id="cameraInput" accept="image/*" capture="environment" hidden onchange="handleLocalFilesSelect(event)" />
           <div id="stagingBar" class="staging-bar" aria-live="polite"></div>
-          <textarea id="chatInput" rows="1" placeholder="Hỏi một hiện tượng Vật lý, dán ảnh (Ctrl+V), hoặc kéo thả file PDF / Word / CSV..." aria-label="Nhập câu hỏi Vật lý" oninput="autoResizeTextarea(this)" onkeydown="handleChatInputKeydown(event)"></textarea>
+
+          <div class="composer-top">
+            <textarea id="chatInput" rows="1" placeholder="Hỏi một hiện tượng Vật lý, dán ảnh (Ctrl+V), hoặc kéo thả file PDF / Word / CSV..." aria-label="Nhập câu hỏi Vật lý" oninput="autoResizeTextarea(this)" onkeydown="handleChatInputKeydown(event)"></textarea>
+            <button type="button" id="sendBtn" class="send-btn" onclick="handleSendOrStop()" aria-label="Gửi tin nhắn" title="Gửi (Enter)">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+            </button>
+          </div>
+
           <div class="composer-foot">
             <div class="composer-tools">
               <button type="button" class="composer-tool-btn" onclick="document.getElementById('fileUploadInput').click()" title="Chọn PDF, Word (.docx), CSV, TXT hoặc Ảnh từ máy tính">
@@ -682,12 +730,6 @@
               <button type="button" class="composer-tool-btn hide-sm" onclick="openGeoGebraModal('')" title="Mở bảng vẽ hình học GeoGebra">
                 <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="3 20 21 20 12 6 3 20"/></svg>
                 <span>GeoGebra</span>
-              </button>
-            </div>
-            <div class="composer-right">
-              <span class="kbd-hint">Shift + Enter xuống dòng • Ctrl + K Sổ tay</span>
-              <button type="button" id="sendBtn" class="send-btn" onclick="handleSendOrStop()" aria-label="Gửi tin nhắn" title="Gửi (Enter)">
-                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
               </button>
             </div>
           </div>
@@ -1027,7 +1069,7 @@
       <div id="obStep1" class="ob-step active">
         <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
           <div class="brand-mark" style="width:36px; height:36px;">
-            <img src="./logo-phitutor.png" alt="PhiTutor" style="width:100%; height:100%; object-fit:contain; border-radius:50%;" />
+            <div class="brand-mark" aria-hidden="true">Φ</div>
           </div>
           <div>
             <div class="ob-title" style="margin-bottom:0;">PhiTutor</div>
