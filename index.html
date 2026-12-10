@@ -764,32 +764,33 @@ body.dark .brand-mark {
       </div>
 
       <div class="topbar-right">
+  <button type="button" class="btn" onclick="openOnboardingModal(3);" title="Xem prompt mẫu theo lớp">
+    <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3z"/></svg>
+    <span class="hide-sm">Prompt mẫu</span>
+  </button>
+
+  <button type="button" class="icon-btn" onclick="toggleTheme();" aria-label="Đổi chế độ sáng hoặc tối" title="Đổi chế độ sáng/tối">
+    <svg id="themeIconSvg" class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+    </svg>
+  </button>
+
   <button type="button" id="adminExitBadge" class="btn admin-badge-btn admin-only" onclick="toggleAdminMode(false)" title="Thoát chế độ Quản trị">
     Admin (Thoát)
   </button>
+
   <div class="pop-anchor">
-    <button type="button" id="moreToolsBtn" class="icon-btn" onclick="toggleDropdown('morePopover', this)" aria-expanded="false" aria-haspopup="true" aria-label="Mở menu tiện ích" title="Tiện ích">
+    <button type="button" id="moreToolsBtn" class="icon-btn" onclick="toggleDropdown('morePopover', this)" aria-expanded="false" aria-haspopup="true" aria-label="Mở menu tiện ích" title="Tiện ích khác">
       <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="5" cy="12" r="1.75" fill="currentColor" stroke="none"/>
         <circle cx="12" cy="12" r="1.75" fill="currentColor" stroke="none"/>
         <circle cx="19" cy="12" r="1.75" fill="currentColor" stroke="none"/>
       </svg>
     </button>
-    <div id="morePopover" class="popover more-popover" role="menu" aria-label="Tiện ích học tập">
-      <button type="button" class="more-menu-item" role="menuitem" onclick="closeAllPopovers(); openOnboardingModal(3);">
-        <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3z"/></svg>
-        <span>Prompt mẫu theo lớp</span>
-      </button>
+    <div id="morePopover" class="popover more-popover" role="menu" aria-label="Tiện ích khác">
       <button type="button" class="more-menu-item" role="menuitem" onclick="closeAllPopovers(); openModal('guideModal');">
         <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
         <span>Hướng dẫn học tập</span>
-      </button>
-      <div class="more-menu-divider" role="separator"></div>
-      <button type="button" class="more-menu-item" role="menuitem" onclick="toggleTheme();">
-        <svg id="themeIconSvg" class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-        </svg>
-        <span id="themeMenuLabel">Chế độ tối</span>
       </button>
     </div>
   </div>
@@ -1568,13 +1569,15 @@ body.dark .brand-mark {
     }
 
 function cleanBookNames(text) {
-  return String(text || "")
-    .replace(/\(\s*(?:chương trình\s+(?:chuẩn\s+)?)?(?:Cánh Diều|Kết nối tri thức(?:\s+với cuộc sống)?|Chân trời sáng tạo)(?:\s*[,;/]\s*(?:Cánh Diều|Kết nối tri thức(?:\s+với cuộc sống)?|Chân trời sáng tạo))*\s*\)/gi, "")
-    .replace(/\b(?:bộ sách\s+)?(?:Cánh Diều|Kết nối tri thức(?:\s+với cuộc sống)?|Chân trời sáng tạo)\b/gi, "")
-    .replace(/\(\s*[,;·\-]*\s*\)/g, "")
-    .replace(/\(\s*[,;·\-]+\s*/g, "(")
-    .replace(/\s*[,;·\-]+\s*\)/g, ")")
-    .replace(/ {2,}/g, " ");
+  let out = String(text || "");
+  out = out.replace(/(?:bộ sách\s+)?(?:Kết nối tri thức(?:\s+với cuộc sống)?|Chân trời sáng tạo)/gi, "");
+  out = out.replace(/\(\s*(?:môn\s+)?Khoa học tự nhiên\s*,\s*sách\s*\)/gi, "(môn Khoa học tự nhiên)");
+  out = out.replace(/\(\s*sách\s*\)/gi, "");
+  out = out.replace(/\(\s*[,;·\-]*\s*\)/g, "");
+  out = out.replace(/\(\s*[,;·\-]+/g, "(");
+  out = out.replace(/[,;·\-]+\s*\)/g, ")");
+  out = out.replace(/ {2,}/g, " ");
+  return out.trim();
 }
 
 function cleanFigCaption(caption, docId) {
