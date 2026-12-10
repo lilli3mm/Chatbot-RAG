@@ -594,6 +594,48 @@ body.dark .brand-mark {
   margin-left: 8px;
 }
 
+.note-card-body {
+  position: relative;
+  overflow: hidden;
+  transition: max-height 0.22s var(--ease-smooth);
+}
+.note-card-body.collapsed {
+  max-height: 132px;
+}
+.note-card-body.collapsed::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 42px;
+  background: linear-gradient(to bottom, transparent, var(--surface));
+  pointer-events: none;
+}
+.note-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.note-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+  margin-top: 4px;
+}
+.note-card-actions-left,
+.note-card-actions-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+} 
+
   </style>
 </head>
 <body>
@@ -1798,13 +1840,13 @@ function sanitizeAndValidateBotReply(rawReply, allowedImageIds = []) {
 
 
 const DEFAULT_DEMO_API_KEY = ""; // Có thể dán Key dùng chung nếu muốn học sinh dùng ngay không cần tự nhập
-const isUnsupportedModel = (name) => !name || /tts|audio|image|live|embed|veo|imagen|robotics|gemini-2\.0|gemini-1\.5|gemini-3\.5/i.test(name);
+const isUnsupportedModel = (name) => !name || /tts|audio|image|live|embed|veo|imagen|robotics|gemini-2\.0|gemini-1\.5/i.test(name);
 
     let state = {
       apiKey: rawState.apiKey || DEFAULT_DEMO_API_KEY || "",
       driveClientId: rawState.driveClientId || "",
       driveApiKey: rawState.driveApiKey || "",
-      model: isUnsupportedModel(rawState.model) ? "gemini-2.5-flash" : rawState.model,
+      model: isUnsupportedModel(rawState.model) ? "gemini-3.5-flash-lite" : rawState.model,
       grade: rawState.grade || "all",
       mode: rawState.mode || "explain",
       theme: rawState.theme || "light",
@@ -1900,7 +1942,7 @@ const isUnsupportedModel = (name) => !name || /tts|audio|image|live|embed|veo|im
           const decoded = JSON.parse(atob(decodeURIComponent(window.location.hash.slice(3))));
           if (decoded.apiKey) {
             state.apiKey = String(decoded.apiKey).trim();
-            state.model = "gemini-2.5-flash";
+           state.model = "gemini-3.5-flash-lite";
             persistState();
             showToast("Đã tự động nạp Gemini API Key từ liên kết chia sẻ.");
           }
@@ -2660,6 +2702,41 @@ function saveBotMsgToHandbook(msgId, btn) {
   showToast("Đã lưu lời giải vào Sổ tay của tôi (mở ở thanh bên trái).");
 }
 
+function toggleNoteExpand(noteId, btn) {
+  const body = document.getElementById("noteBody_" + noteId);
+  if (!body) return;
+  const isCollapsed = body.classList.toggle("collapsed");
+  btn.textContent = isCollapsed ? "Xem đầy đủ" : "Thu gọn";
+}
+
+function copyCustomNote(noteId, btn) {
+  const prof = getActiveProfile();
+  const note = (prof.customNotes || []).find(n => n.id === noteId);
+  if (!note) return;
+  const cleanText = sanitizeAndValidateBotReply(note.content, []);
+  navigator.clipboard.writeText(cleanText).then(() => {
+    const old = btn.textContent;
+    btn.textContent = "Đã chép";
+    btn.classList.add("saved");
+    showToast("Đã sao chép nội dung ghi chú vào bộ nhớ tạm.");
+    setTimeout(() => { btn.textContent = old; btn.classList.remove("saved"); }, 1600);
+  }).catch(() => showToast("Trình duyệt không cho phép sao chép tự động."));
+}
+
+function renameCustomNote(noteId) {
+  const prof = getActiveProfile();
+  const note = (prof.customNotes || []).find(n => n.id === noteId);
+  if (!note) return;
+  const nextTitle = prompt("Nhập tiêu đề mới cho mục ghi chú:", note.title);
+  if (nextTitle === null) return;
+  const trimmed = nextTitle.trim();
+  if (!trimmed) return;
+  note.title = trimmed.slice(0, 80);
+  persistState();
+  renderPersonalHandbook();
+  showToast("Đã cập nhật tiêu đề ghi chú.");
+}
+
 function renderPersonalHandbook() {
   const prof = getActiveProfile();
   const titleEl = document.getElementById("personalOwnerTitle");
@@ -2688,22 +2765,26 @@ function renderPersonalHandbook() {
 
   let html = "";
   if (pinnedItems.length) {
-    html += `<div class="chapter-group-title">Kiến thức &amp; Công thức đã đánh dấu cần ôn (${pinnedItems.length})</div>`;
+    html += `<div class="chapter-group-title">Công thức &amp; Kiến thức đã ghim (${pinnedItems.length})</div>`;
     pinnedItems.forEach(k => {
       html += `
         <div class="formula-card">
           <div class="formula-card-head">
             <h4>${escapeHtml(k.title)}</h4>
-            <span class="grade-pill">Lớp ${k.grade} · ${escapeHtml(cleanBookNames(k.chapter))}</span>
+            <span class="grade-pill">Lớp ${k.grade} · ${escapeHtml(formatChapterTitle(k.chapter))}</span>
           </div>
           <div class="theory-text">${escapeHtml(k.theory)}</div>
           <div class="formula-box">${k.formula}</div>
           <div class="cond"><strong>Điều kiện:</strong> ${k.conditions}</div>
           <div class="cond"><strong>Lỗi hay gặp:</strong> ${k.common_errors}</div>
-          <div class="card-actions">
-            <button type="button" class="chip-btn" onclick="askTopicById('${k.id}')">Luyện tập với AI</button>
-            <button type="button" class="chip-btn" onclick="insertFormulaById('${k.id}')">Chèn vào ô chat</button>
-            <button type="button" class="chip-btn" style="color:var(--err-text);" onclick="toggleSaveKnowledge('${k.id}')">Bỏ lưu</button>
+          <div class="note-card-actions">
+            <div class="note-card-actions-left">
+              <button type="button" class="chip-btn" onclick="askTopicById('${k.id}')">Luyện tập với AI</button>
+              <button type="button" class="chip-btn" onclick="insertFormulaById('${k.id}')">Chèn vào ô chat</button>
+            </div>
+            <div class="note-card-actions-right">
+              <button type="button" class="chip-btn" style="color:var(--err-text);" onclick="toggleSaveKnowledge('${k.id}')">Bỏ lưu</button>
+            </div>
           </div>
         </div>`;
     });
@@ -2713,16 +2794,30 @@ function renderPersonalHandbook() {
     html += `<div class="chapter-group-title">Ghi chú cá nhân &amp; Bài giải đã lưu (${customNotes.length})</div>`;
     customNotes.forEach(n => {
       const cleanedNoteContent = cleanBookNames(n.content);
+      const displayTitle = /^cần ôn:\s*(em|tôi|mình)?\s*(chọn|đáp án)/i.test(String(n.title || ""))
+        ? extractSmartNoteTitle({ query: "", rawReply: cleanedNoteContent })
+        : n.title;
+      const isLong = cleanedNoteContent.length > 260 || /\[HINH_SGK:|<svg/i.test(cleanedNoteContent);
       html += `
         <div class="formula-card">
           <div class="formula-card-head">
-            <h4>${escapeHtml(n.title)}</h4>
-            <span class="grade-pill">Lớp ${escapeHtml(n.grade)} · ${formatDateTimeVN(n.createdAt)}</span>
+            <h4>${escapeHtml(displayTitle)}</h4>
+            <div class="note-card-meta">
+              <span class="grade-pill">Lớp ${escapeHtml(n.grade)}</span>
+              <span class="grade-pill" style="background:var(--bg); color:var(--muted); border-color:var(--border);">${formatDateTimeVN(n.createdAt)}</span>
+            </div>
           </div>
-          <div class="theory-text">${renderSafeMarkdown(cleanedNoteContent)}</div>
-          <div class="card-actions">
-            <button type="button" class="chip-btn" onclick="askCustomNote('${n.id}')">Hỏi AI ôn lại mục này</button>
-            <button type="button" class="chip-btn" style="color:var(--err-text);" onclick="deleteCustomNote('${n.id}')">Xóa ghi chú</button>
+          <div id="noteBody_${escapeHtml(n.id)}" class="theory-text note-card-body ${isLong ? "collapsed" : ""}">${renderSafeMarkdown(cleanedNoteContent)}</div>
+          <div class="note-card-actions">
+            <div class="note-card-actions-left">
+              ${isLong ? `<button type="button" class="chip-btn active" onclick="toggleNoteExpand('${escapeHtml(n.id)}', this)">Xem đầy đủ</button>` : ""}
+              <button type="button" class="chip-btn" onclick="askCustomNote('${escapeHtml(n.id)}')">Hỏi AI ôn lại</button>
+              <button type="button" class="chip-btn" onclick="copyCustomNote('${escapeHtml(n.id)}', this)">Chép nội dung</button>
+              <button type="button" class="chip-btn" onclick="renameCustomNote('${escapeHtml(n.id)}')">Đổi tiêu đề</button>
+            </div>
+            <div class="note-card-actions-right">
+              <button type="button" class="chip-btn" style="color:var(--err-text);" onclick="deleteCustomNote('${escapeHtml(n.id)}')">Xóa</button>
+            </div>
           </div>
         </div>`;
     });
@@ -3289,7 +3384,7 @@ ${contextText}`;
     }
 
     async function callGeminiWithAutoFallback(systemPrompt, contents, onStatus, externalSignal, onStreamChunk = null) {
-      const defaultCandidates = ["gemini-2.5-flash", "gemini-2.5-flash-lite"];
+      const defaultCandidates = ["gemini-3.5-flash-lite", "gemini-2.5-flash", "gemini-2.5-flash-lite"];
       const candidates = [];
       if (!isUnsupportedModel(state.model)) candidates.push(state.model);
       defaultCandidates.forEach(m => { if (!candidates.includes(m)) candidates.push(m); });
