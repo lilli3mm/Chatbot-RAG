@@ -101,7 +101,7 @@
     .brand-bar { height: var(--header-h); padding: 0 14px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--border); flex-shrink: 0; }
     .brand-mark { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; overflow: hidden; }
     .brand-copy { min-width: 0; }
-   .brand-copy strong {display: block; font-size: 17.5px; font-weight: 700; line-height: 1.15; letter-spacing: 0.01em; white-space: nowrap;}
+    .brand-copy strong {display: block; font-size: 17.5px; font-weight: 700; line-height: 1.15; letter-spacing: 0.01em; white-space: nowrap;}
     .brand-copy span { display: block; font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .sidebar-inner { flex: 1; min-height: 0; padding: 10px 10px 8px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; }
     .new-chat-btn {
@@ -488,9 +488,8 @@
         <img src="./logo-phitutor.png" alt="PhiTutor" style="width:100%; height:100%; object-fit:contain; border-radius:50%;" />
       </div>
       <div class="brand-copy">
-        <strong>PhiTutor</strong>
-        <span>Vật lý Lớp 6–12</span>
-      </div>
+  <strong>PhiTutor</strong>
+</div>
     </div>
 
     <div class="sidebar-inner">
@@ -610,22 +609,35 @@
       </div>
 
       <div class="topbar-right">
-  <button type="button" class="btn" onclick="openOnboardingModal(3)" title="Xem gợi ý câu hỏi mẫu theo lớp">
-    <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3z"/></svg>
-    <span class="hide-sm">Prompt mẫu</span>
-  </button>
-  <button type="button" class="btn" onclick="openModal('guideModal')" title="Hướng dẫn sử dụng PhiTutor">
-    <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-    <span class="hide-sm">Hướng dẫn</span>
-  </button>
   <button type="button" id="adminExitBadge" class="btn admin-badge-btn admin-only" onclick="toggleAdminMode(false)" title="Thoát chế độ Quản trị">
     Admin (Thoát)
   </button>
-  <button type="button" class="icon-btn" onclick="toggleTheme()" title="Đổi chế độ Sáng / Tối" aria-label="Đổi chế độ Sáng / Tối">
-    <svg id="themeIconSvg" class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-    </svg>
-  </button>
+  <div class="pop-anchor">
+    <button type="button" id="moreToolsBtn" class="icon-btn" onclick="toggleDropdown('morePopover', this)" aria-expanded="false" aria-haspopup="true" aria-label="Mở menu tiện ích" title="Tiện ích">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="5" cy="12" r="1.75" fill="currentColor" stroke="none"/>
+        <circle cx="12" cy="12" r="1.75" fill="currentColor" stroke="none"/>
+        <circle cx="19" cy="12" r="1.75" fill="currentColor" stroke="none"/>
+      </svg>
+    </button>
+    <div id="morePopover" class="popover more-popover" role="menu" aria-label="Tiện ích học tập">
+      <button type="button" class="more-menu-item" role="menuitem" onclick="closeAllPopovers(); openOnboardingModal(3);">
+        <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3z"/></svg>
+        <span>Prompt mẫu theo lớp</span>
+      </button>
+      <button type="button" class="more-menu-item" role="menuitem" onclick="closeAllPopovers(); openModal('guideModal');">
+        <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span>Hướng dẫn học tập</span>
+      </button>
+      <div class="more-menu-divider" role="separator"></div>
+      <button type="button" class="more-menu-item" role="menuitem" onclick="toggleTheme();">
+        <svg id="themeIconSvg" class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <span id="themeMenuLabel">Chế độ tối</span>
+      </button>
+    </div>
+  </div>
 </div>
     </header>
 
@@ -936,9 +948,10 @@
               <p>Kéo thả trực tiếp tệp vào khung chat, dán ảnh bằng <strong>Ctrl + V</strong>, hoặc chọn file bài tập/báo cáo từ máy tính.</p>
             </div>
             <div class="tool-guide-item">
-              <strong>Liên kết Google Drive</strong>
-              <p>Nhập OAuth Client ID trong Cài đặt để mở chọn trực tiếp file PDF, Google Docs, bảng tính CSV và hình ảnh từ Drive cá nhân.</p>
-            </div>
+              <<div class="tool-guide-item">
+  <strong>Liên kết Google Drive</strong>
+  <p>Dành cho quản trị viên cấu hình OAuth Client ID từ Google Cloud Console để bật chọn tệp trực tiếp từ Drive. Học sinh chỉ cần chọn <strong>Đính kèm từ máy</strong>, kéo thả tệp hoặc dán ảnh (<strong>Ctrl + V</strong>) vào khung chat là dùng được ngay.</p>
+</div>
             <div class="tool-guide-item">
               <strong>Vẽ sơ đồ &amp; hình minh họa theo yêu cầu</strong>
               <p>Khi cần dựng hình, vẽ sơ đồ lực hoặc minh họa thí nghiệm, bạn có thể yêu cầu trực tiếp trong khung chat hoặc mở bảng GeoGebra.</p>
@@ -1400,8 +1413,8 @@
         { label: "μ", insert: "μ" }, { label: "α", insert: "α" }, { label: "θ", insert: "θ" },
         { label: "φ", insert: "φ" }, { label: "π", insert: "π" }, { label: "Ω", insert: "Ω" },
         { label: "→", insert: "→" }, { label: "±", insert: "±" }, { label: "°C", insert: "°C " },
-        { label: "×10^", insert: "\\times 10^{}" }, { label: "√()", insert: "\\sqrt{}" },
-        { label: "a/b", insert: "\\frac{a}{b}" }, { label: "v⃗", insert: "\\vec{v}" }, { label: "F⃗", insert: "\\vec{F}" }
+        { label: "×10^", insert: "\\times 10^{}" }, { label: "√x", insert: "$\\sqrt{x}$" },
+{ label: "a/b", insert: "\\frac{a}{b}" }, { label: "v⃗", insert: "$\\vec{v}$" }, { label: "F⃗", insert: "$\\vec{F}$" }, { label: "a⃗", insert: "$\\vec{a}$" }
       ],
       "6": [{ label: "D = m/V", insert: "D = m / V" }, { label: "1 L = 0,001 m³", insert: "1 L = 0,001 m^3" }],
       "7": [{ label: "v = s/t", insert: "v = s / t" }, { label: "1 m/s = 3,6 km/h", insert: "1 m/s = 3,6 km/h" }, { label: "f = n/t", insert: "f = n / t" }, { label: "i' = i", insert: "i' = i" }],
@@ -1546,8 +1559,8 @@
     }
 
     const DEFAULT_PROFILES = [
-      { id: "p_default", name: "Học sinh mặc định", level: "Mức Khá", savedIds: [], customNotes: [] }
-    ];
+  { id: "p_default", name: "Học sinh mặc định", level: "Mức Khá", savedIds: [], customNotes: [] }
+];
 
     let rawState = safeReadStorage("phys_app_state", {});
     let normalizedProfiles = (Array.isArray(rawState.profiles) && rawState.profiles.length ? rawState.profiles : DEFAULT_PROFILES).map(p => ({
@@ -1558,11 +1571,12 @@
       customNotes: Array.isArray(p.customNotes) ? p.customNotes : []
     }));
 
-const DEFAULT_DEMO_API_KEY = ""; // Dán Key demo tạm thời khi trình chiếu nếu cần
+
+const DEFAULT_DEMO_API_KEY = ""; // Có thể dán Key dùng chung nếu muốn học sinh dùng ngay không cần tự nhập
 const isUnsupportedModel = (name) => !name || /tts|audio|image|live|embed|veo|imagen|robotics|gemini-2\.0|gemini-1\.5|gemini-3\.5/i.test(name);
 
     let state = {
-      apiKey: rawState.apiKey || "",
+      apiKey: rawState.apiKey || DEFAULT_DEMO_API_KEY || "",
       driveClientId: rawState.driveClientId || "",
       driveApiKey: rawState.driveApiKey || "",
       model: isUnsupportedModel(rawState.model) ? "gemini-2.5-flash" : rawState.model,
@@ -2668,15 +2682,13 @@ const isUnsupportedModel = (name) => !name || /tts|audio|image|live|embed|veo|im
       const gradeItems = KNOWLEDGE_BASE.filter(k => k.grade === activeHandbookGrade);
       const chapters = [...new Set(gradeItems.map(k => k.chapter))];
       const treeEl = document.getElementById("chapterTree");
-      if (treeEl) {
-        treeEl.innerHTML =
-          `<div class="side-label" style="margin-bottom:4px;">Chương mục Lớp ${activeHandbookGrade}</div>` +
-          `<button type="button" class="hb-tree-btn active" data-chap="all" onclick="selectHandbookChapter('all', this)"><span>Tất cả chương</span><span class="mono" style="font-size:11px;">${gradeItems.length}</span></button>` +
-          chapters.map(c => {
-            const count = gradeItems.filter(k => k.chapter === c).length;
-            return `<button type="button" class="hb-tree-btn" data-chap="${escapeHtml(c)}" onclick="selectHandbookChapter(this.dataset.chap, this)"><span>${escapeHtml(c)}</span><span class="mono" style="font-size:11px;">${count}</span></button>`;
-          }).join("");
-      }
+      const cleanChapName = c => String(c || "").replace(/^Chủ đề\s*/i, "Chương ");
+treeEl.innerHTML =
+  `<div class="side-label" style="margin-bottom:4px;">Danh sách chương Lớp ${activeHandbookGrade}</div>` +
+  `<button type="button" class="hb-tree-btn active" data-chap="all" onclick="selectHandbookChapter('all', this)"><span>Tất cả chương</span><span class="mono" style="font-size:11px;">${chapters.length}</span></button>` +
+  chapters.map(c =>
+    `<button type="button" class="hb-tree-btn" data-chap="${escapeHtml(c)}" onclick="selectHandbookChapter(this.dataset.chap, this)"><span>${escapeHtml(cleanChapName(c))}</span></button>`
+  ).join("");
       renderFormulaCards();
     }
 
@@ -3111,7 +3123,7 @@ ${contextText}`;
     }
 
     async function callGeminiWithAutoFallback(systemPrompt, contents, onStatus, externalSignal, onStreamChunk = null) {
-      const defaultCandidates = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash", "gemini-2.0-flash-lite"];
+      const defaultCandidates = ["gemini-2.5-flash", "gemini-2.5-flash-lite"];
       const candidates = [];
       if (!isUnsupportedModel(state.model)) candidates.push(state.model);
       defaultCandidates.forEach(m => { if (!candidates.includes(m)) candidates.push(m); });
