@@ -769,31 +769,21 @@ body.dark .brand-mark {
     <span class="hide-sm">Prompt mẫu</span>
   </button>
 
+  <button type="button" class="btn" onclick="openModal('guideModal');" title="Hướng dẫn học tập">
+    <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    <span class="hide-sm">Hướng dẫn</span>
+  </button>
+
   <button type="button" class="icon-btn" onclick="toggleTheme();" aria-label="Đổi chế độ sáng hoặc tối" title="Đổi chế độ sáng/tối">
     <svg id="themeIconSvg" class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true">
       <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
     </svg>
   </button>
 
-  <button type="button" id="adminExitBadge" class="btn admin-badge-btn admin-only" onclick="toggleAdminMode(false)" title="Thoát chế độ Quản trị">
-    Admin (Thoát)
+  <button type="button" id="adminToolkitBtn" class="btn admin-badge-btn admin-only" onclick="openAdminToolkitModal();" title="Mở bộ công cụ dành cho Admin &amp; Demo">
+    <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+    <span>Bộ công cụ Admin</span>
   </button>
-
-  <div class="pop-anchor">
-    <button type="button" id="moreToolsBtn" class="icon-btn" onclick="toggleDropdown('morePopover', this)" aria-expanded="false" aria-haspopup="true" aria-label="Mở menu tiện ích" title="Tiện ích khác">
-      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-        <circle cx="5" cy="12" r="1.75" fill="currentColor" stroke="none"/>
-        <circle cx="12" cy="12" r="1.75" fill="currentColor" stroke="none"/>
-        <circle cx="19" cy="12" r="1.75" fill="currentColor" stroke="none"/>
-      </svg>
-    </button>
-    <div id="morePopover" class="popover more-popover" role="menu" aria-label="Tiện ích khác">
-      <button type="button" class="more-menu-item" role="menuitem" onclick="closeAllPopovers(); openModal('guideModal');">
-        <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-        <span>Hướng dẫn học tập</span>
-      </button>
-    </div>
-  </div>
 </div>
     </header>
 
@@ -4933,7 +4923,9 @@ function openAdminToolkitModal() {
   const box = document.getElementById("adminToolkitStatusBox");
   if (box) {
     const hasKey = !!(state?.apiKey && state.apiKey.trim());
-    box.innerHTML = `Model hiện tại: <strong class="mono">${escapeHtml(state?.model || "gemini-2.5-flash")}</strong> · API Key: <strong>${hasKey ? "Đã cấu hình" : "Chưa nhập"}</strong> · Số log đã ghi: <strong>${Array.isArray(dmLogs) ? dmLogs.length : 0}</strong>.`;
+    const modelStr = typeof escapeHtml === "function" ? escapeHtml(state?.model || "gemini-2.5-flash") : (state?.model || "gemini-2.5-flash");
+    const logCount = Array.isArray(dmLogs) ? dmLogs.length : 0;
+    box.innerHTML = `Model hiện tại: <strong class="mono">${modelStr}</strong> · API Key: <strong>${hasKey ? "Đã cấu hình" : "Chưa nhập"}</strong> · Số log đã ghi: <strong>${logCount}</strong>.`;
   }
   openModal("adminToolkitModal");
 }
@@ -4959,9 +4951,10 @@ async function runAdminApiHealthCheck() {
     if (box) box.innerHTML = `<span style="color:var(--err-text);">Chưa có Gemini API Key. Hãy mở Cài đặt hệ thống để dán Key.</span>`;
     return;
   }
-  if (box) box.innerHTML = `Đang kiểm tra kết nối tới model <strong class="mono">${escapeHtml(state.model || "gemini-2.5-flash")}</strong>...`;
+  const modelName = state?.model || "gemini-2.5-flash";
+  const safeModel = typeof escapeHtml === "function" ? escapeHtml(modelName) : modelName;
+  if (box) box.innerHTML = `Đang kiểm tra kết nối tới model <strong class="mono">${safeModel}</strong>...`;
   try {
-    const modelName = state.model || "gemini-2.5-flash";
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(key)}`;
     const res = await fetch(url, {
       method: "POST",
@@ -4975,9 +4968,10 @@ async function runAdminApiHealthCheck() {
     if (!res.ok) {
       throw new Error(data?.error?.message || `HTTP ${res.status}`);
     }
-    if (box) box.innerHTML = `<span style="color:var(--ok-text);">Kết nối thành công với <strong>${escapeHtml(modelName)}</strong>! Hệ thống sẵn sàng demo.</span>`;
+    if (box) box.innerHTML = `<span style="color:var(--ok-text);">Kết nối thành công với <strong>${safeModel}</strong>! Hệ thống sẵn sàng demo.</span>`;
   } catch (err) {
-    if (box) box.innerHTML = `<span style="color:var(--err-text);">Lỗi kết nối API: ${escapeHtml(err.message)}</span>`;
+    const safeErr = typeof escapeHtml === "function" ? escapeHtml(err.message) : err.message;
+    if (box) box.innerHTML = `<span style="color:var(--err-text);">Lỗi kết nối API: ${safeErr}</span>`;
   }
 }
 
