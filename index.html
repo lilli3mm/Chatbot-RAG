@@ -108,7 +108,12 @@
 }
 #sidebar .history-time {
   display: none;
-}
+} 
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: var(--font-sans); background: var(--bg); color: var(--text);
+  height: 100dvh; display: flex; overflow: hidden; -webkit-font-smoothing: antialiased;
 }
     button, input, select, textarea { font-family: inherit; color: inherit; }
     :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
