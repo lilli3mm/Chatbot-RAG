@@ -635,11 +635,8 @@ body.dark .ob-tag { color: #141311; }
        ===================================================================== -->
   <aside class="sidebar" id="sidebar" aria-label="Điều hướng chính và lịch sử trò chuyện">
     <div class="brand-bar">
-      <div class="brand-mark" aria-hidden="true">Φ</div>
-      <div class="brand-copy">
-        <strong>PhiTutor</strong>
-        <span>Gia sư Vật lý 6-12 · SGK Cánh Diều</span>
-      </div>
+      <div class="brand-mark" aria-hidden="true" style="background:transparent; border:none; padding:0; overflow:hidden; width:36px; height:36px;">
+  <img src="./logo-phitutor.png" alt="PhiTutor" style="width:100%; height:100%; object-fit:contain; border-radius:50%;" />
     </div>
 
     <div class="sidebar-inner">
@@ -657,10 +654,6 @@ body.dark .ob-tag { color: #141311; }
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
           <span>Sổ tay Công thức</span>
           <span id="navHandbookBadge" class="nav-badge" style="display:none;">0</span>
-        </button>
-        <button type="button" id="navBtn-lab" class="nav-item" onclick="switchMainView('lab')">
-          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6.5L4.8 18.4A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.6L14 9.5V3"/><path d="M8.5 14h7"/></svg>
-          <span>Phòng thí nghiệm ảo</span>
         </button>
         <button type="button" id="navBtn-kpdl" class="nav-item admin-only" onclick="switchMainView('kpdl')">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
@@ -754,8 +747,9 @@ body.dark .ob-tag { color: #141311; }
           </button>
           <div id="gradePopover" class="popover popover-down grade-popover" role="dialog" aria-label="Chọn khối lớp">
             <div class="pop-title">Khối lớp SGK Cánh Diều</div>
-            <button type="button" class="grade-all-btn active" data-grade="all" onclick="selectGrade('all'); closeAllPopovers();">Tất cả (Lớp 7 – 12)</button>
+            <button type="button" class="grade-all-btn active" data-grade="all" onclick="selectGrade('all'); closeAllPopovers();">Tất cả (Lớp 6 – 12)</button>
             <div class="grade-grid">
+              <button type="button" class="grade-btn" data-grade="6" onclick="selectGrade('6'); closeAllPopovers();">Lớp 6</button>
               <button type="button" class="grade-btn" data-grade="7" onclick="selectGrade('7'); closeAllPopovers();">Lớp 7</button>
               <button type="button" class="grade-btn" data-grade="8" onclick="selectGrade('8'); closeAllPopovers();">Lớp 8</button>
               <button type="button" class="grade-btn" data-grade="9" onclick="selectGrade('9'); closeAllPopovers();">Lớp 9</button>
@@ -818,16 +812,6 @@ body.dark .ob-tag { color: #141311; }
           <path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3z"/>
         </svg>
         <span>Prompt mẫu theo lớp</span>
-      </button>
-
-      <button type="button" class="more-menu-item" role="menuitem"
-        onclick="closeAllPopovers(); switchMainView('handbook');">
-        <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
-          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
-        </svg>
-        <span>Sổ tay công thức</span>
-        <span id="moreHandbookBadge" class="more-menu-badge" style="display:none;">0</span>
       </button>
 
       <button type="button" class="more-menu-item" role="menuitem"
@@ -979,33 +963,6 @@ body.dark .ob-tag { color: #141311; }
             </div>
 
             <div id="personalHandbookList" style="display:flex; flex-direction:column; gap:12px;"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         VIEW 3: PHÒNG THÍ NGHIỆM ẢO (5 MÔ PHỎNG TƯƠNG TÁC + XUẤT CSV)
-         =================================================================== -->
-    <section id="view-lab" class="view-pane" aria-label="Phòng thí nghiệm Vật lý ảo">
-      <div class="page-scroll">
-        <div class="page-inner">
-          <div class="page-head">
-            <div>
-              <h2>Phòng thí nghiệm ảo (HTML5 Canvas)</h2>
-              <p>Tự điều chỉnh thông số, quan sát vectơ lực / quỹ đạo theo phương trình thực tế và xuất số liệu thực nghiệm.</p>
-            </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="btn" onclick="exportActiveLabCsv()">Xuất số liệu (.CSV)</button>
-              <button type="button" class="btn" onclick="openGeoGebraModal('')">Mở bảng GeoGebra</button>
-            </div>
-          </div>
-
-          <div class="lab-tabs" id="labTabs"></div>
-
-          <div class="lab-layout">
-            <div id="labStageWrap"></div>
-            <div class="lab-side-card" id="labGuideCard"></div>
           </div>
         </div>
       </div>
