@@ -15,18 +15,22 @@
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
   <style>
+
     .composer-box {
   padding: 10px 12px;
   border-radius: 16px;
 }
+
 .composer-top {
   display: flex;
   align-items: center;
   gap: 8px;
 }
+
 .composer-top textarea {
   flex: 1;
 }
+
 .send-btn {
   width: 32px;
   height: 32px;
@@ -38,10 +42,12 @@
   justify-content: center;
   flex-shrink: 0;
 }
+
     .hb-tree-btn span:last-child {
   flex-shrink: 0;
   margin-left: 8px;
 }
+
 #formulaList, #personalHandbookList, .formula-card, .theory-text, .cond {
   min-width: 0;
   overflow-wrap: anywhere;
@@ -583,12 +589,11 @@ body.dark .brand-mark {
   <!-- SIDEBAR TRÁI -->
   <aside class="sidebar" id="sidebar" aria-label="Điều hướng chính và lịch sử trò chuyện">
     <div class="brand-bar">
-      <div class="brand-mark" aria-hidden="true">
-        <div class="brand-mark" aria-hidden="true">Φ</div>
-      <div class="brand-copy">
-  <strong>PhiTutor</strong>
+  <div class="brand-mark" aria-hidden="true">Φ</div>
+  <div class="brand-copy">
+    <strong>PhiTutor</strong>
+  </div>
 </div>
-    </div>
 
     <div class="sidebar-inner">
       <button type="button" class="new-chat-btn" onclick="startNewChat()">
@@ -993,7 +998,6 @@ body.dark .brand-mark {
               <p>Kéo thả trực tiếp tệp vào khung chat, dán ảnh bằng <strong>Ctrl + V</strong>, hoặc chọn file bài tập/báo cáo từ máy tính.</p>
             </div>
             <div class="tool-guide-item">
-              <<div class="tool-guide-item">
   <strong>Liên kết Google Drive</strong>
   <p>Dành cho quản trị viên cấu hình OAuth Client ID từ Google Cloud Console để bật chọn tệp trực tiếp từ Drive. Học sinh chỉ cần chọn <strong>Đính kèm từ máy</strong>, kéo thả tệp hoặc dán ảnh (<strong>Ctrl + V</strong>) vào khung chat là dùng được ngay.</p>
 </div>
@@ -1039,9 +1043,7 @@ body.dark .brand-mark {
       <!-- BƯỚC 1 -->
       <div id="obStep1" class="ob-step active">
         <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
-          <div class="brand-mark" style="width:36px; height:36px;">
-            <div class="brand-mark" aria-hidden="true">Φ</div>
-          </div>
+          <div class="brand-mark" style="width: 36px; height:36px;" aria-hidden="true">Φ</div>
           <div>
             <div class="ob-title" style="margin-bottom:0;">PhiTutor</div>
             <div style="font-size:12px; color:var(--muted);">Nền tảng học tập &amp; giải bài tập Vật lý 6–12</div>
@@ -1404,56 +1406,6 @@ body.dark .brand-mark {
         return null;
       }
     }
-
-    function cleanBookNames(text) {
-  return String(text || "")
-    .replace(/\(\s*(?:chương trình\s+(?:chuẩn\s+)?)?(?:Cánh Diều|Kết nối tri thức(?:\s+với cuộc sống)?|Chân trời sáng tạo)(?:\s*[,;/]\s*(?:Cánh Diều|Kết nối tri thức(?:\s+với cuộc sống)?|Chân trời sáng tạo))*\s*\)/gi, "(chương trình phổ thông)")
-    .replace(/\b(?:bộ sách\s+)?(?:Cánh Diều|Kết nối tri thức(?:\s+với cuộc sống)?|Chân trời sáng tạo)\b/gi, "")
-    .replace(/\(\s*[,;·\-]+\s*/g, "(")
-    .replace(/\s*[,;·\-]+\s*\)/g, ")")
-    .replace(/ {2,}/g, " ");
-}
-
-function cleanFigCaption(caption, docId) {
-  const gradeMatch = String(docId || "").match(/^L(\d+)/i);
-  const gradeText = gradeMatch ? `Lớp ${gradeMatch[1]}` : "phổ thông";
-  const cleaned = String(caption || "")
-    .replace(/Hình gốc SGK\s*[·\-:]\s*/gi, "")
-    .replace(/SGK\s*(?:Vật\s*Lý|Khoa\s*học\s*tự\s*nhiên)\s*(?:lớp\s*)?\d*\s*/gi, "")
-    .replace(/\b(?:Cánh Diều|CD|Kết nối tri thức(?:\s+với cuộc sống)?|Chân trời sáng tạo)\b/gi, "")
-    .replace(/\(Trang\s*\d+\)/gi, "")
-    .replace(/\s{2,}/g, " ")
-    .replace(/^[\s·\-:,]+|[\s·\-:,]+$/g, "")
-    .trim();
-  return cleaned
-    ? `Hình minh họa (${gradeText}) · ${cleaned}`
-    : `Hình minh họa · Chương trình Vật lý ${gradeText}`;
-}
-
-function cleanBookNames(text) {
-  return String(text || "")
-    .replace(/\(\s*(?:chương trình\s+(?:chuẩn\s+)?)?(?:Cánh Diều|Kết nối tri thức(?:\s+với cuộc sống)?|Chân trời sáng tạo)(?:\s*[,;/]\s*(?:Cánh Diều|Kết nối tri thức(?:\s+với cuộc sống)?|Chân trời sáng tạo))*\s*\)/gi, "(chương trình phổ thông)")
-    .replace(/\b(?:bộ sách\s+)?(?:Cánh Diều|Kết nối tri thức(?:\s+với cuộc sống)?|Chân trời sáng tạo)\b/gi, "")
-    .replace(/\(\s*[,;·\-]+\s*/g, "(")
-    .replace(/\s*[,;·\-]+\s*\)/g, ")")
-    .replace(/ {2,}/g, " ");
-}
-
-function cleanFigCaption(caption, docId) {
-  const gradeMatch = String(docId || "").match(/^L(\d+)/i);
-  const gradeText = gradeMatch ? `Lớp ${gradeMatch[1]}` : "phổ thông";
-  const cleaned = String(caption || "")
-    .replace(/Hình gốc SGK\s*[·\-:]\s*/gi, "")
-    .replace(/SGK\s*(?:Vật\s*Lý|Khoa\s*học\s*tự\s*nhiên)\s*(?:lớp\s*)?\d*\s*/gi, "")
-    .replace(/\b(?:Cánh Diều|CD|Kết nối tri thức(?:\s+với cuộc sống)?|Chân trời sáng tạo)\b/gi, "")
-    .replace(/\(Trang\s*\d+\)/gi, "")
-    .replace(/\s{2,}/g, " ")
-    .replace(/^[\s·\-:,]+|[\s·\-:,]+$/g, "")
-    .trim();
-  return cleaned
-    ? `Hình minh họa (${gradeText}) · ${cleaned}`
-    : `Hình minh họa · Chương trình Vật lý ${gradeText}`;
-}
 
 function cleanBookNames(text) {
   return String(text || "")
@@ -2650,7 +2602,7 @@ function renderPersonalHandbook() {
       }
       switchMainView("chat");
       selectMode("quiz");
-      document.getElementById("chatInput").value = `Em đang yếu các phần sau trong Sổ tay cá nhân: ${titles.join("; ")}. Hãy ra 1 câu hỏi kiểm tra trắc nghiệm để giúp em ôn lại một trong các phần này.`;
+      document.getElementById("chatInput").value = `Tôi đang yếu các phần sau trong Sổ tay cá nhân: ${titles.join("; ")}. Hãy ra 1 câu hỏi kiểm tra trắc nghiệm để giúp tôi ôn lại một trong các phần này.`;
       sendMessage();
     }
 
@@ -2659,7 +2611,7 @@ function renderPersonalHandbook() {
       const note = (prof.customNotes || []).find(n => n.id === noteId);
       if (!note) return;
       switchMainView("chat");
-      document.getElementById("chatInput").value = `Hãy cho em 1 ví dụ ngắn và câu hỏi nhỏ để ôn lại ghi chú: "${note.title}".`;
+      document.getElementById("chatInput").value = `Hãy cho tôi 1 ví dụ ngắn và câu hỏi nhỏ để ôn lại ghi chú: "${note.title}".`;
       sendMessage();
     }
 
@@ -2927,42 +2879,6 @@ treeEl.innerHTML =
       return tpl.innerHTML;
     }
 
-    const sgkFigStore = [];
-  const usedFigIds = new Set();
-  const ggbStore = [];
-  const mathStore = [];
-  let cleaned = String(text || "").replace(/\[HINH_SGK:\s*([A-Z0-9-]+)\]/gi, (_, rawId) => {
-    const key = String(rawId || "").trim().toUpperCase();
-    if (usedFigIds.has(key) || usedFigIds.size >= 1) return "";
-    const figHtml = renderSgkFigureHtml(key);
-    if (!figHtml) return "";
-    usedFigIds.add(key);
-    return `\n\n@@SGKFIG_${sgkFigStore.push(figHtml) - 1}@@\n\n`;
-  });
-      cleaned = cleaned.replace(/\x60{3}(?:geogebra|ggb)\s*([\s\S]*?)\x60{3}/gi, (_, body) => {
-        const cmds = body.trim();
-        if (!cmds) return "";
-        const ggbId = "ggb_" + (++ggbSeq);
-        setBoundedCache(ggbScriptCache, ggbId, cmds);
-        const lineCount = parseGeoGebraLines(cmds).length;
-        const cardHtml = `
-          <div class="ggb-launch-card">
-            <div class="ggb-launch-info">
-              <strong>Hình vẽ tương tác GeoGebra Geometry</strong>
-              <span>Sẵn sàng ${lineCount} lệnh dựng hình – bấm để mở, kéo thả và phóng to.</span>
-            </div>
-            <button type="button" class="btn btn-primary" onclick="openGeoGebraById('${ggbId}')">Mở trên GeoGebra</button>
-          </div>`;
-        return `\n\n@@GGB_${ggbStore.push(cardHtml) - 1}@@\n\n`;
-      });
-      cleaned = cleaned.replace(/\$\$[\s\S]+?\$\$|\$[^\n\$]+?\$/g, m => `@@MATH_${mathStore.push(m) - 1}@@`);
-      let html = marked.parse(cleaned, { breaks: true, gfm: true });
-      html = sanitizeMarkedHtml(html);
-      html = html.replace(/<table[\s\S]*?<\/table>/gi, t => `<div class="table-wrap">${t}</div>`);
-      html = html.replace(/@@MATH_(\d+)@@/g, (_, i) => mathStore[Number(i)]);
-      html = html.replace(/(?:<p>\s*)?@@SGKFIG_(\d+)@@(?:\s*<\/p>)?/g, (_, i) => sgkFigStore[Number(i)]);
-      html = html.replace(/(?:<p>\s*)?@@GGB_(\d+)@@(?:\s*<\/p>)?/g, (_, i) => ggbStore[Number(i)]);
-      return html;
 
     function sanitizeSafeSvg(rawSvg) {
   const tpl = document.createElement("template");
@@ -3434,7 +3350,7 @@ ${contextText}`;
               </div>
               <span>Giải thích định luật, ý nghĩa đại lượng và ví dụ thực tế dễ hiểu</span>
             </button>
-            <button type="button" class="prompt-card" onclick="selectMode('diagnostic'); quickSend('Kiểm tra giúp em bài làm này: Một vật rơi tự do từ độ cao 20m (g = 10 m/s²), em tính thời gian rơi t = 20/10 = 2s có đúng không?')">
+            <button type="button" class="prompt-card" onclick="selectMode('diagnostic'); quickSend('Kiểm tra giúp tôi bài làm này: Một vật rơi tự do từ độ cao 20m (g = 10 m/s²), tôi tính thời gian rơi t = 20/10 = 2s có đúng không?')">
               <div class="prompt-card-top">
                 <svg class="ic ic-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
                 <strong>Chấm lỗi bài giải 3 bước</strong>
@@ -3448,7 +3364,7 @@ ${contextText}`;
               </div>
               <span>Luyện kỹ thuật Feynman: tự giải thích và nhận chấm 3 ý bản chất</span>
             </button>
-            <button type="button" class="prompt-card" onclick="selectMode('quiz'); quickSend('Ra cho em 1 câu hỏi trắc nghiệm Vật lý để kiểm tra kiến thức và giải thích chi tiết sau khi em chọn đáp án.')">
+            <button type="button" class="prompt-card" onclick="selectMode('quiz'); quickSend('Ra cho tôi 1 câu hỏi trắc nghiệm Vật lý để kiểm tra kiến thức và giải thích chi tiết sau khi tôi chọn đáp án.')">
               <div class="prompt-card-top">
                 <svg class="ic ic-lg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
                 <strong>Luyện trắc nghiệm nhanh</strong>
@@ -3481,7 +3397,7 @@ ${contextText}`;
         let mcqHtml = "";
         if (meta?.hasMcq) {
           mcqHtml = `<div class="mcq-bar">${["A", "B", "C", "D"].map(opt =>
-            `<button type="button" class="mcq-btn" onclick="quickSend('Em chọn đáp án ${opt}')">Chọn ${opt}</button>`
+            `<button type="button" class="mcq-btn" onclick="quickSend('Tôi chọn đáp án ${opt}')">Chọn ${opt}</button>`
           ).join("")}</div>`;
         }
         let hintHtml = "";
