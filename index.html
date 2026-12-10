@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>PhiTutor — Gia sư Vật lý AI SGK Cánh Diều (Lớp 6–12)</title>
+  <title>PhiTutor — Gia sư Vật lý AI SGK Cánh Diều (Lớp 6-12)</title>
 
   <!-- Fonts: Be Vietnam Pro + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -39,25 +39,77 @@
       --ease-fast: cubic-bezier(0.2, 0.8, 0.2, 1); --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
     }
     body.dark {
-      --bg: #141311; --surface: #1C1B18; --surface-2: #25231F; --surface-hover: #2E2B26;
-      --border: rgba(244, 240, 232, 0.10); --border-strong: rgba(244, 240, 232, 0.20);
-      --text: #F4F1EA; --text-2: #D6D1C7; --muted: #9C968B;
-      --primary: #7AA6D6; --primary-hover: #92B9E3;
-      --primary-soft: rgba(122, 166, 214, 0.14); --primary-border: rgba(122, 166, 214, 0.32);
-      --user-bubble: #26231D; --user-text: #F4F1EA; --bot-bubble: #1C1B18;
-      --ok-bg: rgba(16, 185, 129, 0.14); --ok-text: #34D399; --ok-border: rgba(16, 185, 129, 0.32);
-      --warn-bg: rgba(245, 158, 11, 0.14); --warn-text: #FBBF24; --warn-border: rgba(245, 158, 11, 0.32);
-      --err-bg: rgba(239, 68, 68, 0.14); --err-text: #F87171; --err-border: rgba(239, 68, 68, 0.32);
-      --shadow-xs: none; --shadow-sm: 0 1px 4px rgba(0,0,0,0.28);
-      --shadow: 0 8px 24px rgba(0,0,0,0.36); --shadow-lg: 0 18px 42px rgba(0,0,0,0.52);
-    }
+  --bg: #131314;
+  --surface: #1e1f20;
+  --surface-2: #282a2c;
+  --surface-hover: #2d2f31;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text: #e3e3e3;
+  --text-2: #c4c7c5;
+  --muted: #8e918f;
+  --primary: #8ab4f8;
+  --primary-hover: #a8c7fa;
+  --primary-soft: rgba(138, 180, 248, 0.14);
+  --primary-border: rgba(138, 180, 248, 0.35);
+  --user-bubble: #2b2c2f;
+  --user-text: #e3e3e3;
+  --bot-bubble: #1e1f20;
+  --ok-bg: rgba(16, 185, 129, 0.14);
+  --ok-text: #34d399;
+  --ok-border: rgba(16, 185, 129, 0.32);
+  --warn-bg: rgba(245, 158, 11, 0.14);
+  --warn-text: #fbbf24;
+  --warn-border: rgba(245, 158, 11, 0.32);
+  --err-bg: rgba(239, 68, 68, 0.14);
+  --err-text: #f87171;
+  --err-border: rgba(239, 68, 68, 0.32);
+  --shadow-xs: none;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 18px 42px rgba(0, 0, 0, 0.55);
+}
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { height: 100%; }
-    body {
-      font-family: var(--font-sans); background: var(--bg); color: var(--text);
-      height: 100dvh; display: flex; overflow: hidden; -webkit-font-smoothing: antialiased;
-    }
+   * {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+*::-webkit-scrollbar {
+  display: none;
+}
+
+/* Thu gọn Sidebar tối giản kiểu Gemini */
+#sidebar .side-group:has(.drive-card) { display: none !important; }
+#sidebar .new-chat-btn {
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  box-shadow: none;
+}
+#sidebar .new-chat-btn:hover {
+  background: var(--primary-soft);
+  border-color: var(--primary-border);
+}
+#sidebar .nav-item {
+  border-radius: 999px;
+  padding: 9px 14px;
+}
+#sidebar .history-item {
+  border-radius: 999px;
+  padding: 8px 12px;
+  border: none;
+  background: transparent;
+}
+#sidebar .history-item.active {
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 600;
+}
+#sidebar .history-time {
+  display: none;
+}
+}
     button, input, select, textarea { font-family: inherit; color: inherit; }
     :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
     .mono { font-family: var(--font-mono); }
@@ -536,7 +588,7 @@ body.dark .ob-tag { color: #141311; }
       <div class="brand-mark" aria-hidden="true">Φ</div>
       <div class="brand-copy">
         <strong>PhiTutor</strong>
-        <span>Gia sư Vật lý 7–12 · SGK Cánh Diều</span>
+        <span>Gia sư Vật lý 6-12 · SGK Cánh Diều</span>
       </div>
     </div>
 
@@ -647,7 +699,7 @@ body.dark .ob-tag { color: #141311; }
         <!-- CHỌN KHỐI LỚP -->
         <div class="pop-anchor">
           <button type="button" id="gradePillBtn" class="pill-select" onclick="toggleDropdown('gradePopover', this)" aria-expanded="false" aria-haspopup="true" aria-label="Chọn khối lớp Vật lý">
-            <span id="gradePillLabel">Lớp 7–12</span>
+            <span id="gradePillLabel">Lớp 6-12</span>
             <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
           <div id="gradePopover" class="popover popover-down grade-popover" role="dialog" aria-label="Chọn khối lớp">
@@ -774,11 +826,14 @@ body.dark .ob-tag { color: #141311; }
             </div>
           </div>
         </div>
+        <div style="text-align: center; font-size: 11.5px; color: var(--muted); margin-top: 6px;">
+  PhiTutor là trợ lý AI và có thể mắc sai sót. Hãy kiểm tra lại công thức và đáp số cùng SGK hoặc thầy cô.
+</div>
       </div>
     </section>
 
     <!-- ===================================================================
-         VIEW 2: SỔ TAY CÔNG THỨC & TRA CỨU SGK CÁNH DIỀU (7–12)
+         VIEW 2: SỔ TAY CÔNG THỨC & TRA CỨU SGK CÁNH DIỀU (6-12)
          =================================================================== -->
     <section id="view-handbook" class="view-pane" aria-label="Sổ tay Công thức và Tra cứu SGK">
       <div class="page-scroll">
@@ -786,10 +841,10 @@ body.dark .ob-tag { color: #141311; }
           <div class="page-head">
             <div>
               <h2>Sổ tay Công thức &amp; Tra cứu SGK Cánh Diều</h2>
-              <p>Tra cứu hệ thống công thức Lớp 7–12, ghim phần hay nhầm hoặc tự ghi chú theo từng hồ sơ.</p>
+              <p>Tra cứu hệ thống công thức Lớp 6-12, ghim phần hay nhầm hoặc tự ghi chú theo từng hồ sơ.</p>
             </div>
             <div class="tabs" style="border-bottom:none; padding-bottom:0;">
-              <button type="button" id="hbTabLibrary" class="tab-btn active" onclick="switchHandbookView('library')">Kho SGK (7–12)</button>
+              <button type="button" id="hbTabLibrary" class="tab-btn active" onclick="switchHandbookView('library')">Kho SGK (6-12)</button>
               <button type="button" id="hbTabPersonal" class="tab-btn" onclick="switchHandbookView('personal')">Sổ tay của tôi</button>
             </div>
           </div>
@@ -811,7 +866,7 @@ body.dark .ob-tag { color: #141311; }
             <div class="personal-banner">
               <div>
                 <strong id="personalOwnerTitle" style="font-size:14px;">Sổ tay cần ôn của Học sinh mặc định</strong>
-                <div style="font-size:12.5px; color:var(--muted); margin-top:2px;">Ghim công thức từ Kho 7–12 hoặc lưu bài giải từ khung chat để luyện lại trước giờ kiểm tra.</div>
+                <div style="font-size:12.5px; color:var(--muted); margin-top:2px;">Ghim công thức từ Kho 6-12 hoặc lưu bài giải từ khung chat để luyện lại trước giờ kiểm tra.</div>
               </div>
               <div style="display:flex; gap:8px; flex-wrap:wrap;">
                 <button type="button" class="btn" onclick="toggleCustomNoteForm()">+ Tự ghi chú</button>
@@ -830,7 +885,7 @@ body.dark .ob-tag { color: #141311; }
               <textarea id="noteContent" rows="3" class="hb-search" placeholder="Ghi lại công thức hay quên hoặc điều kiện áp dụng (hỗ trợ LaTeX dạng $v = s/t$)..."></textarea>
               <div style="display:flex; justify-content:flex-end; gap:8px;">
                 <button type="button" class="btn" onclick="toggleCustomNoteForm()">Hủy</button>
-                <button type="button" class="btn btn-primary" onclick="saveCustomNote()">Lưu vào Sổ tay</button>
+<button type="button" class="btn btn-primary" onclick="saveCustomNote()">Lưu vào Sổ tay</button>
               </div>
             </div>
 
@@ -964,7 +1019,7 @@ body.dark .ob-tag { color: #141311; }
           <label for="profileSelector">Hồ sơ học sinh (Sổ tay cá nhân lưu riêng theo từng hồ sơ)</label>
           <div style="display:flex; gap:6px;">
             <select id="profileSelector" style="flex:1;" onchange="loadSelectedProfile()"></select>
-            <button type="button" class="btn" onclick="createNewProfile()">+ Thêm hồ sơ</button>
+<button type="button" class="btn" onclick="createNewProfile()">+ Thêm hồ sơ</button>
           </div>
         </div>
 
@@ -1027,7 +1082,7 @@ body.dark .ob-tag { color: #141311; }
 
         <div id="guide-principles" class="tab-pane active">
           <div class="guide-intro">
-            Gia sư AI bám sát SGK <strong>Vật lý Cánh Diều (Lớp 7–12)</strong>, ưu tiên đối chiếu hình ảnh gốc trong sách để giúp bạn <strong>hiểu rõ bản chất hiện tượng</strong> và rèn tư duy tự giải.
+            Gia sư AI bám sát SGK <strong>Vật lý Cánh Diều (Lớp 6-12)</strong>, ưu tiên đối chiếu hình ảnh gốc trong sách để giúp bạn <strong>hiểu rõ bản chất hiện tượng</strong> và rèn tư duy tự giải.
           </div>
           <div class="principle-card">
             <div class="principle-num">1</div>
@@ -1139,7 +1194,7 @@ body.dark .ob-tag { color: #141311; }
       <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
         <div class="brand-mark" style="width:36px; height:36px;">Φ</div>
         <div>
-          <div class="ob-title" style="margin-bottom:0;">PhiTutor — Vật lý Cánh Diều</div>
+          <div class="ob-title" style="margin-bottom:0;">PhiTutor — Vật lý Cánh Diều</div>  
           <div style="font-size:12px; color:var(--muted);">Nền tảng học tập &amp; giải bài tập Vật lý 6–12</div>
         </div>
       </div>
@@ -1235,9 +1290,9 @@ body.dark .ob-tag { color: #141311; }
               <input type="text" id="forgotOtpInput" maxlength="6" placeholder="VD: 482910" />
             </div>
             <div class="form-group">
-              <label for="forgotNewPass">Mật khẩu mới</label>
-              <input type="password" id="forgotNewPass" minlength="6" placeholder="Ít nhất 6 ký tự" />
-            </div>
+  <label for="forgotNewPass">Mật khẩu mới</label>
+  <input type="password" id="forgotNewPass" minlength="6" placeholder="Ít nhất 6 ký tự" />
+</div>
           </div>
           <button type="submit" class="btn btn-primary" style="width:100%; min-height:40px;">
             Đặt lại mật khẩu &amp; Đăng nhập →
@@ -1981,7 +2036,7 @@ body.dark .ob-tag { color: #141311; }
     document.querySelectorAll(".grade-all-btn, .grade-btn").forEach(btn => {
       btn.classList.toggle("active", btn.dataset.grade === state.grade);
     });
-    const gradeLabel = state.grade === "all" ? "Lớp 7–12" : `Lớp ${state.grade}`;
+    const gradeLabel = state.grade === "all" ? "Lớp 6-12" : `Lớp ${state.grade}`;
     const gradePillLabel = document.getElementById("gradePillLabel");
     if (gradePillLabel) gradePillLabel.textContent = gradeLabel;
 
@@ -3394,7 +3449,7 @@ body.dark .ob-tag { color: #141311; }
     prof.customNotes.unshift({
       id: "note_" + Date.now(),
       title,
-      grade: state.grade === "all" ? "7–12" : state.grade,
+      grade: state.grade === "all" ? "6-12" : state.grade,
       content: entry.rawReply,
       createdAt: new Date().toISOString()
     });
@@ -3422,10 +3477,10 @@ body.dark .ob-tag { color: #141311; }
       listEl.innerHTML = `
         <div class="formula-card" style="text-align:center; padding:26px;">
           <p style="font-size:13.5px; color:var(--muted); margin-bottom:12px;">
-            Sổ tay của bạn chưa có mục nào. Hãy ghim công thức còn hay nhầm từ Kho SGK 7–12 hoặc tự ghi chú tại đây.
+            Sổ tay của bạn chưa có mục nào. Hãy ghim công thức còn hay nhầm từ Kho SGK 6-12 hoặc tự ghi chú tại đây.
           </p>
           <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-primary" onclick="switchHandbookView('library')">Mở Kho SGK (7–12)</button>
+            <button type="button" class="btn btn-primary" onclick="switchHandbookView('library')">Mở Kho SGK (6-12)</button>
             <button type="button" class="btn" onclick="toggleCustomNoteForm()">+ Tự ghi chú phần hay quên</button>
           </div>
         </div>`;
@@ -3621,7 +3676,7 @@ body.dark .ob-tag { color: #141311; }
       <div class="history-item ${c.id === activeConvId ? "active" : ""}" onclick="loadConversation('${c.id}')">
         <div class="history-meta">
           <div class="history-title">${escapeHtml(c.title)}</div>
-          <div class="history-time">${formatDateTimeVN(c.updatedAt)} · ${c.grade === "all" ? "7–12" : "L" + c.grade}</div>
+          <div class="history-time">${formatDateTimeVN(c.updatedAt)} · ${c.grade === "all" ? "6-12" : "L" + c.grade}</div>
         </div>
         <button type="button" class="history-del" aria-label="Xóa cuộc trò chuyện này" title="Xóa" onclick="event.stopPropagation(); deleteConversation('${c.id}')">
           <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -4085,7 +4140,9 @@ body.dark .ob-tag { color: #141311; }
   - Hãy lồng ghép một mục nhỏ nổi bật **Khởi động nhanh 10 giây** (1 câu hỏi siêu ngắn về ${drillExample} gắn với bài đang hỏi) trước hoặc ở cuối phản hồi để giúp học sinh rèn phản xạ nền tảng, tránh lặp lại lỗi cũ.`;
     }
 
+    const pedagogyFlowInstruction = `\nMẠCH TRÌNH BÀY SƯ PHẠM:\n- Trình bày rõ ràng, mạch lạc theo mạch tư duy sư phạm: Bản chất vật lý -> Công thức & điều kiện áp dụng -> Các bước giải chi tiết -> Kiểm tra đơn vị SI và lưu ý sai sót.`;
     return `Bạn là Gia sư AI Vật lý chuyên biệt cho Chương trình GDPT 2018 (bộ sách Cánh Diều, ${gradeNote}).
+    ${modeInstruction}${prereqInstruction}${pedagogyFlowInstruction}
   Hồ sơ học sinh hiện tại: ${prof.name} (${prof.level}).${weakLine}
 
   KỸ THUẬT RÀNG BUỘC TÀI LIỆU (hệ thống Ethel):
@@ -4830,7 +4887,7 @@ body.dark .ob-tag { color: #141311; }
 
   function renderDataMiningModal() {
     document.getElementById("edaSummary").innerHTML =
-      `Tổng đoạn kiến thức chuẩn hóa: <strong>${KNOWLEDGE_BASE.length} chunks</strong> (Lớp 7–12) · Tổng lượt tương tác đã ghi nhận: <strong>${dmLogs.length}</strong>.`;
+      `Tổng đoạn kiến thức chuẩn hóa: <strong>${KNOWLEDGE_BASE.length} chunks</strong> (Lớp 6-12) · Tổng lượt tương tác đã ghi nhận: <strong>${dmLogs.length}</strong>.`;
 
     const gradeCounts = {};
     KNOWLEDGE_BASE.forEach(k => { gradeCounts[k.grade] = (gradeCounts[k.grade] || 0) + 1; });
@@ -5039,17 +5096,48 @@ const GOOGLE_AUTH_CLIENT_ID = "";
 
 const PROMPT_TEMPLATES_BY_LEVEL = {
   thcs: [
-    { tag: "Hỏi bài SGK", text: "Giải thích giúp em nội dung và hình vẽ ở bài [tên bài hoặc số trang SGK] theo sách KHTN dễ hiểu nhất." },
-    { tag: "Hiện tượng đời sống", text: "Tại sao trong thực tế lại có hiện tượng [mô tả hiện tượng, VD: tàu sắt nổi được trên nước]? Giải thích theo kiến thức Vật lý." },
-    { tag: "Gợi ý giải bài", text: "Em đang làm bài: [dán đề bài hoặc chụp ảnh]. Đừng đưa ngay đáp số, hãy gợi ý từng bước để em tự tính nhé." },
-    { tag: "Tóm tắt & Công thức", text: "Tóm tắt giúp em các ý chính, công thức và cách đổi đơn vị chuẩn của bài [tên bài học]." },
-    { tag: "Luyện tập", text: "Ra cho em 1 câu hỏi trắc nghiệm ngắn về bài [tên bài học] để em tự kiểm tra kiến thức." }
+    {
+      tag: "Hiểu bản chất SGK",
+      text: "Đóng vai giáo viên Vật lý THCS, hãy giải thích nội dung bài [tên bài / số trang SGK]: (1) Nêu hiện tượng cốt lõi bằng ví dụ thực tế quen thuộc, (2) Giải thích ý nghĩa các đại lượng và đơn vị đo, (3) Cho 1 ví dụ minh họa có lời giải từng bước."
+    },
+    {
+      tag: "Giải thích hiện tượng",
+      text: "Tại sao trong thực tế lại xảy ra hiện tượng [mô tả hiện tượng, VD: tàu bằng thép nặng hàng nghìn tấn vẫn nổi trên mặt nước]? Hãy giải thích ngắn gọn theo đúng định luật Vật lý và chỉ ra yếu tố quyết định."
+    },
+    {
+      tag: "Gợi ý giải từng bước",
+      text: "Em đang giải bài tập sau: [dán đề bài hoặc đính kèm ảnh]. Đừng đưa ngay đáp số cuối cùng; hãy tóm tắt dữ kiện, nhắc công thức liên quan và gợi ý từng bước để em tự tính."
+    },
+    {
+      tag: "Sơ đồ tóm tắt bài",
+      text: "Hệ thống hóa kiến thức trọng tâm của bài [tên bài học] thành 3 phần: Ý chính cần nhớ, Bảng công thức kèm đơn vị chuẩn SI, và 2 lỗi sai học sinh thường mắc phải."
+    },
+    {
+      tag: "Luyện tập nhanh",
+      text: "Tạo cho em 3 câu hỏi trắc nghiệm từ dễ đến vận dụng về bài [tên bài học]. Chỉ hiện câu hỏi trước, sau khi em trả lời mới chấm điểm và giải thích chi tiết từng đáp án."
+    }
   ],
   thpt: [
-    { tag: "Phân tích hình/đồ thị", text: "Hãy phân tích các đại lượng, trục tọa độ và dụng cụ thí nghiệm trong hình SGK bài [tên bài / trang]." },
-    { tag: "Phương pháp giải", text: "Nêu phương pháp giải, điều kiện áp dụng công thức và các bẫy hay gặp ở dạng bài [tên dạng bài]." },
-    { tag: "Chấm lỗi bài làm", text: "Kiểm tra giúp em lời giải sau xem em bị nhầm dấu vectơ, đơn vị hay công thức ở bước nào: [dán bài làm]." },
-    { tag: "Ôn tập chương", text: "Hệ thống hóa toàn bộ công thức trọng tâm và mối liên hệ giữa các đại lượng trong [tên chương]." }
+    {
+      tag: "Phân tích thí nghiệm & Đồ thị",
+      text: "Phân tích chi tiết hình vẽ / đồ thị trong bài [tên bài / trang SGK]: (1) Xác định ý nghĩa vật lý của các trục tọa độ và độ dốc, (2) Mô tả mối liên hệ giữa các đại lượng, (3) Nêu các câu hỏi khai thác đồ thị thường gặp trong đề thi."
+    },
+    {
+      tag: "Phương pháp giải dạng bài",
+      text: "Xây dựng quy trình giải chuẩn cho dạng bài [tên dạng bài]: (1) Dấu hiệu nhận biết, (2) Công thức gốc và điều kiện áp dụng, (3) Quy ước dấu / chọn hệ quy chiếu, (4) Các bẫy đổi đơn vị hoặc trường hợp đặc biệt."
+    },
+    {
+      tag: "Chấm & Sửa lỗi bài làm",
+      text: "Kiểm tra lời giải dưới đây của em theo 3 bước: (1) Xác nhận phần đã làm đúng, (2) Chỉ chính xác dòng bị nhầm dấu vectơ, công thức hoặc đơn vị, (3) Hướng dẫn cách trình bày lại cho đạt điểm tối đa: [dán bài làm]."
+    },
+    {
+      tag: "Tổng ôn chương",
+      text: "Tổng hợp toàn bộ hệ thống công thức của [tên chương], phân nhóm theo từng chuyên đề nhỏ, chỉ rõ mối liên hệ biến đổi giữa các công thức và lưu ý về đơn vị đo."
+    },
+    {
+      tag: "Phản biện tư duy (Feynman)",
+      text: "Em sẽ thử giải thích lại khái niệm [tên định luật / hiện tượng] theo cách hiểu của em. Thầy/cô hãy lắng nghe, đặt câu hỏi vặn lại chỗ em hiểu chưa sâu và giúp em hoàn thiện lời giải thích chuẩn xác."
+    }
   ]
 };
 
