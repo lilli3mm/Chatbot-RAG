@@ -449,6 +449,81 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
+    /* ===== PHÂN QUYỀN ADMIN / HỌC SINH & ONBOARDING 3 BƯỚC ===== */
+body:not(.is-admin) .admin-only { display: none !important; }
+
+.admin-badge-btn {
+  background: var(--warn-bg) !important;
+  color: var(--warn-text) !important;
+  border-color: var(--warn-border) !important;
+  font-weight: 600;
+}
+
+.ob-backdrop {
+  position: fixed; inset: 0; background: rgba(20, 19, 17, 0.68);
+  backdrop-filter: blur(4px); z-index: 160;
+  display: none; align-items: center; justify-content: center; padding: 16px;
+}
+.ob-backdrop.open { display: flex; }
+.ob-card {
+  background: var(--surface); color: var(--text);
+  border: 1px solid var(--border-strong); border-radius: var(--r-lg);
+  max-width: 620px; width: 100%; max-height: 90dvh; overflow-y: auto;
+  padding: 24px 26px; box-shadow: var(--shadow-lg);
+  animation: popln 0.18s var(--ease-smooth);
+}
+.ob-step { display: none; }
+.ob-step.active { display: block; }
+.ob-stepper {
+  display: flex; gap: 6px; margin-bottom: 16px;
+}
+.ob-dot {
+  flex: 1; height: 4px; border-radius: 99px; background: var(--surface-2);
+}
+.ob-dot.active { background: var(--primary); }
+.ob-title { font-size: 1.25rem; font-weight: 700; margin-bottom: 6px; }
+.ob-sub { font-size: 13.5px; color: var(--muted); line-height: 1.55; margin-bottom: 16px; }
+
+.ob-level-label {
+  font-size: 11px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.05em; color: var(--muted); margin: 12px 0 8px;
+}
+.ob-grade-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.ob-grade-btn {
+  min-height: 42px; border-radius: var(--r-sm); border: 1px solid var(--border-strong);
+  background: var(--bg); font-weight: 600; font-size: 13.5px; cursor: pointer;
+  transition: all 0.14s;
+}
+.ob-grade-btn:hover, .ob-grade-btn.active {
+  background: var(--primary); border-color: var(--primary); color: #FAF9F6;
+}
+body.dark .ob-grade-btn.active { color: #141311; }
+
+.ob-guide-tip {
+  background: var(--primary-soft); border: 1px solid var(--primary-border);
+  border-radius: var(--r-md); padding: 12px 14px; font-size: 13px;
+  line-height: 1.55; margin-bottom: 14px;
+}
+.ob-guide-tip ul { margin: 6px 0 0 18px; }
+.ob-prompt-list {
+  display: flex; flex-direction: column; gap: 8px;
+  max-height: 250px; overflow-y: auto; margin-bottom: 14px;
+}
+.ob-prompt-item {
+  text-align: left; padding: 10px 13px; border-radius: var(--r-sm);
+  border: 1px solid var(--border-strong); background: var(--bg);
+  cursor: pointer; font-size: 13px; line-height: 1.45; transition: all 0.14s;
+}
+.ob-prompt-item:hover {
+  border-color: var(--primary); background: var(--primary-soft);
+}
+.ob-tag {
+  display: inline-block; font-size: 11px; font-weight: 700;
+  padding: 1px 8px; border-radius: 999px; background: var(--primary);
+  color: #FAF9F6; margin-right: 6px;
+}
+body.dark .ob-tag { color: #141311; }
+@media (max-width: 520px) { .ob-grade-grid { grid-template-columns: repeat(2, 1fr); } }
   </style>
 </head><body>
   <div id="sidebarBackdrop" class="sidebar-backdrop" onclick="toggleSidebar()" aria-hidden="true"></div>
@@ -485,7 +560,7 @@
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6.5L4.8 18.4A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.6L14 9.5V3"/><path d="M8.5 14h7"/></svg>
           <span>Phòng thí nghiệm ảo</span>
         </button>
-        <button type="button" id="navBtn-kpdl" class="nav-item" onclick="switchMainView('kpdl')">
+        <button type="button" id="navBtn-kpdl" class="nav-item admin-only" onclick="switchMainView('kpdl')">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
           <span>Thống kê KPDL</span>
         </button>
@@ -615,6 +690,12 @@
       </div>
 
       <div class="topbar-right">
+        <button type="button" id="adminExitBadge" class="btn admin-badge-btn admin-only" onclick="toggleAdminMode(false)" title="Thoát chế độ Quản trị">
+  Admin (Thoát)
+</button>
+<button type="button" class="btn" onclick="openOnboardingModal(3)" title="Xem hướng dẫn và chọn câu hỏi mẫu theo lớp">
+  <span class="hide-sm">Prompt mẫu</span>
+</button>
         <button type="button" id="headerHandbookBtn" class="btn" onclick="switchMainView('handbook')" title="Mở Sổ tay Công thức (Ctrl + K)">
           <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
           <span class="hide-sm" id="headerHandbookLabel">Sổ tay</span>
@@ -786,7 +867,7 @@
     <!-- ===================================================================
          VIEW 4: THỐNG KÊ KHAI PHÁ DỮ LIỆU & ĐÁNH GIÁ MÔ HÌNH RAG
          =================================================================== -->
-    <section id="view-kpdl" class="view-pane" aria-label="Thống kê Khai phá dữ liệu và Đánh giá mô hình">
+    <section id="view-kpdl" class="view-pane admin-only" aria-label="Thống kê Khai phá dữ liệu và Đánh giá mô hình">
       <div class="page-scroll">
         <div class="page-inner">
           <div class="page-head">
@@ -856,28 +937,24 @@
           </div>
         </div>
 
-        <div style="background:var(--bg); border:1px solid var(--border); padding:10px 12px; border-radius:var(--r-sm); display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
-          <div style="font-size:12px; color:var(--muted); flex:1; min-width:200px;">
-            <strong>Chia sẻ lúc demo:</strong> Tạo link tự nạp Key cho thành viên nhóm hoặc giảng viên bấm vào là dùng ngay.
-          </div>
-          <button type="button" class="btn" onclick="copyAutoKeyShareLink()">Tạo link tự nạp Key</button>
-        </div>
-
-        <hr style="border:none; border-top:1px solid var(--border);" />
-
-        <!-- CẤU HÌNH GOOGLE DRIVE PICKER API (CÁCH 2) -->
-        <div class="form-group">
-          <label for="cfgDriveClientId">Google Drive OAuth Client ID (tùy chọn — mở cửa sổ chọn file từ Drive)</label>
-          <input type="text" id="cfgDriveClientId" placeholder="VD: 1234567890-abcxyz.apps.googleusercontent.com" />
-          <span style="font-size:11.5px; color:var(--muted); line-height:1.45;">
-            Tạo miễn phí tại Google Cloud Console (bật <strong>Google Drive API</strong> &amp; <strong>Google Picker API</strong>, thêm miền <code class="mono">https://lilli3mm.github.io</code> vào Authorized JavaScript origins).
-          </span>
-        </div>
-        <div class="form-group">
-          <label for="cfgDriveApiKey">Google Picker API Key (tùy chọn — cùng project Google Cloud với Client ID)</label>
-          <input type="password" id="cfgDriveApiKey" placeholder="Dán API Key có bật Google Picker API (hoặc để trống nếu dùng danh sách Drive trực tiếp)" />
-        </div>
-
+        <div class="admin-only" style="background:var(--bg); border:1px solid var(--border); padding:10px 12px; border-radius:var(--r-sm); display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+  <div style="font-size:12px; color:var(--muted); flex: 1; min-width:200px;">
+    <strong>Chia sẻ lúc demo:</strong> Tạo link tự nạp Key cho thành viên nhóm hoặc giảng viên bấm vào là dùng ngay.
+  </div>
+  <button type="button" class="btn" onclick="copyAutoKeyShareLink()">Tạo link tự nạp Key</button>
+</div>
+<hr class="admin-only" style="border:none; border-top:1px solid var(--border);" />
+<!-- CẤU HÌNH GOOGLE DRIVE PICKER API (CÁCH 2) -->
+<div class="form-group admin-only">
+  <label for="cfgDriveClientId">Google Drive OAuth Client ID (tùy chọn mở cửa sổ chọn file từ Drive)</label>
+  <input type="text" id="cfgDriveClientId" placeholder="VD: 1234567890-abcxyz.apps.googleusercontent.com" />
+  <span style="font-size: 11.5px; color:var(--muted); line-height:1.45;">
+    Tạo miễn phí tại Google Cloud Console (bật <strong>Google Drive API</strong> &amp; <strong>Google Picker API</strong>, thêm miền <code class="mono">https://lilli3mm.github.io</code> vào Authorized JavaScript origins).
+  </span>
+</div>
+<div class="form-group admin-only">
+  <label for="cfgDriveApiKey">Google Picker API Key (tùy chọn – cùng project Google Cloud với Client ID)</label>
+  <input type="password" id="cfgDriveApiKey" placeholder="Dán API Key có bật Google Picker API (hoặc để trống nếu dùng danh sách Drive trực tiếp)" /></div>
         <hr style="border:none; border-top:1px solid var(--border);" />
 
         <div class="form-group">
@@ -1044,7 +1121,86 @@
 
   <!-- TOAST THÔNG BÁO (HỖ TRỢ HOÀN TÁC UNDO) -->
   <div id="toastStack" class="toast-stack" aria-live="polite"></div>
-  <script>
+
+<!-- MODAL CHÀO MỪNG 3 BƯỚC: ĐĂNG NHẬP -> CHỌN LỚP -> HƯỚNG DẪN & PROMPT MẪU -->
+<div id="onboardingModal" class="ob-backdrop" role="dialog" aria-modal="true" aria-label="Thiết lập học tập ban đầu">
+  <div class="ob-card">
+    <div class="ob-stepper">
+      <div id="obDot1" class="ob-dot active"></div>
+      <div id="obDot2" class="ob-dot"></div>
+      <div id="obDot3" class="ob-dot"></div>
+    </div>
+
+    <!-- BƯỚC 1: ĐĂNG KÝ / LIÊN KẾT TÀI KHOẢN -->
+    <div id="obStep1" class="ob-step active">
+      <div class="ob-title">Chào mừng đến với Sổ tay Vật lý AI Cánh Diều</div>
+      <div class="ob-sub">Nhập tên của em hoặc liên kết tài khoản Google để hệ thống lưu lại lớp học, sổ tay công thức và gợi ý bài tập phù hợp.</div>
+      
+      <div class="form-group" style="margin-bottom:10px;">
+        <label for="obNameInput">Họ tên hoặc biệt danh của em</label>
+        <input type="text" id="obNameInput" placeholder="Ví dụ: Minh Anh" />
+      </div>
+      <div class="form-group" style="margin-bottom:10px;">
+        <label for="obEmailInput">Email Google (không bắt buộc – dùng để liên kết tài khoản)</label>
+        <input type="email" id="obEmailInput" placeholder="Ví dụ: hocsinh@gmail.com" />
+      </div>
+      <div class="form-group" style="margin-bottom:14px;">
+        <label for="obLevelInput">Mức độ giải thích mong muốn</label>
+        <select id="obLevelInput">
+          <option value="Mức Cơ bản">Mức Cơ bản (Giải thích chậm, từng bước dễ hiểu)</option>
+          <option value="Mức Khá" selected>Mức Khá (Chuẩn SGK Cánh Diều &amp; vận dụng)</option>
+          <option value="Mức Giỏi">Mức Giỏi (Đào sâu bản chất &amp; bài tập nâng cao)</option>
+        </select>
+      </div>
+      <button type="button" class="btn btn-primary" style="width:100%; min-height:42px;" onclick="submitOnboardingStep1()">
+        Tiếp tục chọn lớp →
+      </button>
+    </div>
+
+    <!-- BƯỚC 2: CHỌN LỚP (THCS 6-9 & THPT 10-12) -->
+    <div id="obStep2" class="ob-step">
+      <div class="ob-title">Bạn đang học lớp mấy?</div>
+      <div class="ob-sub">Gia sư AI sẽ tự động lọc kiến thức, hình ảnh SGK Cánh Diều và câu hỏi mẫu đúng với trình độ lớp của em.</div>
+
+      <div class="ob-level-label">Trung học cơ sở (KHTN – Phân môn Vật lý)</div>
+      <div class="ob-grade-grid">
+        <button type="button" class="ob-grade-btn" onclick="chooseOnboardingGrade('6')">Lớp 6</button>
+        <button type="button" class="ob-grade-btn" onclick="chooseOnboardingGrade('7')">Lớp 7</button>
+        <button type="button" class="ob-grade-btn" onclick="chooseOnboardingGrade('8')">Lớp 8</button>
+        <button type="button" class="ob-grade-btn" onclick="chooseOnboardingGrade('9')">Lớp 9</button>
+      </div>
+
+      <div class="ob-level-label">Trung học phổ thông (Môn Vật lý)</div>
+      <div class="ob-grade-grid">
+        <button type="button" class="ob-grade-btn" onclick="chooseOnboardingGrade('10')">Lớp 10</button>
+        <button type="button" class="ob-grade-btn" onclick="chooseOnboardingGrade('11')">Lớp 11</button>
+        <button type="button" class="ob-grade-btn" onclick="chooseOnboardingGrade('12')">Lớp 12</button>
+      </div>
+    </div>
+
+    <!-- BƯỚC 3: HƯỚNG DẪN SỬ DỤNG & PROMPT MẪU CHUẨN THEO LỚP -->
+    <div id="obStep3" class="ob-step">
+      <div class="ob-title">Hướng dẫn sử dụng &amp; Prompt mẫu (<span id="obGradeLabel">Lớp 8</span>)</div>
+      <div class="ob-guide-tip">
+        <strong>3 bước hỏi Gia sư AI hiệu quả cho học sinh:</strong>
+        <ul>
+          <li><strong>Bước 1:</strong> Bấm chọn một <strong>câu hỏi mẫu bên dưới</strong> để hệ thống điền sẵn cấu trúc chuẩn vào khung chat.</li>
+          <li><strong>Bước 2:</strong> Thay nội dung trong ngoặc vuông <code class="mono">[...]</code> bằng tên bài, số trang SGK hoặc đề bài của em.</li>
+          <li><strong>Bước 3:</strong> Có thể chụp ảnh bài làm hoặc hình trong sách gửi kèm để AI chỉ chỗ sai từng bước.</li>
+        </ul>
+      </div>
+
+      <div id="obPromptContainer" class="ob-prompt-list"></div>
+
+      <div style="display:flex; gap:8px; justify-content:space-between;">
+        <button type="button" class="btn" onclick="openOnboardingModal(2)">← Đổi lớp khác</button>
+        <button type="button" class="btn btn-primary" style="flex:1;" onclick="closeOnboardingModal()">Đã hiểu, vào khung chat</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
   /* =========================================================================
      1. KHO LÝ THUYẾT & CÔNG THỨC TRỌNG TÂM SGK CÁNH DIỀU (LỚP 7 - 12)
      ========================================================================= */
@@ -4217,25 +4373,25 @@
 
         const hasLog = meta.logIndex !== undefined && dmLogs[meta.logIndex];
         toolsHtml = `
-          <div class="bot-tools">
-            <button type="button" class="chip-btn" onclick="copyBotReply('${msgId}', this)">Chép lời giải</button>
-            <button type="button" class="chip-btn" onclick="saveBotMsgToHandbook('${msgId}', this)">Lưu sổ tay</button>
-            <button type="button" class="chip-btn" onclick="toggleSubPanel('${msgId}_rag', this)">Nguồn RAG (${Number(meta.retrieved[0]?.score || 0).toFixed(2)})</button>
-            ${hasLog ? `<button type="button" class="chip-btn" onclick="toggleSubPanel('${msgId}_rubric', this)">Rubric &amp; Nhãn lỗi</button>` : ""}
-            <span style="color:var(--muted); margin-left:auto; font-size:11.5px;">Nhãn: <strong id="${msgId}_errLabel">${escapeHtml(meta.errorType)}</strong></span>
-          </div>
-          <div id="${msgId}_rag" class="collapse-wrap"><div class="collapse-inner"><div class="sub-panel">${ragList}</div></div></div>
-          ${hasLog ? `
-          <div id="${msgId}_rubric" class="collapse-wrap"><div class="collapse-inner"><div class="sub-panel">
-            <div class="rubric-grid">
-              <div><label>1. Chính xác Vật lý (1–5)</label><select id="${msgId}_r1">${[5,4,3,2,1].map(n => `<option value="${n}">${n} điểm</option>`).join("")}</select></div>
-              <div><label>2. Bám sát SGK Cánh Diều</label><select id="${msgId}_r2">${[5,4,3,2,1].map(n => `<option value="${n}">${n} điểm</option>`).join("")}</select></div>
-              <div><label>3. Tính gợi mở sư phạm</label><select id="${msgId}_r3">${[5,4,3,2,1].map(n => `<option value="${n}">${n} điểm</option>`).join("")}</select></div>
-              <div><label>Phân loại lỗi học sinh</label><select id="${msgId}_err">${errOptions}</select></div>
-            </div>
-            <button type="button" class="btn btn-primary" style="min-height:32px; padding:4px 10px; font-size:12px;" onclick="saveRubric(${meta.logIndex}, '${msgId}')">Lưu vào Log KPDL</button>
-            <span id="${msgId}_saved" style="color:var(--ok-text); font-size:12px; margin-left:8px;"></span>
-          </div></div></div>` : ""}`;
+      <div class="bot-tools">
+        <button type="button" class="chip-btn" onclick="copyBotReply('${msgId}', this)">Chép lời giải</button>
+        <button type="button" class="chip-btn" onclick="saveBotMsgToHandbook('${msgId}', this)">Lưu sổ tay</button>
+        <button type="button" class="chip-btn admin-only" onclick="toggleSubPanel('${msgId}_rag', this)">Nguồn RAG (${Number(meta.retrieved[0]?.score || 0).toFixed(2)})</button>
+        ${hasLog ? `<button type="button" class="chip-btn admin-only" onclick="toggleSubPanel('${msgId}_rubric', this)">Rubric &amp; Nhãn lỗi</button>` : ""}
+        <span class="admin-only" style="color:var(--muted); margin-left:auto; font-size:11.5px;">Nhãn: <strong id="${msgId}_errLabel">${escapeHtml(meta.errorType)}</strong></span>
+      </div>
+      <div id="${msgId}_rag" class="collapse-wrap"><div class="collapse-inner"><div class="sub-panel">${ragList}</div></div></div>
+      ${hasLog ? `
+      <div id="${msgId}_rubric" class="collapse-wrap"><div class="collapse-inner"><div class="sub-panel">
+        <div class="rubric-grid">
+          <div><label>1. Chính xác Vật lý (1–5)</label><select id="${msgId}_r1">${[5,4,3,2,1].map(n => `<option value="${n}">${n} điểm</option>`).join("")}</select></div>
+          <div><label>2. Bám sát SGK Cánh Diều</label><select id="${msgId}_r2">${[5,4,3,2,1].map(n => `<option value="${n}">${n} điểm</option>`).join("")}</select></div>
+          <div><label>3. Tính gợi mở sư phạm</label><select id="${msgId}_r3">${[5,4,3,2,1].map(n => `<option value="${n}">${n} điểm</option>`).join("")}</select></div>
+          <div><label>Phân loại lỗi học sinh</label><select id="${msgId}_err">${errOptions}</select></div>
+        </div>
+        <button type="button" class="btn btn-primary" style="min-height:32px; padding:4px 10px; font-size:12px;" onclick="saveRubric(${meta.logIndex}, '${msgId}')">Lưu vào Log KPDL</button>
+        <span id="${msgId}_saved" style="color:var(--ok-text); font-size:12px; margin-left:8px;"></span>
+      </div></div></div>` : ""}`;
       }
 
       wrap.innerHTML = `
@@ -4722,17 +4878,227 @@
     document.getElementById("dm-" + name)?.classList.add("active");
   }
 
-  /* KHỞI CHẠY ỨNG DỤNG */
-  applyTheme(state.theme);
-  if (window.innerWidth <= 768) document.getElementById("sidebar").classList.add("collapsed");
-  checkAutoImportKeyFromHash();
+ /* =========================================================================
+     10. NẠP DỮ LIỆU THẬT ViVQA-MMKG TỪ GOOGLE DRIVE (mmkg_dataset.json)
+     ========================================================================= */
+  let MMKG_UNANSWERABLE = [];
+
+  async function loadExternalMmkgDataset() {
+    try {
+      const res = await fetch("mmkg_dataset.json");
+      if (!res.ok) return;
+      const payload = await res.json();
+      const nodes = Array.isArray(payload) ? payload : (payload.nodes || []);
+      if (!nodes.length) return;
+
+      KNOWLEDGE_BASE.length = 0;
+      nodes.forEach(n => {
+        KNOWLEDGE_BASE.push(n);
+        if (Array.isArray(n.related_images) && n.related_images.length) {
+          SGK_IMAGE_DATASET[n.id] = n.related_images;
+        }
+      });
+
+      if (Array.isArray(payload.eval_samples) && payload.eval_samples.length) {
+        BENCHMARK_QUERIES.length = 0;
+        payload.eval_samples.slice(0, 60).forEach(s => {
+          BENCHMARK_QUERIES.push({ query: s.question, expectedId: s.expected_id });
+        });
+      }
+      if (Array.isArray(payload.unanswerable_samples)) {
+        MMKG_UNANSWERABLE = payload.unanswerable_samples;
+      }
+
+      // Xây dựng lại chỉ mục TF-IDF trên toàn bộ dữ liệu thật từ Sheet
+      const docsTokens = KNOWLEDGE_BASE.map(doc =>
+        normalizeAndTokenize(`${doc.title} ${doc.title} ${doc.chapter} lớp ${doc.grade} ${doc.theory} ${doc.conditions} ${(doc.concepts || []).join(" ")}`)
+      );
+      const df = {};
+      docsTokens.forEach(tokens => new Set(tokens).forEach(t => { df[t] = (df[t] || 0) + 1; }));
+      const N = KNOWLEDGE_BASE.length;
+      Object.keys(TFIDF_INDEX.idf).forEach(k => delete TFIDF_INDEX.idf[k]);
+      Object.keys(df).forEach(t => { TFIDF_INDEX.idf[t] = Math.log((N + 1) / (df[t] + 1)) + 1; });
+      TFIDF_INDEX.vectors = docsTokens.map(tokens => {
+        const tf = {};
+        tokens.forEach(t => { tf[t] = (tf[t] || 0) + 1; });
+        const vec = {};
+        let norm = 0;
+        Object.keys(tf).forEach(t => {
+          const w = (tf[t] / Math.max(tokens.length, 1)) * (TFIDF_INDEX.idf[t] || 1);
+          vec[t] = w;
+          norm += w * w;
+        });
+        return { vec, norm: Math.sqrt(norm) || 1 };
+      });
+
+      syncUIState();
+      showToast(`Đã nạp ${KNOWLEDGE_BASE.length} node tri thức ViVQA-MMKG từ SGK Cánh Diều.`);
+    } catch (e) {}
+  }
+
+  /* =========================================================================
+   11. PHÂN QUYỀN CHỦ CHATBOT (ADMIN) & LUỒNG ONBOARDING + PROMPT MẪU
+   ========================================================================= */
+const ADMIN_EMAILS = ["thanhliem2007a@gmail.com"]; // Thêm email thành viên nhóm tại đây
+const ADMIN_PIN = "2026";
+
+const PROMPT_TEMPLATES_BY_LEVEL = {
+  thcs: [
+    { tag: "Hỏi bài SGK", text: "Giải thích giúp em nội dung và hình vẽ ở bài [tên bài hoặc số trang SGK] theo sách KHTN dễ hiểu nhất." },
+    { tag: "Hiện tượng đời sống", text: "Tại sao trong thực tế lại có hiện tượng [mô tả hiện tượng, VD: tàu sắt nổi được trên nước]? Giải thích theo kiến thức Vật lý." },
+    { tag: "Gợi ý giải bài", text: "Em đang làm bài: [dán đề bài hoặc chụp ảnh]. Đừng đưa ngay đáp số, hãy gợi ý từng bước để em tự tính nhé." },
+    { tag: "Tóm tắt & Công thức", text: "Tóm tắt giúp em các ý chính, công thức và cách đổi đơn vị chuẩn của bài [tên bài học]." },
+    { tag: "Luyện tập", text: "Ra cho em 1 câu hỏi trắc nghiệm ngắn về bài [tên bài học] để em tự kiểm tra kiến thức." }
+  ],
+  thpt: [
+    { tag: "Phân tích hình/đồ thị", text: "Hãy phân tích các đại lượng, trục tọa độ và dụng cụ thí nghiệm trong hình SGK bài [tên bài / trang]." },
+    { tag: "Phương pháp giải", text: "Nêu phương pháp giải, điều kiện áp dụng công thức và các bẫy hay gặp ở dạng bài [tên dạng bài]." },
+    { tag: "Chấm lỗi bài làm", text: "Kiểm tra giúp em lời giải sau xem em bị nhầm dấu vectơ, đơn vị hay công thức ở bước nào: [dán bài làm]." },
+    { tag: "Ôn tập chương", text: "Hệ thống hóa toàn bộ công thức trọng tâm và mối liên hệ giữa các đại lượng trong [tên chương]." }
+  ]
+};
+
+function applyRolePermissions() {
+  const params = new URLSearchParams(window.location.search);
+  const savedEmail = (localStorage.getItem("phys_user_email") || "").toLowerCase();
+  const isAdminFlag = localStorage.getItem("phys_is_admin") === "1";
+  const isAdmin = params.get("admin") === "1" || ADMIN_EMAILS.includes(savedEmail) || isAdminFlag;
+  document.body.classList.toggle("is-admin", isAdmin);
+}
+
+function toggleAdminMode(enable) {
+  if (enable) {
+    const pin = prompt("Nhập mã PIN dành cho nhóm phát triển (mặc định: 2026):");
+    if (pin !== ADMIN_PIN) {
+      if (pin !== null) showToast("Mã PIN không chính xác.");
+      return;
+    }
+    localStorage.setItem("phys_is_admin", "1");
+    applyRolePermissions();
+    showToast("Đã bật chế độ Quản trị (Admin).");
+  } else {
+    localStorage.removeItem("phys_is_admin");
+    applyRolePermissions();
+    if (activeMainView === "kpdl") switchMainView("chat");
+    showToast("Đã chuyển về giao diện Học sinh.");
+  }
+}
+
+// Bấm 5 lần liên tiếp vào biểu tượng góc trên bên trái để mở khóa Admin
+(() => {
+  let tapCount = 0, tapTimer = null;
+  document.querySelector(".brand-mark")?.addEventListener("click", () => {
+    tapCount++;
+    clearTimeout(tapTimer);
+    tapTimer = setTimeout(() => { tapCount = 0; }, 1200);
+    if (tapCount >= 5) {
+      tapCount = 0;
+      toggleAdminMode(!document.body.classList.contains("is-admin"));
+    }
+  });
+})();
+
+function openOnboardingModal(step = 1) {
+  closeAllPopovers();
+  const modal = document.getElementById("onboardingModal");
+  if (!modal) return;
+  modal.classList.add("open");
+
+  const prof = getActiveProfile();
+  const nameInp = document.getElementById("obNameInput");
+  const emailInp = document.getElementById("obEmailInput");
+  const lvlInp = document.getElementById("obLevelInput");
+  if (nameInp && !nameInp.value && prof.name !== "Học sinh mặc định") nameInp.value = prof.name;
+  if (emailInp && !emailInp.value) emailInp.value = localStorage.getItem("phys_user_email") || "";
+  if (lvlInp) lvlInp.value = prof.level || "Mức Khá";
+
+  [1, 2, 3].forEach(n => {
+    document.getElementById(`obStep${n}`)?.classList.toggle("active", n === step);
+    document.getElementById(`obDot${n}`)?.classList.toggle("active", n <= step);
+  });
+
+  if (step === 3) renderOnboardingPrompts();
+}
+
+function closeOnboardingModal() {
+  localStorage.setItem("phys_onboarding_done", "1");
+  document.getElementById("onboardingModal")?.classList.remove("open");
+}
+
+function submitOnboardingStep1() {
+  const nameVal = document.getElementById("obNameInput")?.value.trim() || "Bạn học sinh";
+  const emailVal = document.getElementById("obEmailInput")?.value.trim() || "";
+  const levelVal = document.getElementById("obLevelInput")?.value || "Mức Khá";
+
+  const prof = getActiveProfile();
+  prof.name = nameVal;
+  prof.level = levelVal;
+  persistState();
   syncUIState();
-  renderQuickPalette();
-  renderHistorySidebar();
-  renderRecentFiles();
-  showWelcomeCard();
-  maybeShowFirstTimeGuide();
-  window.addEventListener("load", () => typesetMath(document.body));
-  </script>
+
+  if (emailVal) localStorage.setItem("phys_user_email", emailVal);
+  else localStorage.removeItem("phys_user_email");
+  applyRolePermissions();
+
+  openOnboardingModal(2);
+}
+
+function chooseOnboardingGrade(grade) {
+  selectGrade(grade);
+  document.querySelectorAll(".ob-grade-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.textContent.includes(grade));
+  });
+  openOnboardingModal(3);
+}
+
+function renderOnboardingPrompts() {
+  const g = state.grade === "all" ? "8" : state.grade;
+  const badge = document.getElementById("obGradeLabel");
+  if (badge) badge.textContent = `Lớp ${g}`;
+
+  const list = Number(g) <= 9 ? PROMPT_TEMPLATES_BY_LEVEL.thcs : PROMPT_TEMPLATES_BY_LEVEL.thpt;
+  const container = document.getElementById("obPromptContainer");
+  if (!container) return;
+
+  container.innerHTML = list.map((item, idx) => `
+    <button type="button" class="ob-prompt-item" onclick="applyOnboardingPrompt(${idx})">
+      <span class="ob-tag">${escapeHtml(item.tag)}</span>
+      <span>[Lớp ${g}] ${escapeHtml(item.text)}</span>
+    </button>
+  `).join("");
+}
+
+function applyOnboardingPrompt(idx) {
+  const g = state.grade === "all" ? "8" : state.grade;
+  const list = Number(g) <= 9 ? PROMPT_TEMPLATES_BY_LEVEL.thcs : PROMPT_TEMPLATES_BY_LEVEL.thpt;
+  const chosen = `[Lớp ${g}] ${list[idx].text}`;
+
+  closeOnboardingModal();
+  if (activeMainView !== "chat") switchMainView("chat");
+  const inp = document.getElementById("chatInput");
+  if (inp) {
+    inp.value = chosen;
+    autoResizeTextarea(inp);
+    inp.focus();
+  }
+}
+
+/* KHỞI CHẠY ỨNG DỤNG */
+applyTheme(state.theme);
+if (window.innerWidth <= 768)
+  document.getElementById("sidebar").classList.add("collapsed");
+checkAutoImportKeyFromHash();
+syncUIState();
+renderQuickPalette();
+renderHistorySidebar();
+renderRecentFiles();
+showWelcomeCard();
+applyRolePermissions();
+if (!localStorage.getItem("phys_onboarding_done") || state.grade === "all") {
+  openOnboardingModal(1);
+}
+window.addEventListener("load", () => typesetMath(document.body));
+loadExternalMmkgDataset();
+</script>
 </body>
 </html>
