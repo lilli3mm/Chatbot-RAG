@@ -4023,7 +4023,8 @@ const retrieved = retrieveTopK(queryForRag, effectiveGrade, 3, 0.10);
     }
     const antiAbuse = analyzeStudentEffortAndAbuse(text, currentFiles.length > 0, currentHintLevel);
 const systemPrompt = buildSystemPrompt(retrieved, { hintLevel: currentHintLevel, repeatedWeakness, allowedImageIds, effectiveGrade, antiAbuse });
-        const data = await callGeminiWithAutoFallback(
+const contents = [...conv.apiHistory.slice(-6), { role: "user", parts: userParts }];        
+const data = await callGeminiWithAutoFallback(
           systemPrompt,
           contents,
           (statusMsg) => {
