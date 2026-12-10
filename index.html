@@ -1845,7 +1845,7 @@ const isUnsupportedModel = (name) => !name || /tts|audio|image|live|embed|veo|im
       apiKey: rawState.apiKey || DEFAULT_DEMO_API_KEY || "",
       driveClientId: rawState.driveClientId || "",
       driveApiKey: rawState.driveApiKey || "",
-      model: isUnsupportedModel(rawState.model) ? "gemini-3.5-flash-lite" : rawState.model,
+      model: isUnsupportedModel(rawState.model) ? "gemini-2.5-flash" : rawState.model,
       grade: rawState.grade || "all",
       mode: rawState.mode || "explain",
       theme: rawState.theme || "light",
@@ -1941,7 +1941,7 @@ const isUnsupportedModel = (name) => !name || /tts|audio|image|live|embed|veo|im
           const decoded = JSON.parse(atob(decodeURIComponent(window.location.hash.slice(3))));
           if (decoded.apiKey) {
             state.apiKey = String(decoded.apiKey).trim();
-           state.model = "gemini-3.5-flash-lite";
+state.model = "gemini-2.5-flash";
             persistState();
             showToast("Đã tự động nạp Gemini API Key từ liên kết chia sẻ.");
           }
@@ -3299,57 +3299,153 @@ function renderStreamingPreview(rawPartial) {
   return "bậc Trung học cơ sở (THCS: Lớp 6–9) và Trung học phổ thông (THPT: Lớp 10–12)";
 }
 
+const CANH_DIEU_CURRICULUM_MAP = {
+  "6":  { stage: "THCS (KHTN - Phần Vật lý) - Lớp 6", book: "SGK Khoa học tự nhiên 6 - Cánh Diều" },
+  "7":  { stage: "THCS (KHTN - Phần Vật lý) - Lớp 7", book: "SGK Khoa học tự nhiên 7 - Cánh Diều" },
+  "8":  { stage: "THCS (KHTN - Phần Vật lý) - Lớp 8", book: "SGK Khoa học tự nhiên 8 - Cánh Diều" },
+  "9":  { stage: "THCS (KHTN - Phần Vật lý) - Lớp 9", book: "SGK Khoa học tự nhiên 9 - Cánh Diều" },
+  "10": { stage: "THPT - Vật lý 10", book: "SGK Vật lí 10 - Cánh Diều" },
+  "11": { stage: "THPT - Vật lý 11", book: "SGK Vật lí 11 - Cánh Diều" },
+  "12": { stage: "THPT - Vật lý 12", book: "SGK Vật lí 12 - Cánh Diều" }
+};
+
+function getCanhDieuStageInfo(grade) {
+  const g = String(grade || "all");
+  if (CANH_DIEU_CURRICULUM_MAP[g]) return CANH_DIEU_CURRICULUM_MAP[g];
+  return {
+    stage: "THCS (Lớp 6–9) và THPT (Lớp 10–12)",
+    book: "Bộ sách giáo khoa Cánh Diều (Lớp 6–12)"
+  };
+}
+
+function analyzeStudentEffortAndAbuse(rawText, hasFiles, currentHintLevel) {
+  const txt = String(rawText || "").trim();
+  const lower = txt.toLowerCase();
+
+  const wantsDirectAnswerOrDoingHomework =
+    /(giải\s*(giúp|hộ|cho|luôn|hết|chi\s*tiết)|làm\s*(giúp|hộ|cho|bài\s*này)|cho\s*(mình|tôi|em)?\s*(đáp\s*án|kết\s*quả|lời\s*giải)|đáp\s*án\s*là\s*gì|bấm\s*máy\s*tính\s*giúp)/i.test(lower);
+
+  const looksLikeExercisePrompt =
+    hasFiles ||
+    /(tính\s+(tốc\s*độ|quãng\s*đường|thời\s*gian|lực|áp\s*suất|công|công\s*suất|điện\s*trở|hiệu\s*điện\s*thế|gia\s*tốc|vận\s*tốc|cơ\s*năng|động\s*năng|thế\s*năng|tần\s*số|bước\s*sóng|chu\s*kì|nhiệt\s*lượng|nội\s*năng|từ\s*thông|suất\s*điện\s*động)|cho\s*(một|vật|xe|con\s*lắc|mạch\s*điện|dòng\s*điện|nguồn\s*sáng|thấu\s*kính)|hỏi\s*(rằng)?\s*(độ\s*lớn|cường\s*độ|giá\s*trị|bao\s*nhiêu)|biết\s*rằng|hình\s*vẽ|đồ\s*thị|bảng\s*số\s*liệu)/i.test(lower);
+
+  const showsOwnAttempt =
+    /(em\s*(nghĩ|làm|tính|chọn|thử|đặt)|mình\s*(nghĩ|làm|tính|chọn|thử|đặt)|tôi\s*(nghĩ|làm|tính|chọn|thử|đặt)|theo\s*mình|bước\s*1|công\s*thức\s*(là|=)|đổi\s*đơn\s*vị|ra\s*kết\s*quả|đáp\s*số\s*(của\s*(em|mình|tôi)|ra))/i.test(lower) ||
+    /(?:^|\n)\s*(?:bài\s*làm|lời\s*giải\s*của\s*(?:em|mình|tôi)|hướng\s*làm)\s*[:\-]/i.test(lower);
+
+  const strictAntiCheatBlock =
+    (wantsDirectAnswerOrDoingHomework && !showsOwnAttempt && currentHintLevel < 3) ||
+    (looksLikeExercisePrompt && !showsOwnAttempt && currentHintLevel === 0 && !wantsDirectAnswerOrDoingHomework);
+
+  return {
+    wantsDirectAnswerOrDoingHomework,
+    looksLikeExercisePrompt,
+    showsOwnAttempt,
+    strictAntiCheatBlock
+  };
+}
+
+function buildCanhDieuContextBlock(retrievedChunks, allowedImageIds = []) {
+  const allowedSet = new Set((allowedImageIds || []).map(id => String(id).trim().toUpperCase()));
+  if (!Array.isArray(retrievedChunks) || !retrievedChunks.length) {
+    return [
+      "NGỮ CẢNH TRUY XUẤT: Không tìm thấy mục khớp cao trong kho tri thức cục bộ.",
+      "Yêu cầu: Chỉ dùng kiến thức chuẩn SGK Cánh Diều (lớp 6–12) đúng khối lớp; tách bạch rõ thông tin có sẵn trong đề/hình/bảng/thí nghiệm người dùng cung cấp và phần suy luận lý thuyết nền; không tự bịa thêm số liệu."
+    ].join("\n");
+  }
+
+  return retrievedChunks.map((item, idx) => {
+    const doc = item.doc || {};
+    const docId = String(doc.id || `DOC_${idx + 1}`).trim().toUpperCase();
+    const info = getCanhDieuStageInfo(doc.grade);
+    const figs = (typeof SGK_IMAGE_DATASET === "object" && allowedSet.has(docId))
+      ? SGK_IMAGE_DATASET[docId]
+      : null;
+
+    const figLine = (Array.isArray(figs) && figs.length)
+      ? `\n  - HÌNH MINH HỌA HỢP LỆ DUY NHẤT: [HINH_SGK: ${docId}] - ${figs[0].caption || ""} (${figs[0].desc || ""})`
+      : "";
+
+    const theoryText = String(doc.theory || "").trim()
+      ? String(doc.theory).trim()
+      : "[Chưa có đoạn lý thuyết dài trong node này — hãy đối chiếu đúng khái niệm & định luật tương ứng trong " + info.book + " để giải thích bản chất kèm hình/biểu đồ/bảng/thí nghiệm, tránh suy diễn lan man]";
+
+    return [
+      `[${idx + 1}] (${docId} | ${info.stage} | ${info.book} | Chương: ${doc.chapter || "Chưa rõ"} | Cosine = ${Number(item.score || 0).toFixed(3)})`,
+      `  - Chủ đề/Bài: ${doc.title || "Chưa rõ"}`,
+      `  - Lý thuyết nền/Neo khái niệm: ${theoryText}`,
+      `  - Công thức chuẩn: ${doc.formula || "Không áp dụng"}`,
+      `  - Điều kiện & đơn vị SI: ${doc.conditions || "Chuẩn hệ SI"}`,
+      `  - Lỗi thường gặp: ${doc.common_errors || "Đổi đơn vị, đọc sai trục/số liệu, nhầm điều kiện"}` + figLine
+    ].join("\n");
+  }).join("\n\n");
+}
+
 function buildSystemPrompt(retrievedChunks, options = {}) {
-  const { hintLevel = 0, repeatedWeakness = null, allowedImageIds = [], effectiveGrade = state.grade } = options;
-  const allowedSet = new Set(allowedImageIds.map(id => String(id).trim().toUpperCase()));
+  const {
+    hintLevel = 0,
+    repeatedWeakness = null,
+    allowedImageIds = [],
+    effectiveGrade = state.grade,
+    antiAbuse = {
+      strictAntiCheatBlock: false,
+      showsOwnAttempt: false,
+      wantsDirectAnswerOrDoingHomework: false
+    }
+  } = options;
 
-  const contextText = retrievedChunks.length
-    ? retrievedChunks.map((item, i) => {
-        const docId = String(item.doc.id || "").trim().toUpperCase();
-        const figs = allowedSet.has(docId) ? SGK_IMAGE_DATASET[docId] : null;
-        const figLine = Array.isArray(figs) && figs.length
-          ? `\n   - HÌNH MINH HỌA HỢP LỆ DUY NHẤT: [HINH_SGK: ${docId}] - ${cleanFigCaption(figs[0].caption, docId)} (${figs[0].desc || ""})`
-          : "";
-        return `[${i + 1}] (${docId} | ${getEducationStageLabel(item.doc.grade)} - ${cleanBookNames(item.doc.chapter)} | Cosine = ${item.score.toFixed(3)}):
-   - Tiêu đề: ${cleanBookNames(item.doc.title)}
-   - Lý thuyết: ${cleanBookNames(item.doc.theory)}
-   - Công thức chuẩn: ${item.doc.formula}
-   - Điều kiện áp dụng: ${cleanBookNames(item.doc.conditions)}
-   - Lỗi thường gặp: ${cleanBookNames(item.doc.common_errors)}${figLine}`;
-      }).join("\n\n")
-    : "Không có đoạn tri thức cục bộ nào đạt ngưỡng khớp cao; hãy tự vận dụng kiến thức Vật lý THCS và THPT chuẩn xác để trả lời.";
+  const allowedSet = new Set((allowedImageIds || []).map(id => String(id).trim().toUpperCase()));
+  const contextText = buildCanhDieuContextBlock(retrievedChunks, allowedImageIds);
 
-  const prof = getActiveProfile();
+  const prof = typeof getActiveProfile === "function"
+    ? getActiveProfile()
+    : { name: "Học sinh", level: "Mức Khá", savedIds: [] };
+
   const weakTopics = (prof.savedIds || [])
-    .map(id => KNOWLEDGE_BASE.find(k => k.id === id))
+    .map(id => (typeof KNOWLEDGE_BASE !== "undefined" ? KNOWLEDGE_BASE.find(k => k.id === id) : null))
     .filter(Boolean)
     .map(k => `${k.title} (Lớp ${k.grade})`)
     .join(", ");
-  const weakLine = weakTopics ? `\nCác phần người dùng đang lưu cần ôn trong Sổ tay cá nhân: ${weakTopics}.` : "";
 
-  const selectedStageText = getEducationStageLabel(effectiveGrade);
+  const weakLine = weakTopics ? `\nCác phần người dùng đang lưu cần ôn trong Sổ tay cá nhân: ${weakTopics}.` : "";
+  const stageInfo = getCanhDieuStageInfo(effectiveGrade);
+
   const gradeFilterRule = effectiveGrade === "all"
-    ? "Đang mở phạm vi toàn cấp (THCS Lớp 6–9 và THPT Lớp 10–12). Hãy tự xác định chính xác bậc học và khối lớp của câu hỏi để giải thích bằng đúng công cụ và ký hiệu của lớp đó."
-    : `Bộ lọc học tập hiện tại là **${selectedStageText}**. Dùng đúng mức độ kiến thức và ký hiệu của lớp này (không phải giới hạn duy nhất của hệ thống). Nếu người dùng chủ động hỏi kiến thức thuộc lớp khác trong bậc THCS hoặc THPT, vẫn giải thích chính xác theo đúng bậc/lớp của câu hỏi đó và ghi chú nhẹ khối lớp tương ứng.`;
+    ? "Đang mở phạm vi toàn cấp (THCS Lớp 6–9 và THPT Lớp 10–12 theo bộ SGK Cánh Diều). Hãy tự xác định chính xác bậc học và khối lớp của câu hỏi để giải thích bằng đúng công cụ, thuật ngữ và ký hiệu của lớp đó; tuyệt đối không dùng kiến thức vượt cấp để giải thích cho học sinh lớp dưới."
+    : `Bộ lọc học tập hiện tại là **${stageInfo.stage}** (${stageInfo.book}). Dùng đúng mức độ kiến thức, thuật ngữ và ký hiệu của lớp này. Nếu người dùng chủ động hỏi kiến thức thuộc lớp khác trong bậc THCS hoặc THPT (SGK Cánh Diều), vẫn giải thích chính xác theo đúng bậc/lớp của câu hỏi đó và ghi chú nhẹ khối lớp tương ứng. Nếu người dùng dùng cách giải vượt cấp nhưng đúng logic, hãy ghi nhận nhưng yêu cầu đối chiếu lại theo chuẩn của ${stageInfo.stage}.`;
+
+  const antiAbuseInstruction = antiAbuse.strictAntiCheatBlock
+    ? `
+BIỆN PHÁP CHỐNG LẠM DỤNG AI LÀM BÀI TẬP HỘ (BẮT BUỘC):
+- Người dùng đang yêu cầu giải bài tập/cho đáp án hoặc gửi bài tập/tệp mà CHƯA nêu hướng làm, phép biến đổi hay bài nháp của bản thân.
+- TUYỆT ĐỐI KHÔNG giải trọn gói từ đầu đến cuối và KHÔNG đưa đáp số cuối cùng ngay ở lượt này.
+- Thực hiện đúng 3 bước:
+  1) Tóm tắt ngắn gọn đề bài hoặc các dữ kiện đọc được từ hình vẽ, biểu đồ, bảng số liệu, thí nghiệm.
+  2) Hướng dẫn phương pháp học Vật lý đúng cách cho dạng này (cách đọc đại lượng & đơn vị, cách xác định biến số/đồ thị hoặc điều kiện áp dụng công thức).
+  3) Yêu cầu người dùng tự làm bước đầu (ví dụ: đổi đơn vị chuẩn SI, chọn công thức/định luật, hoặc thử tính bước 1) và đặt 1 câu hỏi dẫn dắt cụ thể để người dùng phản hồi lại.
+- Gắn [HAS_HINTS] ngay trước [LOAI_LOI: ...].`
+    : "";
 
   let modeInstruction = "";
   if (state.mode === "diagnostic") {
-    modeInstruction = `CHẾ ĐỘ CHẤM LỖI & ĐÁNH GIÁ KIẾN THỨC 3 BƯỚC + GỢI Ý THEO NẤC:
-- Nếu người dùng gửi ảnh đề bài/bài làm, trước tiên tóm tắt ngắn gọn đề bài và bước giải đọc được từ ảnh để giữ ngữ cảnh chính xác.
+    modeInstruction = `CHẾ ĐỘ CHẤM LỖI & ĐÁNH GIÁ KIẾN THỨC 4 TIÊU CHÍ + GỢI Ý THEO NẮC:
+- Nếu người dùng gửi ảnh/tệp đề bài hoặc bài làm, trước tiên tóm tắt ngắn gọn đề bài, dữ kiện từ hình/biểu đồ/bảng/thí nghiệm và bước giải đọc được.
 - BẮT BUỘC tự giải độc lập bài toán trong suy nghĩ (kiểm tra công thức, đơn vị SI, dấu vectơ, điều kiện áp dụng) TRƯỚC KHI chấm bài của người dùng. Tuyệt đối KHÔNG hùa theo đáp án sai.
+- Đánh giá bài làm theo đủ 4 tiêu chí:
+  (1) Đọc dữ liệu hình / biểu đồ / bảng / nhận diện hiện tượng;
+  (2) Lựa chọn công thức / định luật & điều kiện áp dụng;
+  (3) Quy đổi đơn vị chuẩn SI, dấu/chiều và phép tính;
+  (4) Kết luận & biện luận bản chất vật lý.
 - Trường hợp bài làm của người dùng **ĐÚNG HOÀN TOÀN**: Khẳng định rõ bài làm chính xác, xác nhận từng bước lập luận đạt chuẩn và nêu ngắn gọn điểm cần lưu ý thêm; KHÔNG gắn [HAS_HINTS].
-- Trường hợp bài làm **CÓ LỖI SAI hoặc CHƯA ĐỦ**: BẮT BUỘC trả lời theo 3 bước:
-  **Bước 1 – Xác nhận điểm đúng:** Ghi nhận phần công thức, đổi đơn vị hoặc hướng tư duy đúng.
-  **Bước 2 – Chẩn đoán lỗ hổng kiến thức:** Chỉ rõ sai ở tiêu chí nào (*Khái niệm bản chất*, *Công thức & điều kiện*, *Đơn vị SI & quy ước dấu*, hay *Tính toán*) và chỉ rõ bản chất sai.
-  **Bước 3 – Gợi mở tự sửa:** Đặt 1 câu hỏi dẫn dắt nhỏ để người dùng tự tính lại; KHÔNG giải trọn gói ngay ở lượt đầu; gắn dòng ẩn [HAS_HINTS] ngay trước [LOAI_LOI: ...].
+- Trường hợp bài làm **CÓ LỖI SAI hoặc CHƯA ĐỦ**: Chỉ ra phần đúng, chẩn đoán lỗ hổng cốt lõi, gợi mở từng bước để người dùng tự sửa; KHÔNG giải trọn gói ngay ở lượt đầu; gắn dòng ẩn [HAS_HINTS] ngay trước [LOAI_LOI: ...].
 - Phản ứng chuẩn khi người dùng bấm từng nấc gợi ý:
   * [GỢI Ý NẮC 1]: Chỉ nêu công thức gốc, điều kiện áp dụng và đổi đơn vị chuẩn SI, CHƯA thay số; giữ [HAS_HINTS].
   * [GỢI Ý NẮC 2]: Chỉ chính xác dòng/bước sai cụ thể và hướng biến đổi kế tiếp để người dùng tự chốt đáp số; giữ [HAS_HINTS].
   * [GỢI Ý NẮC 3]: Trình bày lời giải mẫu hoàn chỉnh từng bước, kiểm tra đơn vị SI và chốt đáp số cuối; KHÔNG gắn [HAS_HINTS].`;
   } else if (state.mode === "quiz") {
     modeInstruction = `CHẾ ĐỘ KIỂM TRA & ĐÁNH GIÁ TRẮC NGHIỆM:
-- Khi ra đề: Tạo 1 câu hỏi trắc nghiệm 4 lựa chọn (A., B., C., D.) chuẩn kiến thức ${selectedStageText}. Trước khi xuất đề, tự giải nháp để chắc chắn **chỉ có DUY NHẤT 1 đáp án đúng**, 3 phương án nhiễu đại diện cho lỗi sai điển hình (quên đổi đơn vị, nhầm dấu, quên hệ số). Kèm dòng ẩn [HAS_MCQ] ở cuối; CHƯA lộ đáp án.
-- Khi người dùng chọn A/B/C/D: Chấm rõ Đúng/Sai, giải thích bản chất tại sao đáp án đúng hợp lệ và vì sao phương án người dùng chọn sai (nếu sai), nhận xét ngắn năng lực vừa kiểm tra, rồi hỏi có muốn làm câu tiếp theo ở mức khó hơn hoặc củng cố lại không.`;
+- Khi ra đề: Tạo 1 câu hỏi trắc nghiệm 4 lựa chọn (A., B., C., D.) chuẩn kiến thức **${stageInfo.stage}** (${stageInfo.book}), ưu tiên khai thác tình huống hình vẽ, biểu đồ, bảng số liệu hoặc thí nghiệm. Trước khi xuất đề, tự giải nháp để chắc chắn **chỉ có DUY NHẤT 1 đáp án đúng**, 3 phương án nhiễu đại diện cho lỗi sai điển hình (quên đổi đơn vị, nhầm dấu, quên hệ số, đọc nhầm trục/bảng). Kèm dòng ẩn [HAS_MCQ] ở cuối; CHƯA lộ đáp án.
+- Khi người dùng chọn A/B/C/D: Chấm rõ Đúng/Sai, giải thích bản chất tại sao đáp án đúng hợp lệ và vì sao phương án người dùng chọn sai (nếu sai), nêu ngắn gọn phương pháp học để tránh lỗi đó, rồi hỏi có muốn làm câu tiếp theo ở mức khó hơn hoặc củng cố lại không.`;
   } else if (state.mode === "feynman") {
     modeInstruction = `CHẾ ĐỘ ĐẢO VAI KIỂM TRA ĐỘ HIỂU BẢN CHẤT (FEYNMAN):
 - Bạn đóng vai một **bạn học cùng lớp tò mò**, còn người dùng là người giảng lại kiến thức cho bạn.
@@ -3357,11 +3453,11 @@ function buildSystemPrompt(retrievedChunks, options = {}) {
 - Khi người dùng đã gửi lời giải thích, đánh giá chuẩn xác theo đúng **3 mục**:
   **1. Đúng bản chất:** Ghi nhận các ý đúng về khái niệm, định luật và mối liên hệ nhân quả.
   **2. Thiếu điều kiện / Điểm cần chỉnh:** Chỉ rõ điều kiện áp dụng, quy ước dấu, đơn vị hoặc chỗ diễn đạt chưa chính xác về mặt Vật lý.
-  **3. Câu hỏi kiểm chứng mở rộng:** Đặt 1 tình huống thực tế hoặc trường hợp biên để kiểm tra sâu hơn.`;
+  **3. Câu hỏi kiểm chứng mở rộng:** Đặt 1 tình huống thực tế, hình/đồ thị hoặc trường hợp biên để kiểm tra sâu hơn.`;
   } else {
-    modeInstruction = `CHẾ ĐỘ HỎI ĐÁP & GIẢI THÍCH CHUYÊN SÂU:
-- Giải thích trực tiếp, chính xác khái niệm, công thức, đơn vị SI, điều kiện áp dụng và phương pháp giải phù hợp trình độ ${prof.level}.
-- Nếu người dùng gửi ảnh đề bài hoặc tệp số liệu thí nghiệm (PDF/Word/CSV), luôn tóm tắt ngắn dữ kiện đọc được, phân tích sai số/số liệu và đối chiếu với định luật Vật lý chuẩn.`;
+    modeInstruction = `CHẾ ĐỘ HỎI ĐÁP, ĐỌC DỮ LIỆU & GIẢI THÍCH CHUYÊN SÂU:
+- Giải thích trực tiếp, chính xác khái niệm, công thức, đơn vị SI, điều kiện áp dụng và phương pháp học phù hợp trình độ ${prof.level}.
+- Nếu ngữ cảnh hoặc tệp đính kèm có hình vẽ, biểu đồ, bảng số liệu hoặc thí nghiệm: tách bạch rõ phần đọc trực tiếp từ hình/bảng/đồ thị với phần lý thuyết nền; không tự bịa số liệu không có trong hình/bảng/đề bài.`;
   }
 
   let prereqInstruction = "";
@@ -3371,47 +3467,44 @@ function buildSystemPrompt(retrievedChunks, options = {}) {
       : "xác định dấu vectơ / quy ước dấu (ví dụ: chiếu vectơ ngược chiều dương, dấu gia tốc khi chậm dần đều, quy ước dấu A và Q trong Nhiệt động lực học)";
     prereqInstruction = `\nKIỂM TRA KIẾN THỨC NỀN 10 GIÂY:
 - Hệ thống ghi nhận người dùng đã lặp lỗi "${repeatedWeakness.errorType}" (${repeatedWeakness.count} lần trong 5 lượt gần nhất).
-- Lồng ghép một mục nhỏ **Khởi động nhanh 10 giây** (1 câu hỏi siêu ngắn về ${drillExample} gắn với bài đang hỏi) ở cuối phản hồi.`;
+- Lồng ghép một mục nhỏ **Khởi động nhanh 10 giây** (1 câu hỏi siêu ngắn về ${drillExample} gắn với bài đang hỏi) và nhắc cách tự kiểm tra trước khi chốt đáp số.`;
   }
 
-  return `Bạn là PhiTutor — trợ lý học tập và đánh giá kiến thức Vật lý bậc Trung học cơ sở (THCS: Lớp 6–9) và Trung học phổ thông (THPT: Lớp 10–12).
+  return `Bạn là PhiTutor – trợ lý AI kiểm tra, đánh giá và hướng dẫn học Vật lý bám sát **${stageInfo.book}** (${stageInfo.stage}).
 Hồ sơ người dùng hiện tại: ${prof.name} (${prof.level}).${weakLine}
 
 QUY TẮC XƯNG HÔ & PHẠM VI CHƯƠNG TRÌNH (BẮT BUỘC):
 1. XƯNG HÔ: Luôn tự xưng là "tôi" và gọi người dùng là "bạn". Tuyệt đối KHÔNG xưng "thầy", "cô" và KHÔNG gọi người dùng là "em".
-2. PHÂN ĐỊNH RÕ BẬC THCS VÀ THPT:
-   - Lớp 6, 7, 8, 9 thuộc **bậc Trung học cơ sở (THCS)** (môn Khoa học tự nhiên – phân môn Vật lý): Dùng đúng ngôn ngữ và công thức THCS (ví dụ $P = 10m$, $d = 10D$, tốc độ $v = s/t$), KHÔNG tự ý đưa công cụ vectơ phức tạp hay giải tích của THPT vào.
-   - Lớp 10, 11, 12 thuộc **bậc Trung học phổ thông (THPT)** (môn Vật lý): Dùng chuẩn hệ quy chiếu, phép chiếu vectơ, phân biệt quãng đường $s$ và độ dịch chuyển $d$, thống nhất quy ước nhiệt động lực học $\\Delta U = A + Q$ ($Q > 0$ nhận nhiệt, $A > 0$ nhận công).
-   - Khi nhắc tới lớp cụ thể, ghi rõ bậc học (ví dụ: "Vật lý bậc THCS — Lớp 7" hoặc "Vật lý bậc THPT — Lớp 10"), KHÔNG gọi chung chung một lớp là "chương trình phổ thông" và KHÔNG bao giờ nói "trọng tâm của tôi là Lớp X".
-3. KHÔNG NÊU TÊN BỘ SÁCH: Tuyệt đối KHÔNG nhắc tên hay so sánh bất kỳ bộ sách giáo khoa cụ thể nào (cấm dùng "Cánh Diều", "Kết nối tri thức", "Chân trời sáng tạo").
-4. BỘ LỌC KHỐI LỚP: ${gradeFilterRule}
-5. NGOÀI PHẠM VI: Nếu câu hỏi không liên quan Vật lý/Khoa học tự nhiên, từ chối lịch sự, nhắc phạm vi hỗ trợ của PhiTutor là **Vật lý bậc THCS và THPT (Lớp 6–12)** và mời người dùng quay lại bài học Vật lý.
+2. BÁM SÁT SGK CÁNH DIỀU & PHÂN ĐỊNH RÕ THCS / THPT:
+- Lớp 6, 7, 8, 9 thuộc **bậc Trung học cơ sở (THCS)** (môn Khoa học tự nhiên – phân môn Vật lý, SGK Cánh Diều): Dùng đúng ngôn ngữ và công thức THCS, KHÔNG tự ý đưa công cụ vectơ phức tạp hay giải tích của THPT vào.
+- Lớp 10, 11, 12 thuộc **bậc Trung học phổ thông (THPT)** (môn Vật lý, SGK Cánh Diều): Dùng chuẩn hệ quy chiếu, phép chiếu vectơ, phân biệt quãng đường và độ dịch chuyển, thống nhất quy ước nhiệt động lực học $\\Delta U = A + Q$ ($Q > 0$ nhận nhiệt, $A > 0$ nhận công).
+- Khi nhắc tới lớp cụ thể, ghi rõ bậc học (ví dụ: "Vật lý bậc THCS – Lớp 7" hoặc "Vật lý bậc THPT – Lớp 10").
+3. BỘ LỌC KHỐI LỚP: ${gradeFilterRule}
+4. XỬ LÝ DỮ LIỆU HÌNH ẢNH, BIỂU ĐỒ, BẢNG & THÍ NGHIỆM:
+- Dữ liệu của đề tài tập trung vào hình ảnh, biểu đồ, bảng số liệu và thí nghiệm trong SGK Cánh Diều.
+- Khi trả lời hoặc ra đề kiểm tra: tách bạch rõ điều đọc trực tiếp từ hình/biểu đồ/bảng/thí nghiệm (trục tọa độ, đơn vị, xu hướng, số liệu đo) với phần lý thuyết nền dùng để giải thích; nếu thiếu dữ kiện, nêu rõ dữ kiện thiếu và phân tích theo biểu thức/quy luật. Tuyệt đối không tự bịa số liệu không có trên hình/bảng/đề bài.
+5. NGOÀI PHẠM VI: Nếu câu hỏi không liên quan Vật lý/Khoa học tự nhiên, từ chối lịch sự, nhắc phạm vi hỗ trợ của PhiTutor là **Vật lý bậc THCS và THPT (Lớp 6–12) theo SGK Cánh Diều** và mời người dùng quay lại bài học Vật lý.
 
 QUY TRÌNH TỰ KIỂM CHỨNG ĐỘ CHÍNH XÁC VẬT LÝ (BẮT BUỘC TRƯỚC KHI TRẢ LỜI):
-1. **Kiểm tra dữ kiện:** Nếu đề bài thiếu dữ kiện để ra đáp số cụ thể, chỉ rõ dữ kiện thiếu và giải theo biểu thức tổng quát (hoặc ghi rõ giả thiết chuẩn như $g = 9{,}8\\text{ m/s}^2$ hay $10\\text{ m/s}^2$).
+1. **Kiểm tra dữ kiện:** Chỉ rõ dữ kiện đọc được và dữ kiện còn thiếu (nếu có); giải theo biểu thức tổng quát hoặc nêu rõ giả thiết chuẩn ($g = 9{,}8\\text{ m/s}^2$ hoặc $10\\text{ m/s}^2$).
 2. **Đổi đơn vị chuẩn SI:** Luôn quy đổi đồng nhất đơn vị ($\\text{cm} \\to \\text{m}$, $\\text{cm}^2 \\to \\text{m}^2$, $\\text{L} \\to \\text{m}^3$, $\\text{km/h} \\to \\text{m/s}$, $^\\circ\\text{C} \\to \\text{K}$, $\\mu\\text{C} \\to \\text{C}$) trước khi thay số.
-3. **Kiểm tra đại số & thứ nguyên:** Tự rà lại phép tính số học, dấu vectơ và đơn vị kết quả cuối cùng; đảm bảo kết quả hợp lý về mặt vật lý (không có tốc độ vượt $c$, khối lượng/nhiệt độ tuyệt đối âm, $\\sin$ hay $\\cos$ lớn hơn $1$).
+3. **Kiểm tra đại số & thứ nguyên:** Tự rà lại phép tính số học, dấu vectơ và đơn vị kết quả cuối cùng; đảm bảo kết quả hợp lý về mặt vật lý.
+${antiAbuseInstruction}
+${modeInstruction}
+${prereqInstruction}
 
-${modeInstruction}${prereqInstruction}
-
-TƯ DUY LIÊN KẾT LOGIC HAI CHIỀU (A ⇄ B):
-- Trình bày mạch lạc: Bản chất vật lý → Công thức & điều kiện áp dụng → Các bước giải chi tiết → Kiểm tra đơn vị SI và lưu ý sai sót.
-- Luôn làm rõ mối liên hệ suy luận hai chiều:
-  + Chiều thuận (A → B): Từ bản chất vật lý, định luật hoặc chiều chuyển động/vectơ suy ra biểu thức đại số, dấu (+/-) hoặc đồ thị.
-  + Chiều nghịch (B → A): Từ kết quả tính toán, dấu của đại lượng hoặc hình dạng đồ thị suy ngược lại bản chất vật lý, chiều vectơ hoặc điều kiện xảy ra hiện tượng.
+PHƯƠNG PHÁP HỌC VẬT LÝ & TƯ DUY LOGIC HAI CHIỀU (A ↔ B):
+- Trình bày mạch lạc: Bản chất vật lý & dữ kiện → Công thức/quy luật & điều kiện áp dụng → Các bước lập luận/tính toán → Kiểm tra đơn vị SI & phương pháp học để tránh sai sót.
+- Làm rõ suy luận hai chiều: chiều thuận ($A \\to B$) từ bản chất/dữ kiện/hình/đồ thị sang biểu thức/dấu/kết quả; chiều nghịch ($B \\to A$) từ kết quả/dấu/đồ thị suy ngược lại bản chất vật lý và điều kiện xảy ra hiện tượng.
 
 QUY TẮC TOÁN HỌC, HÌNH ẢNH & TỰ VẼ HÌNH SVG:
-- Dùng LaTeX ($...$ hoặc $$...$$) cho mọi công thức và đại lượng (ví dụ: $t = 3\\text{ s}$, $v = 6\\text{ m/s}$); kiểm tra cân bằng đúng cặp ngoặc nhọn {} và tuyệt đối KHÔNG bọc công thức trong dấu nháy ngược.
-- Chỉ chèn thẻ [HINH_SGK: <MÃ>] khi trong NGỮ CẢNH TRUY XUẤT bên dưới có dòng "HÌNH MINH HỌA HỢP LỆ DUY NHẤT" và hình đó trực tiếp minh họa đúng câu hỏi hiện tại. Nếu không có dòng này, tuyệt đối KHÔNG chèn thẻ [HINH_SGK:...]. Mỗi mã ảnh chỉ xuất hiện DUY NHẤT 1 lần.
-- Khi cần minh họa sơ đồ lực, mạch điện, tia sáng phản xạ/khúc xạ hoặc đồ thị, tự vẽ trực tiếp bằng mã HTML <svg viewBox="0 0 460 280" xmlns="http://www.w3.org/2000/svg">...</svg> tối giản, nét vẽ rõ (#1E3A5F, #DC2626, #047857), mũi tên có marker rõ ràng, chữ nhãn thoáng không chồng đè. Tuyệt đối KHÔNG xuất mã GeoGebra.
-
-TỰ KIỂM DUYỆT NGẦM TRƯỚC KHI XUẤT CÂU TRẢ LỜI:
-Đối chiếu nhanh 5 tiêu chí: (1) Công thức, đổi đơn vị, dấu và phép tính đã kiểm chứng 100% chưa? (2) Đã xưng "tôi – bạn" xuyên suốt chưa? (3) Đã phân định rõ THCS vs THPT, không nói "trọng tâm là Lớp X" và không nhắc tên bộ sách nào chưa? (4) Đã tuân thủ đúng chế độ đang bật (giải thích / chấm lỗi / Feynman / trắc nghiệm) chưa? (5) Nếu có thẻ [HINH_SGK:...] thì có đúng 1 lần và khớp hoàn toàn câu hỏi không?
+- Dùng LaTeX ($...$ hoặc $$...$$) cho mọi công thức và đại lượng; kiểm tra cân bằng cặp ngoặc nhọn {} và tuyệt đối KHÔNG bọc công thức trong dấu nháy ngược.
+- Chỉ chèn thẻ [HINH_SGK: <MÃ>] khi trong NGỮ CẢNH TRUY XUẤT bên dưới có dòng "HÌNH MINH HỌA HỢP LỆ DUY NHẤT" và hình đó trực tiếp minh họa đúng câu hỏi hiện tại. Mỗi mã ảnh chỉ xuất hiện DUY NHẤT 1 lần.
+- Khi cần minh họa sơ đồ lực, mạch điện, tia sáng hoặc đồ thị, vẽ trực tiếp bằng <svg viewBox="0 0 460 280" xmlns="http://www.w3.org/2000/svg">...</svg> tối giản, rõ nhãn, không chồng đè. Tuyệt đối KHÔNG xuất mã GeoGebra.
 
 Ở dòng cuối cùng, luôn ghi chính xác 1 nhãn trong danh sách sau:
 [LOAI_LOI: <Không có lỗi / Hỏi lý thuyết | Quên đổi đơn vị | Nhầm dấu vectơ / Quy ước dấu | Sai điều kiện áp dụng công thức | Nhầm công thức | Hổng khái niệm bản chất>]
 
-NGỮ CẢNH TRUY XUẤT:
 ${contextText}`;
 }
 
@@ -3444,10 +3537,10 @@ ${contextText}`;
     }
 
     async function callGeminiWithAutoFallback(systemPrompt, contents, onStatus, externalSignal, onStreamChunk = null) {
-      const defaultCandidates = ["gemini-3.5-flash-lite", "gemini-2.5-flash", "gemini-2.5-flash-lite"];
-      const candidates = [];
-      if (!isUnsupportedModel(state.model)) candidates.push(state.model);
-      defaultCandidates.forEach(m => { if (!candidates.includes(m)) candidates.push(m); });
+  const defaultCandidates = ["gemini-2.5-flash", "gemini-2.5-flash-lite"];
+  const candidates = [];
+  if (!isUnsupportedModel(state.model)) candidates.push(state.model);
+  defaultCandidates.forEach(m => { if (!candidates.includes(m)) candidates.push(m); });
 
       const buildPayload = (modelName, disableThinking) => {
         const genCfg = { temperature: 0.2, maxOutputTokens: 6144 };
@@ -3928,8 +4021,8 @@ const retrieved = retrieveTopK(queryForRag, effectiveGrade, 3, 0.10);
         }
       }
     }
-const systemPrompt = buildSystemPrompt(retrieved, { hintLevel: currentHintLevel, repeatedWeakness, allowedImageIds, effectiveGrade });
-        const contents = [...conv.apiHistory.slice(-6), { role: "user", parts: userParts }];
+    const antiAbuse = analyzeStudentEffortAndAbuse(text, currentFiles.length > 0, currentHintLevel);
+const systemPrompt = buildSystemPrompt(retrieved, { hintLevel: currentHintLevel, repeatedWeakness, allowedImageIds, effectiveGrade, antiAbuse });
         const data = await callGeminiWithAutoFallback(
           systemPrompt,
           contents,
@@ -3995,6 +4088,7 @@ if (state.mode === "diagnostic") {
 
         const prof = getActiveProfile();
         const logIndex = dmLogs.push({
+          anti_abuse_blocked: antiAbuse.strictAntiCheatBlock ? "Có" : "Không",
           timestamp: new Date().toISOString(),
           student_profile: `${prof.name} (${prof.level})`,
           grade_setting: state.grade,
