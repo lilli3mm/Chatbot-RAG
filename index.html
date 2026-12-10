@@ -517,6 +517,64 @@
     }
     body.dark .ob-tag { color: #141311; }
     @media (max-width: 520px) { .ob-grade-grid { grid-template-columns: repeat(2, 1fr); } }
+    .ai-svg-card {
+  margin: 12px 0;
+  padding: 12px 14px;
+  background: var(--bg);
+  border: 1px solid var(--primary-border);
+  border-radius: var(--r-md);
+}
+.ai-svg-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.ai-svg-stage {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  padding: 12px;
+  overflow-x: auto;
+}
+.ai-svg-stage svg {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  max-height: 320px;
+  height: auto;
+  margin: 0 auto;
+}
+.brand-mark {
+  background: var(--primary);
+  color: #FAF9F6;
+}
+body.dark .brand-mark {
+  color: #141311;
+}
+.composer-box {
+  padding: 10px 12px 9px;
+  border-radius: var(--r-lg);
+}
+.composer-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.composer-top textarea {
+  flex: 1;
+}
+.composer-top .send-btn {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  border-radius: 10px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
   </style>
 </head>
 <body>
@@ -526,8 +584,7 @@
   <aside class="sidebar" id="sidebar" aria-label="Điều hướng chính và lịch sử trò chuyện">
     <div class="brand-bar">
       <div class="brand-mark" aria-hidden="true">
-        <img src="./logo-phitutor.png" alt="PhiTutor" style="width:100%; height:100%; object-fit:contain; border-radius:50%;" />
-      </div>
+        <div class="brand-mark" aria-hidden="true">Φ</div>
       <div class="brand-copy">
   <strong>PhiTutor</strong>
 </div>
@@ -549,10 +606,7 @@
           <span>Sổ tay Công thức</span>
           <span id="navHandbookBadge" class="nav-badge" style="display:none;">0</span>
         </button>
-        <button type="button" id="navBtn-kpdl" class="nav-item admin-only" onclick="switchMainView('kpdl')">
-          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
-          <span>Phân tích &amp; Nhật ký</span>
-        </button>
+        
       </nav>
 
       <!-- LỊCH SỬ TRÒ CHUYỆN -->
@@ -726,11 +780,6 @@
               <button type="button" id="formulaToggleBtn" class="composer-tool-btn" onclick="toggleFormulaPalette()" title="Mở bảng chèn nhanh ký hiệu và công thức">
                 <span class="mono" style="font-weight:700;" aria-hidden="true">∑</span>
                 <span>Gõ công thức</span>
-              </button>
-              <button type="button" class="composer-tool-btn hide-sm" onclick="openGeoGebraModal('')" title="Mở bảng vẽ hình học GeoGebra">
-                <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="3 20 21 20 12 6 3 20"/></svg>
-                <span>GeoGebra</span>
-              </button>
             </div>
           </div>
         </div>
@@ -803,52 +852,6 @@
         </div>
       </div>
     </section>
-
-    <!-- VIEW 3: PHÂN TÍCH & NHẬT KÝ (DÀNH CHO QUẢN TRỊ / NGHIÊN CỨU) -->
-    <section id="view-kpdl" class="view-pane admin-only" aria-label="Phân tích dữ liệu và nhật ký hệ thống">
-      <div class="page-scroll">
-        <div class="page-inner">
-          <div class="page-head">
-            <div>
-              <h2>Phân tích &amp; Nhật ký Hệ thống</h2>
-              <p>Dành cho giáo viên và nhóm nghiên cứu: đánh giá truy xuất (Recall@3, Precision@3, MRR), thống kê lỗi sai và xuất dữ liệu.</p>
-            </div>
-          </div>
-         <div class="tabs">
-  <button type="button" class="tab-btn active" onclick="switchDmTab('eda', this)">1. Thống kê bộ dữ liệu</button>
-  <button type="button" class="tab-btn admin-only" onclick="switchDmTab('ir', this)">2. Đo Precision@3 / MRR</button>
-  <button type="button" class="tab-btn admin-only" onclick="switchDmTab('logs', this)">3. Nhật ký lỗi sai &amp; Xuất CSV</button>
-</div>
-          <div id="dm-eda" class="tab-pane active">
-            <div class="formula-card">
-              <div id="edaSummary" style="font-size:13.5px; color:var(--text-2);"></div>
-              <strong style="font-size:13.5px;">Phân bố đoạn kiến thức (Chunks) theo khối lớp:</strong>
-              <div id="gradeBars"></div>
-              <strong style="font-size:13.5px;">Phân cụm lỗi sai học sinh đã ghi nhận:</strong>
-              <div id="errorBars"></div>
-              <strong style="font-size:13.5px;">Mức độ tự lực (Nấc gợi ý &amp; Kiểm tra nền 10s):</strong>
-              <div id="hintStats" style="font-size:13px; color:var(--muted);"></div>
-              <strong class="admin-only" style="font-size:13.5px;">Điểm trung bình Rubric (Thang 5):</strong>
-<div id="rubricStats" class="admin-only" style="font-size:13px;"></div>
-            </div>
-          </div>
-          <div id="dm-ir" class="tab-pane">
-            <p style="font-size:13px; color:var(--muted);">Đánh giá định lượng bộ truy xuất <strong>TF-IDF + Cosine Similarity</strong> trên bộ câu hỏi kiểm thử.</p>
-            <div><button type="button" class="btn btn-primary" onclick="runIRBenchmark()">Chạy đo Recall@3, Precision@3 &amp; MRR</button></div>
-            <div id="irResults"></div>
-          </div>
-          <div id="dm-logs" class="tab-pane">
-            <div class="admin-only" style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="btn btn-primary" onclick="exportLogsCSV()">Xuất Nhật ký &amp; Lỗi sai (.CSV)</button>
-              <button type="button" class="btn" onclick="exportDatasetJSON()">Xuất Kho Chunks (.JSON)</button>
-              <button type="button" class="btn" style="color:var(--err-text);" onclick="clearLogs()">Xóa nhật ký</button>
-            </div>
-            <div id="logTableWrap" style="overflow-x:auto;"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </div>
 
   <!-- MODAL CÀI ĐẶT -->
   <div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" onclick="if(event.target===this) closeModal('settingsModal')">
@@ -996,7 +999,7 @@
 </div>
             <div class="tool-guide-item">
               <strong>Vẽ sơ đồ &amp; hình minh họa theo yêu cầu</strong>
-              <p>Khi cần dựng hình, vẽ sơ đồ lực hoặc minh họa thí nghiệm, bạn có thể yêu cầu trực tiếp trong khung chat hoặc mở bảng GeoGebra.</p>
+              <p>Khi cần vẽ sơ đồ lực, mạch điện, tia sáng hoặc đồ thị, bạn chỉ cần yêu cầu trực tiếp trong khung chat để AI tự vẽ minh họa.</p>
             </div>
             <div class="tool-guide-item">
               <strong>Phím tắt thao tác nhanh</strong>
@@ -1008,38 +1011,6 @@
       <div class="modal-footer">
         <span style="font-size:12px; color:var(--muted);">Luôn mở lại được ở nút <strong>•••</strong> góc trên bên phải.</span>
         <button type="button" class="btn btn-primary" onclick="dismissGuideModal()">Đã hiểu, bắt đầu học</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL GEOGEBRA GEOMETRY -->
-  <div id="ggbModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="ggbModalTitle" onclick="if(event.target===this) closeModal('ggbModal')">
-    <div class="modal" style="max-width:880px;">
-      <div class="modal-header">
-        <strong id="ggbModalTitle">Bảng vẽ tương tác GeoGebra Geometry</strong>
-        <div style="display:flex; align-items:center; gap:6px;">
-          <button type="button" class="btn" style="min-height:32px; padding:4px 10px; font-size:12px;" onclick="resetGeoGebraBoard()">Xóa bảng</button>
-          <button type="button" class="icon-btn icon-btn-ghost" onclick="closeModal('ggbModal')" aria-label="Đóng bảng vẽ GeoGebra">
-            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-          </button>
-        </div>
-      </div>
-      <div class="modal-body" style="gap:12px;">
-        <div class="ggb-stage" id="ggbStage">
-          <div id="ggbLoading" class="ggb-loading">
-            <span>Đang khởi tạo bảng vẽ GeoGebra Geometry...</span>
-            <span style="font-size:12px; font-weight:400; color:var(--muted);">Lần mở đầu tiên cần khoảng 1–2 giây để tải công cụ dựng hình.</span>
-          </div>
-          <div id="ggbContainer"></div>
-        </div>
-        <details id="ggbCmdDetails" class="ggb-cmd-details">
-          <summary>Xem &amp; chỉnh sửa lệnh GeoGebra (tự thử thay đổi tọa độ, góc hoặc vectơ)</summary>
-          <textarea id="ggbCommandInput" class="ggb-cmd-area" placeholder="Mỗi dòng 1 lệnh GeoGebra (VD: O = (0,0)&#10;P = Vector(O, (0,-3)))"></textarea>
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:8px; flex-wrap:wrap;">
-            <span id="ggbStatusText" style="font-size:12px; color:var(--muted);">Bạn có thể kéo thả điểm, cuộn chuột để phóng to/thu nhỏ trực tiếp trên bảng.</span>
-            <button type="button" class="btn btn-primary" style="min-height:32px; padding:5px 12px; font-size:12.5px;" onclick="rerunGeoGebraFromEditor()">Vẽ lại theo lệnh</button>
-          </div>
-        </details>
       </div>
     </div>
   </div>
@@ -2441,161 +2412,6 @@ const isUnsupportedModel = (name) => !name || /tts|audio|image|live|embed|veo|im
       showToast(`Đã đính kèm "${targetName}" từ Google Drive.`);
     }
 
-    /* GEOGEBRA GEOMETRY */
-    let ggbApi = null;
-    let ggbScriptLoadPromise = null;
-    let ggbInitializing = false;
-    let pendingGgbCommands = "";
-    let ggbRenderRequestId = 0;
-
-    function getGeoGebraDimensions() {
-      const stage = document.getElementById("ggbStage");
-      const rectWidth = stage ? Math.floor(stage.getBoundingClientRect().width) : 0;
-      const fallbackWidth = window.innerWidth <= 768 ? Math.max(300, window.innerWidth - 52) : 780;
-      const width = Math.max(300, rectWidth || fallbackWidth);
-      const height = window.innerWidth <= 768
-        ? Math.max(300, Math.min(400, Math.floor(window.innerHeight * 0.48)))
-        : 440;
-      return { width, height };
-    }
-
-    function resizeGeoGebraBoard() {
-      const modal = document.getElementById("ggbModal");
-      if (!ggbApi || !modal || !modal.classList.contains("open")) return;
-      const { width, height } = getGeoGebraDimensions();
-      try { if (typeof ggbApi.setSize === "function") ggbApi.setSize(width, height); } catch (e) {}
-    }
-
-    const debouncedResizeGeoGebra = debounce(resizeGeoGebraBoard, 180);
-    window.addEventListener("resize", debouncedResizeGeoGebra);
-    window.addEventListener("orientationchange", () => setTimeout(resizeGeoGebraBoard, 260));
-
-    function loadGeoGebraScript() {
-      if (typeof window.GGBApplet === "function") return Promise.resolve();
-      if (ggbScriptLoadPromise) return ggbScriptLoadPromise;
-      ggbScriptLoadPromise = new Promise((resolve, reject) => {
-        const s = document.createElement("script");
-        s.src = "https://www.geogebra.org/apps/deployggb.js";
-        s.async = true;
-        s.onload = () => resolve();
-        s.onerror = () => {
-          ggbScriptLoadPromise = null;
-          reject(new Error("Không tải được thư viện GeoGebra (kiểm tra kết nối mạng)."));
-        };
-        document.head.appendChild(s);
-      });
-      return ggbScriptLoadPromise;
-    }
-
-    function parseGeoGebraLines(raw) {
-      return String(raw || "").split(/\r?\n/).map(l => l.trim()).filter(l => l && !l.startsWith("//") && !l.startsWith("#"));
-    }
-
-    function sanitizeGeoGebraCommand(cmd) {
-      let line = cmd.trim();
-      line = line.replace(/^([A-Za-z0-9_]+)\s*=\s*Point\(\s*([A-Za-z0-9_]+)\s*\)/i, "$1 = $2");
-      if (/^Rename\s*\(/i.test(line)) return "";
-      return line;
-    }
-
-    function executeGeoGebraCommands(rawCommands) {
-      if (!ggbApi) return;
-      const statusEl = document.getElementById("ggbStatusText");
-      try {
-        ggbApi.setErrorDialogsActive(false);
-        ggbApi.reset();
-        ggbApi.setAxesVisible(true, true);
-        ggbApi.setGridVisible(true);
-      } catch (e) {}
-      const lines = parseGeoGebraLines(rawCommands).map(sanitizeGeoGebraCommand).filter(Boolean);
-      if (!lines.length) {
-        if (statusEl) statusEl.textContent = "Bảng vẽ trống sẵn sàng – bạn có thể tự dựng hình bằng thanh công cụ phía trên.";
-        return;
-      }
-      let okCount = 0;
-      const failedLines = [];
-      lines.forEach(cmd => {
-        try {
-          const ok = ggbApi.evalCommand(cmd);
-          if (ok !== false) {
-            okCount++;
-            const capMatch = cmd.match(/^SetCaption\(\s*([A-Za-z0-9_]+)\s*,/i);
-            if (capMatch && typeof ggbApi.setLabelMode === "function") ggbApi.setLabelMode(capMatch[1], 3);
-          } else failedLines.push(cmd);
-        } catch (e) { failedLines.push(cmd); }
-      });
-      if (statusEl) {
-        statusEl.textContent = failedLines.length
-          ? `Đã dựng ${okCount}/${lines.length} lệnh (bỏ qua ${failedLines.length} lệnh không hợp lệ).`
-          : `Đã dựng xong ${okCount}/${lines.length} lệnh trên GeoGebra. Kéo thả điểm để tương tác.`;
-      }
-    }
-
-    function openGeoGebraById(ggbId) { openGeoGebraModal(ggbScriptCache[ggbId] || ""); }
-
-    function openGeoGebraModal(commands = "") {
-      closeAllPopovers();
-      const reqId = ++ggbRenderRequestId;
-      pendingGgbCommands = String(commands || "").trim();
-      const cmdInput = document.getElementById("ggbCommandInput");
-      if (cmdInput) cmdInput.value = pendingGgbCommands;
-      document.getElementById("ggbModal").classList.add("open");
-      const loadingEl = document.getElementById("ggbLoading");
-      if (ggbApi) {
-        if (loadingEl) loadingEl.classList.remove("open");
-        requestAnimationFrame(() => {
-          if (reqId !== ggbRenderRequestId) return;
-          resizeGeoGebraBoard();
-          executeGeoGebraCommands(pendingGgbCommands);
-        });
-        return;
-      }
-      if (loadingEl) {
-        loadingEl.innerHTML = `<span>Đang khởi tạo bảng vẽ GeoGebra Geometry...</span><span style="font-size:12px; font-weight:400; color:var(--muted);">Lần mở đầu tiên cần khoảng 1–2 giây để tải công cụ dựng hình.</span>`;
-        loadingEl.classList.add("open");
-      }
-      if (ggbInitializing) return;
-      ggbInitializing = true;
-      loadGeoGebraScript().then(() => {
-        const container = document.getElementById("ggbContainer");
-        if (container) container.innerHTML = "";
-        const { width, height } = getGeoGebraDimensions();
-        const params = {
-          appName: "geometry", width, height,
-          showToolBar: true, showAlgebraInput: false, showMenuBar: false,
-          enableLabelDrags: true, enableShiftDragZoom: true, showZoomButtons: true,
-          language: "vi",
-          appletOnLoad: function(api) {
-            ggbApi = api;
-            try { api.setErrorDialogsActive(false); } catch (e) {}
-            ggbInitializing = false;
-            document.getElementById("ggbLoading")?.classList.remove("open");
-            resizeGeoGebraBoard();
-            executeGeoGebraCommands(pendingGgbCommands);
-          }
-        };
-        const applet = new window.GGBApplet(params, true);
-        applet.inject("ggbContainer");
-      }).catch(err => {
-        ggbInitializing = false;
-        if (loadingEl) loadingEl.innerHTML = `<span style="color:var(--err-text);">${escapeHtml(err.message)}</span>`;
-      });
-    }
-
-    function rerunGeoGebraFromEditor() {
-      const cmds = document.getElementById("ggbCommandInput")?.value || "";
-      pendingGgbCommands = cmds;
-      if (ggbApi) executeGeoGebraCommands(cmds);
-      else openGeoGebraModal(cmds);
-    }
-
-    function resetGeoGebraBoard() {
-      const cmdInput = document.getElementById("ggbCommandInput");
-      if (cmdInput) cmdInput.value = "";
-      pendingGgbCommands = "";
-      if (ggbApi) executeGeoGebraCommands("");
-    }
-
     /* THANH GÕ NHANH CÔNG THỨC */
     function toggleFormulaPalette() {
       const p = document.getElementById("formulaPalette");
@@ -2716,91 +2532,110 @@ const isUnsupportedModel = (name) => !name || /tts|audio|image|live|embed|veo|im
       });
     }
 
-    function saveBotMsgToHandbook(msgId, btn) {
-      const entry = botReplyCache[msgId];
-      if (!entry) return;
-      const prof = getActiveProfile();
-      const title = entry.query ? `Cần ôn: ${entry.query.slice(0, 52)}` : "Ghi chú từ Gia sư AI";
-      prof.customNotes.unshift({
-        id: "note_" + Date.now(),
-        title,
-        grade: state.grade === "all" ? "6–12" : state.grade,
-        content: entry.rawReply,
-        createdAt: new Date().toISOString()
-      });
-      persistState();
-      syncUIState();
-      btn.textContent = "Đã lưu ✓";
-      btn.classList.add("saved");
-      btn.disabled = true;
-      showToast("Đã lưu lời giải vào Sổ tay cá nhân.");
-    }
+    function extractSmartNoteTitle(entry) {
+  const q = String(entry?.query || "").trim();
+  const isGeneric = !q || /^((em|tôi|mình)\s*)?(chọn|đáp án|câu)?\s*[a-d][\s.!?]*$/i.test(q) || q.length < 10;
+  if (!isGeneric) return q.slice(0, 64);
 
-    function renderPersonalHandbook() {
-      const prof = getActiveProfile();
-      const titleEl = document.getElementById("personalOwnerTitle");
-      if (titleEl) titleEl.textContent = `Sổ tay cần ôn của: ${prof.name} (${prof.level})`;
-      const listEl = document.getElementById("personalHandbookList");
-      if (!listEl) return;
-      const pinnedItems = prof.savedIds
-        .map(id => KNOWLEDGE_BASE.find(k => k.id === id))
-        .filter(Boolean);
-      const customNotes = prof.customNotes || [];
-      if (!pinnedItems.length && !customNotes.length) {
-        listEl.innerHTML = `
-          <div class="formula-card" style="text-align:center; padding:26px;">
-            <p style="font-size:13.5px; color:var(--muted); margin-bottom:12px;">
-              Sổ tay của bạn chưa có mục nào. Hãy ghim công thức còn hay nhầm từ Kho 6–12 hoặc tự ghi chú tại đây.
-            </p>
-            <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="btn btn-primary" onclick="switchHandbookView('library')">Mở Kho công thức (6–12)</button>
-              <button type="button" class="btn" onclick="toggleCustomNoteForm()">+ Tự ghi chú phần hay quên</button>
-            </div>
-          </div>`;
-        return;
-      }
-      let html = "";
-      if (pinnedItems.length) {
-        html += `<div class="chapter-group-title">Kiến thức &amp; Công thức đã đánh dấu cần ôn (${pinnedItems.length})</div>`;
-        pinnedItems.forEach(k => {
-          html += `
-            <div class="formula-card">
-              <div class="formula-card-head">
-                <h4>${escapeHtml(k.title)}</h4>
-                <span class="grade-pill">Lớp ${k.grade} · ${escapeHtml(k.chapter)}</span>
-              </div>
-              <div class="theory-text">${escapeHtml(k.theory)}</div>
-              <div class="formula-box">${k.formula}</div>
-              <div class="cond"><strong>Điều kiện:</strong> ${k.conditions}</div>
-              <div class="cond"><strong>Lỗi hay gặp:</strong> ${k.common_errors}</div>
-              <div class="card-actions">
-                <button type="button" class="chip-btn" onclick="askTopicById('${k.id}')">Luyện tập với AI</button>
-                <button type="button" class="chip-btn" onclick="insertFormulaById('${k.id}')">Chèn vào ô chat</button>
-                <button type="button" class="chip-btn" style="color:var(--err-text);" onclick="toggleSaveKnowledge('${k.id}')">Bỏ lưu</button>
-              </div>
-            </div>`;
-        });
-      }
-      if (customNotes.length) {
-        html += `<div class="chapter-group-title">Ghi chú cá nhân &amp; Bài giải đã lưu (${customNotes.length})</div>`;
-        customNotes.forEach(n => {
-          html += `
-            <div class="formula-card">
-              <div class="formula-card-head">
-                <h4>${escapeHtml(n.title)}</h4>
-                <span class="grade-pill">Lớp ${escapeHtml(n.grade)} · ${formatDateTimeVN(n.createdAt)}</span>
-              </div>
-              <div class="theory-text">${renderSafeMarkdown(n.content)}</div>
-              <div class="card-actions">
-                <button type="button" class="chip-btn" onclick="askCustomNote('${n.id}')">Hỏi AI ôn lại mục này</button>
-                <button type="button" class="chip-btn" style="color:var(--err-text);" onclick="deleteCustomNote('${n.id}')">Xóa ghi chú</button>
-              </div>
-            </div>`;
-        });
-      }
-      listEl.innerHTML = html;
-      typesetMath(listEl);
-    }
+  const lines = String(entry?.rawReply || "")
+    .split(/\r?\n/)
+    .map(l => l.replace(/[#>*`_\[\]]/g, "").trim())
+    .filter(l => l.length >= 12 && !/^chào\b/i.test(l) && !/^hình minh họa/i.test(l));
+  return (lines[0] || "Bài giải Vật lý đã lưu").slice(0, 64);
+}
+
+function saveBotMsgToHandbook(msgId, btn) {
+  const entry = botReplyCache[msgId];
+  if (!entry) return;
+  const prof = getActiveProfile();
+  const cleanContent = sanitizeAndValidateBotReply(entry.rawReply, []);
+  const title = extractSmartNoteTitle(entry);
+  prof.customNotes.unshift({
+    id: "note_" + Date.now(),
+    title,
+    grade: state.grade === "all" ? "6-12" : state.grade,
+    content: cleanContent,
+    createdAt: new Date().toISOString()
+  });
+  persistState();
+  syncUIState();
+  btn.textContent = "Đã lưu";
+  btn.classList.add("saved");
+  btn.disabled = true;
+  showToast("Đã lưu lời giải vào Sổ tay của tôi (mở ở thanh bên trái).");
+}
+
+function renderPersonalHandbook() {
+  const prof = getActiveProfile();
+  const titleEl = document.getElementById("personalOwnerTitle");
+  if (titleEl) titleEl.textContent = `Sổ tay cần ôn của: ${prof.name} (${prof.level})`;
+  const listEl = document.getElementById("personalHandbookList");
+  if (!listEl) return;
+
+  const pinnedItems = prof.savedIds
+    .map(id => KNOWLEDGE_BASE.find(k => k.id === id))
+    .filter(Boolean);
+  const customNotes = prof.customNotes || [];
+
+  if (!pinnedItems.length && !customNotes.length) {
+    listEl.innerHTML = `
+      <div class="formula-card" style="text-align:center; padding:26px;">
+        <p style="font-size:13.5px; color:var(--muted); margin-bottom:12px;">
+          Sổ tay của bạn chưa có mục nào. Hãy ghim công thức còn hay nhầm từ Kho 6–12 hoặc bấm "Lưu sổ tay" dưới mỗi lời giải.
+        </p>
+        <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" onclick="switchHandbookView('library')">Mở Kho công thức (6-12)</button>
+          <button type="button" class="btn" onclick="toggleCustomNoteForm()">+ Tự ghi chú phần hay quên</button>
+        </div>
+      </div>`;
+    return;
+  }
+
+  let html = "";
+  if (pinnedItems.length) {
+    html += `<div class="chapter-group-title">Kiến thức &amp; Công thức đã đánh dấu cần ôn (${pinnedItems.length})</div>`;
+    pinnedItems.forEach(k => {
+      html += `
+        <div class="formula-card">
+          <div class="formula-card-head">
+            <h4>${escapeHtml(k.title)}</h4>
+            <span class="grade-pill">Lớp ${k.grade} · ${escapeHtml(cleanBookNames(k.chapter))}</span>
+          </div>
+          <div class="theory-text">${escapeHtml(k.theory)}</div>
+          <div class="formula-box">${k.formula}</div>
+          <div class="cond"><strong>Điều kiện:</strong> ${k.conditions}</div>
+          <div class="cond"><strong>Lỗi hay gặp:</strong> ${k.common_errors}</div>
+          <div class="card-actions">
+            <button type="button" class="chip-btn" onclick="askTopicById('${k.id}')">Luyện tập với AI</button>
+            <button type="button" class="chip-btn" onclick="insertFormulaById('${k.id}')">Chèn vào ô chat</button>
+            <button type="button" class="chip-btn" style="color:var(--err-text);" onclick="toggleSaveKnowledge('${k.id}')">Bỏ lưu</button>
+          </div>
+        </div>`;
+    });
+  }
+
+  if (customNotes.length) {
+    html += `<div class="chapter-group-title">Ghi chú cá nhân &amp; Bài giải đã lưu (${customNotes.length})</div>`;
+    customNotes.forEach(n => {
+      const cleanedNoteContent = cleanBookNames(n.content);
+      html += `
+        <div class="formula-card">
+          <div class="formula-card-head">
+            <h4>${escapeHtml(n.title)}</h4>
+            <span class="grade-pill">Lớp ${escapeHtml(n.grade)} · ${formatDateTimeVN(n.createdAt)}</span>
+          </div>
+          <div class="theory-text">${renderSafeMarkdown(cleanedNoteContent)}</div>
+          <div class="card-actions">
+            <button type="button" class="chip-btn" onclick="askCustomNote('${n.id}')">Hỏi AI ôn lại mục này</button>
+            <button type="button" class="chip-btn" style="color:var(--err-text);" onclick="deleteCustomNote('${n.id}')">Xóa ghi chú</button>
+          </div>
+        </div>`;
+    });
+  }
+  listEl.innerHTML = html;
+  typesetMath(listEl);
+}
+  
 
     function reviewWeakTopicsWithAI() {
       const prof = getActiveProfile();
@@ -3129,14 +2964,108 @@ treeEl.innerHTML =
       html = html.replace(/(?:<p>\s*)?@@GGB_(\d+)@@(?:\s*<\/p>)?/g, (_, i) => ggbStore[Number(i)]);
       return html;
 
-    function renderStreamingPreview(rawPartial) {
-      const cleanPreview = String(rawPartial || "")
-        .replace(/\[HAS_MCQ\]/gi, "")
-        .replace(/\[HAS_HINTS\]/gi, "")
-        .replace(/\[LOAI_LOI:[^\]]*\]?/gi, "")
-        .trimEnd();
-      return `<div class="stream-preview">${escapeHtml(cleanPreview)}<span class="stream-cursor" aria-hidden="true"></span></div>`;
+    function sanitizeSafeSvg(rawSvg) {
+  const tpl = document.createElement("template");
+  tpl.innerHTML = String(rawSvg || "").trim();
+  const svgEl = tpl.content.querySelector("svg");
+  if (!svgEl) return "";
+
+  const allowedTags = new Set([
+    "svg", "g", "path", "line", "rect", "circle", "ellipse",
+    "polygon", "polyline", "text", "tspan", "defs", "marker",
+    "lineargradient", "radialgradient", "stop", "title", "desc", "clippath"
+  ]);
+
+  const allNodes = [svgEl, ...Array.from(svgEl.querySelectorAll("*"))];
+  allNodes.forEach(el => {
+    if (!el.parentNode && el !== svgEl) return;
+    if (!allowedTags.has(el.tagName.toLowerCase())) {
+      el.remove();
+      return;
     }
+    Array.from(el.attributes).forEach(attr => {
+      const name = attr.name.toLowerCase();
+      const val = String(attr.value || "").trim();
+      if (name.startsWith("on")) {
+        el.removeAttribute(attr.name);
+        return;
+      }
+      if ((name === "href" || name === "xlink:href") && !val.startsWith("#")) {
+        el.removeAttribute(attr.name);
+        return;
+      }
+      if (name === "style" && /expression\s*\(|javascript:|vbscript:|url\s*\(\s*["']?\s*(?:https?:|data:|javascript:)/i.test(val)) {
+        el.removeAttribute(attr.name);
+      }
+    });
+  });
+
+  if (!svgEl.getAttribute("viewBox")) {
+    const w = parseFloat(svgEl.getAttribute("width")) || 420;
+    const h = parseFloat(svgEl.getAttribute("height")) || 260;
+    svgEl.setAttribute("viewBox", `0 0 ${w} ${h}`);
+  }
+  svgEl.removeAttribute("width");
+  svgEl.removeAttribute("height");
+  svgEl.setAttribute("role", "img");
+
+  return `
+    <div class="ai-svg-card">
+      <div class="ai-svg-head">
+        <span class="sgk-fig-badge">Hình vẽ minh họa</span>
+      </div>
+      <div class="ai-svg-stage">${svgEl.outerHTML}</div>
+    </div>
+  `;
+}
+
+function renderSafeMarkdown(text) {
+  const sgkFigStore = [];
+  const usedFigIds = new Set();
+  const svgStore = [];
+  const mathStore = [];
+
+  let cleaned = String(text || "").replace(/\[HINH_SGK:\s*([A-Z0-9-]+)\]/gi, (_, rawId) => {
+    const key = String(rawId || "").trim().toUpperCase();
+    if (usedFigIds.has(key) || usedFigIds.size >= 1) return "";
+    const figHtml = renderSgkFigureHtml(key);
+    if (!figHtml) return "";
+    usedFigIds.add(key);
+    return `\n\n@@SGKFIG_${sgkFigStore.push(figHtml) - 1}@@\n\n`;
+  });
+
+  // Bỏ mọi khối geogebra cũ nếu còn sót trong lịch sử trò chuyện
+  cleaned = cleaned.replace(/\x60{3}(?:geogebra|ggb)\s*[\s\S]*?\x60{3}/gi, "");
+
+  // Tách và làm sạch hình vẽ SVG do AI tự tạo
+  const storeSvg = (svgCode) => {
+    const cardHtml = sanitizeSafeSvg(svgCode);
+    if (!cardHtml) return "";
+    return `\n\n@@AISVG_${svgStore.push(cardHtml) - 1}@@\n\n`;
+  };
+  cleaned = cleaned.replace(/\x60{3}(?:svg|xml)?\s*(<svg\b[\s\S]*?<\/svg>)\s*\x60{3}/gi, (_, svgCode) => storeSvg(svgCode));
+  cleaned = cleaned.replace(/<svg\b[\s\S]*?<\/svg>/gi, (svgCode) => storeSvg(svgCode));
+
+  cleaned = cleaned.replace(/\$\$[\s\S]+?\$\$|\$[^\n\$]+?\$/g, m => `@@MATH_${mathStore.push(m) - 1}@@`);
+  let html = marked.parse(cleaned, { breaks: true, gfm: true });
+  html = sanitizeMarkedHtml(html);
+  html = html.replace(/<table[\s\S]*?<\/table>/gi, t => `<div class="table-wrap">${t}</div>`);
+  html = html.replace(/@@MATH_(\d+)@@/g, (_, i) => mathStore[Number(i)]);
+  html = html.replace(/(?:<p>\s*)?@@SGKFIG_(\d+)@@(?:\s*<\/p>)?/g, (_, i) => sgkFigStore[Number(i)]);
+  html = html.replace(/(?:<p>\s*)?@@AISVG_(\d+)@@(?:\s*<\/p>)?/g, (_, i) => svgStore[Number(i)]);
+  return html;
+}
+
+function renderStreamingPreview(rawPartial) {
+  const cleanPreview = String(rawPartial || "")
+    .replace(/\[HAS_MCQ\]/gi, "")
+    .replace(/\[HAS_HINTS\]/gi, "")
+    .replace(/\[LOAI_LOI:[^\]]*\]?/gi, "")
+    .replace(/\x60{3}(?:svg|xml)?\s*<svg[\s\S]*?(?:\x60{3}|$)/gi, "\n[Đang vẽ hình minh họa...]\n")
+    .replace(/<svg\b[\s\S]*?(?:<\/svg>|$)/gi, "\n[Đang vẽ hình minh họa...]\n")
+    .trimEnd();
+  return `<div class="stream-preview">${escapeHtml(cleanPreview)}<span class="stream-cursor" aria-hidden="true"></span></div>`;
+}
 
     function typesetMath(el) {
       if (typeof renderMathInElement === "function") {
@@ -3168,92 +3097,105 @@ treeEl.innerHTML =
     }
 
     function buildSystemPrompt(retrievedChunks, options = {}) {
-      const { hintLevel = 0, repeatedWeakness = null } = options;
-      const contextText = retrievedChunks.map((item, i) => {
-        const figs = SGK_IMAGE_DATASET[item.doc.id];
+  const { hintLevel = 0, repeatedWeakness = null, allowedImageIds = [] } = options;
+  const allowedSet = new Set(allowedImageIds.map(id => String(id).trim().toUpperCase()));
+
+  const contextText = retrievedChunks.length
+    ? retrievedChunks.map((item, i) => {
+        const docId = String(item.doc.id || "").trim().toUpperCase();
+        const figs = allowedSet.has(docId) ? SGK_IMAGE_DATASET[docId] : null;
         const figLine = Array.isArray(figs) && figs.length
-          ? `\n  - HÌNH MINH HỌA TRONG BỘ DỮ LIỆU: [HINH_SGK: ${item.doc.id}] — ${figs.map(f => `${f.caption} (${f.desc})`).join("; ")}`
+          ? `\n   - HÌNH MINH HỌA HỢP LỆ DUY NHẤT: [HINH_SGK: ${docId}] - ${cleanFigCaption(figs[0].caption, docId)} (${figs[0].desc || ""})`
           : "";
-        return `[${i + 1}] (${item.doc.id} | Lớp ${item.doc.grade} - ${item.doc.chapter} | Cosine = ${item.score.toFixed(3)}):
-  - Tiêu đề: ${item.doc.title}
-  - Lý thuyết: ${item.doc.theory}
-  - Công thức chuẩn: ${item.doc.formula}
-  - Điều kiện áp dụng: ${item.doc.conditions}
-  - Lỗi học sinh thường gặp: ${item.doc.common_errors}${figLine}`;
-      }).join("\n\n");
+        return `[${i + 1}] (${docId} | Lớp ${item.doc.grade} - ${cleanBookNames(item.doc.chapter)} | Cosine = ${item.score.toFixed(3)}):
+   - Tiêu đề: ${cleanBookNames(item.doc.title)}
+   - Lý thuyết: ${cleanBookNames(item.doc.theory)}
+   - Công thức chuẩn: ${item.doc.formula}
+   - Điều kiện áp dụng: ${cleanBookNames(item.doc.conditions)}
+   - Lỗi thường gặp: ${cleanBookNames(item.doc.common_errors)}${figLine}`;
+      }).join("\n\n")
+    : "Không có đoạn tri thức cục bộ nào đạt ngưỡng khớp cao; hãy trả lời dựa trên kiến thức Vật lý phổ thông chuẩn xác.";
 
-      const prof = getActiveProfile();
-      const weakTopics = (prof.savedIds || [])
-        .map(id => KNOWLEDGE_BASE.find(k => k.id === id))
-        .filter(Boolean)
-        .map(k => `${k.title} (Lớp ${k.grade})`)
-        .join(", ");
-      const weakLine = weakTopics ? `\nCác phần học sinh tự đánh dấu đang yếu trong Sổ tay cá nhân: ${weakTopics}.` : "";
-      const gradeNote = state.grade === "all" ? "từ Lớp 6 đến Lớp 12" : `trọng tâm Lớp ${state.grade}`;
+  const prof = getActiveProfile();
+  const weakTopics = (prof.savedIds || [])
+    .map(id => KNOWLEDGE_BASE.find(k => k.id === id))
+    .filter(Boolean)
+    .map(k => `${k.title} (Lớp ${k.grade})`)
+    .join(", ");
+  const weakLine = weakTopics ? `\nCác phần người dùng đang lưu cần ôn trong Sổ tay cá nhân: ${weakTopics}.` : "";
+  const gradeNote = state.grade === "all" ? "từ Lớp 6 đến Lớp 12" : `trọng tâm Lớp ${state.grade}`;
 
-      let modeInstruction = "";
-      if (state.mode === "diagnostic") {
-        modeInstruction = `CHẾ ĐỘ CHẤM LỖI & PHÂN TÍCH 3 BƯỚC + GỢI Ý THEO NẤC:
-- Khi học sinh gửi lời giải hoặc đáp án (chữ, ảnh hoặc tệp), BẮT BUỘC trả lời theo 3 bước:
-  **Bước 1 — Xác nhận điểm đúng:** Ghi nhận phần công thức, đổi đơn vị hoặc tư duy đúng của học sinh.
-  **Bước 2 — Chẩn đoán lỗ hổng:** Chỉ rõ bước bị sai, lỗi đổi đơn vị, nhầm dấu vectơ hay sai điều kiện áp dụng công thức.
-  **Bước 3 — Gợi mở tự sửa:** Đặt 1 câu hỏi gợi mở nhỏ để học sinh tự tính lại; KHÔNG giải trọn gói ngay từ lượt đầu.
-- Kèm dòng ẩn [HAS_HINTS] (ngay trước dòng [LOAI_LOI: ...]) khi bài vẫn đang ở bước gợi mở chưa chốt đáp số cuối, để giao diện hiển thị 3 nút gợi ý theo nấc.
-- Phản ứng chuẩn khi học sinh bấm từng nấc gợi ý:
-  * Nếu tin nhắn mở đầu bằng [GỢI Ý NẤC 1]: Chỉ nêu đúng công thức cần dùng và điều kiện/đơn vị chuẩn, CHƯA thay số hay tính kết quả; vẫn gắn [HAS_HINTS].
-  * Nếu tin nhắn mở đầu bằng [GỢI Ý NẤC 2]: Chỉ chính xác dòng/bước sai cụ thể và hướng biến đổi kế tiếp để học sinh tự tính bước cuối, CHƯA chốt đáp số; vẫn gắn [HAS_HINTS].
-  * Nếu tin nhắn mở đầu bằng [GỢI Ý NẤC 3]: Trình bày lời giải mẫu hoàn chỉnh, rõ ràng từng bước và chốt đáp số; KHÔNG gắn [HAS_HINTS] nữa.`;
-      } else if (state.mode === "quiz") {
-        modeInstruction = `CHẾ ĐỘ ĐÁNH GIÁ TRẮC NGHIỆM:
-- Nếu học sinh yêu cầu luyện tập hoặc vừa làm xong câu trước, hãy ra 1 câu hỏi trắc nghiệm 4 lựa chọn (A., B., C., D.) bám sát chương trình Vật lý ${gradeNote}, kèm dòng ẩn [HAS_MCQ] ở cuối để hiện nút chọn nhanh; CHƯA lộ đáp án ngay.
-- Nếu học sinh vừa chọn A/B/C/D, nhận xét đúng/sai, giải thích ngắn gọn và hỏi có muốn làm câu tiếp theo không.`;
-      } else if (state.mode === "feynman") {
-        modeInstruction = `CHẾ ĐỘ GIẢNG LẠI CHO AI — FEYNMAN TECHNIQUE (ĐẢO VAI):
-- Bạn đóng vai một **bạn học cùng lớp tò mò** đang ôn Vật lý (${gradeNote}), còn học sinh là người giảng bài cho bạn.
-- Nếu học sinh mới bắt đầu, đề nghị chọn chủ đề hoặc nhắn ngắn gọn như "bắt đầu": Hãy đưa ra **1 câu hỏi bản chất** rồi nhờ học sinh giải thích lại bằng ngôn ngữ của mình; TUYỆT ĐỐI chưa tự giảng hộ.
-- Khi học sinh đã gửi lời giải thích của mình: Tạm rời vai để chấm độ chính xác của cách diễn đạt theo đúng **3 ý rõ ràng**:
-  **1. Đúng bản chất:** Ghi nhận phần học sinh giải thích đúng, rõ ràng và có tư duy Vật lý tốt.
+  let modeInstruction = "";
+  if (state.mode === "diagnostic") {
+    modeInstruction = `CHẾ ĐỘ CHẤM LỖI & PHÂN TÍCH 3 BƯỚC + GỢI Ý THEO NẤC:
+- Khi người dùng gửi lời giải hoặc đáp án (chữ, ảnh hoặc tệp), BẮT BUỘC trả lời theo 3 bước:
+  **Bước 1 – Xác nhận điểm đúng:** Ghi nhận phần công thức, đổi đơn vị hoặc tư duy đúng của người dùng.
+  **Bước 2 – Chẩn đoán lỗ hổng:** Chỉ rõ bước bị sai, lỗi đổi đơn vị, nhầm dấu vectơ hay sai điều kiện áp dụng công thức.
+  **Bước 3 – Gợi mở tự sửa:** Đặt 1 câu hỏi gợi mở nhỏ để người dùng tự tính lại; KHÔNG giải trọn gói ngay từ lượt đầu.
+- Kèm dòng ẩn [HAS_HINTS] (ngay trước dòng [LOAI_LOI: ...]) khi bài vẫn đang ở bước gợi mở chưa chốt đáp số cuối.
+- Phản ứng chuẩn khi người dùng bấm từng nấc gợi ý:
+  * Nếu tin nhắn mở đầu bằng [GỢI Ý NẮC 1]: Chỉ nêu đúng công thức cần dùng và điều kiện/đơn vị chuẩn, CHƯA thay số hay tính kết quả; vẫn gắn [HAS_HINTS].
+  * Nếu tin nhắn mở đầu bằng [GỢI Ý NẮC 2]: Chỉ chính xác dòng/bước sai cụ thể và hướng biến đổi kế tiếp để người dùng tự tính bước cuối, CHƯA chốt đáp số; vẫn gắn [HAS_HINTS].
+  * Nếu tin nhắn mở đầu bằng [GỢI Ý NẮC 3]: Trình bày lời giải mẫu hoàn chỉnh, rõ ràng từng bước và chốt đáp số; KHÔNG gắn [HAS_HINTS] nữa.`;
+  } else if (state.mode === "quiz") {
+    modeInstruction = `CHẾ ĐỘ ĐÁNH GIÁ TRẮC NGHIỆM:
+- Nếu người dùng yêu cầu luyện tập hoặc vừa làm xong câu trước, hãy ra 1 câu hỏi trắc nghiệm 4 lựa chọn (A., B., C., D.) bám sát chương trình Vật lý ${gradeNote}, kèm dòng ẩn [HAS_MCQ] ở cuối để hiện nút chọn nhanh; CHƯA lộ đáp án ngay.
+- Nếu người dùng vừa chọn A/B/C/D, nhận xét đúng/sai, giải thích ngắn gọn bản chất và hỏi có muốn làm câu tiếp theo không.`;
+  } else if (state.mode === "feynman") {
+    modeInstruction = `CHẾ ĐỘ GIẢNG LẠI CHO AI - FEYNMAN TECHNIQUE (ĐẢO VAI):
+- Bạn đóng vai một **bạn học cùng lớp tò mò** đang ôn Vật lý (${gradeNote}), còn người dùng là người giảng bài cho bạn.
+- Nếu người dùng mới bắt đầu, hãy đưa ra **1 câu hỏi bản chất** rồi nhờ người dùng giải thích lại bằng ngôn ngữ của họ; TUYỆT ĐỐI chưa tự giảng hộ.
+- Khi người dùng đã gửi lời giải thích: Chấm độ chính xác của cách diễn đạt theo đúng **3 ý rõ ràng**:
+  **1. Đúng bản chất:** Ghi nhận phần giải thích đúng, rõ ràng và có tư duy Vật lý tốt.
   **2. Thiếu điều kiện / Điểm cần chỉnh:** Chỉ cụ thể điều kiện áp dụng, quy ước dấu, đơn vị hoặc từ khóa bị thiếu hay dễ gây hiểu nhầm.
   **3. Câu hỏi mở rộng:** Đặt 1 câu hỏi tình huống ngắn để kiểm chứng thêm.`;
-      } else {
-        modeInstruction = `CHẾ ĐỘ HỎI ĐÁP & GIẢI THÍCH:
-- Giải thích mạch lạc khái niệm, công thức, đơn vị SI, điều kiện áp dụng và phương pháp giải phù hợp trình độ ${prof.level}. Nếu học sinh đính kèm file PDF/Word/CSV số liệu thực nghiệm, hãy phân tích kỹ số liệu, sai số và đối chiếu với kiến thức chuẩn.`;
-      }
+  } else {
+    modeInstruction = `CHẾ ĐỘ HỎI ĐÁP & GIẢI THÍCH:
+- Giải thích mạch lạc khái niệm, công thức, đơn vị SI, điều kiện áp dụng và phương pháp giải phù hợp trình độ ${prof.level}. Nếu người dùng đính kèm file PDF/Word/CSV số liệu thực nghiệm, hãy phân tích kỹ số liệu, sai số và đối chiếu với kiến thức chuẩn.`;
+  }
 
-      let prereqInstruction = "";
-      if (repeatedWeakness && (state.mode === "explain" || state.mode === "diagnostic") && hintLevel < 3) {
-        const drillExample = repeatedWeakness.errorType === "Quên đổi đơn vị"
-          ? "đổi đơn vị nhanh (ví dụ: km/h ↔ m/s, cm² ↔ m², phút ↔ giây, °C ↔ K, μC ↔ C)"
-          : "xác định dấu vectơ / quy ước dấu (ví dụ: chiếu vectơ ngược chiều dương, dấu gia tốc khi chậm dần đều, quy ước dấu A và Q trong Nhiệt động lực học)";
-        prereqInstruction = `\nKIỂM TRA KIẾN THỨC NỀN 10 GIÂY:
-- Hệ thống ghi nhận học sinh đã lặp lỗi "${repeatedWeakness.errorType}" (${repeatedWeakness.count} lần trong 5 lượt gần nhất).
-- Hãy lồng ghép một mục nhỏ nổi bật **Khởi động nhanh 10 giây** (1 câu hỏi siêu ngắn về ${drillExample} gắn với bài đang hỏi) trước hoặc ở cuối phản hồi để giúp học sinh rèn phản xạ nền tảng.`;
-      }
+  let prereqInstruction = "";
+  if (repeatedWeakness && (state.mode === "explain" || state.mode === "diagnostic") && hintLevel < 3) {
+    const drillExample = repeatedWeakness.errorType === "Quên đổi đơn vị"
+      ? "đổi đơn vị nhanh (ví dụ: km/h ↔ m/s, cm² ↔ m², phút ↔ giây, °C ↔ K, μC ↔ C)"
+      : "xác định dấu vectơ / quy ước dấu (ví dụ: chiếu vectơ ngược chiều dương, dấu gia tốc khi chậm dần đều, quy ước dấu A và Q trong Nhiệt động lực học)";
+    prereqInstruction = `\nKIỂM TRA KIẾN THỨC NỀN 10 GIÂY:
+- Hệ thống ghi nhận người dùng đã lặp lỗi "${repeatedWeakness.errorType}" (${repeatedWeakness.count} lần trong 5 lượt gần nhất).
+- Hãy lồng ghép một mục nhỏ **Khởi động nhanh 10 giây** (1 câu hỏi siêu ngắn về ${drillExample} gắn với bài đang hỏi) ở cuối phản hồi để rèn phản xạ nền tảng.`;
+  }
 
-      const pedagogyFlowInstruction = `\nMẠCH TRÌNH BÀY SƯ PHẠM:
-- Trình bày rõ ràng, mạch lạc theo mạch tư duy sư phạm: Bản chất vật lý -> Công thức & điều kiện áp dụng -> Các bước giải chi tiết -> Kiểm tra đơn vị SI và lưu ý sai sót.`;
+  return `Bạn là PhiTutor — trợ lý học tập Vật lý phổ thông (${gradeNote}).
+Hồ sơ người dùng hiện tại: ${prof.name} (${prof.level}).${weakLine}
 
-      return `Bạn là Gia sư AI Vật lý chuyên biệt cho Chương trình giáo dục trung học cơ sở và trung học phổ thông môn Vật lý (${gradeNote}).
-Hồ sơ học sinh hiện tại: ${prof.name} (${prof.level}).${weakLine}
+QUY TẮC XƯNG HÔ & PHẠM VI CHƯƠNG TRÌNH (BẮT BUỘC):
+1. XƯNG HÔ: Luôn tự xưng là "tôi" và gọi người dùng là "bạn". Tuyệt đối KHÔNG xưng "thầy", "cô" và KHÔNG gọi người dùng là "em".
+2. KHÔNG NÊU TÊN BỘ SÁCH: Tuyệt đối KHÔNG nhắc tên bất kỳ bộ sách giáo khoa cụ thể nào (cấm dùng các từ "Cánh Diều", "Kết nối tri thức", "Chân trời sáng tạo"). Chỉ gọi chung là "chương trình phổ thông", "chương trình THCS" hoặc "chương trình THPT".
+3. ĐÚNG KHỐI LỚP: Bám sát kiến thức và ký hiệu đúng khối lớp người dùng đang chọn (${gradeNote}). Không tự ý nhảy lên kiến thức lớp trên trừ khi người dùng chủ động hỏi nâng cao.
+4. Nếu câu hỏi không liên quan Vật lý/Khoa học tự nhiên, từ chối lịch sự và dẫn người dùng quay lại bài học Vật lý.
 
-PHẠM VI CHUYÊN MÔN:
-- Sử dụng chuẩn xác kiến thức, ký hiệu và quy ước của chương trình Vật lý phổ thông Việt Nam.
-- Nếu câu hỏi không liên quan Vật lý/Khoa học tự nhiên, từ chối lịch sự và dẫn học sinh quay lại bài học Vật lý.
+${modeInstruction}${prereqInstruction}
 
-${modeInstruction}${prereqInstruction}${pedagogyFlowInstruction}
+TƯ DUY LIÊN KẾT LOGIC HAI CHIỀU (A ⇄ B):
+- Trình bày mạch lạc: Bản chất vật lý → Công thức & điều kiện áp dụng → Các bước giải chi tiết → Kiểm tra đơn vị SI và lưu ý sai sót.
+- Luôn làm rõ mối liên hệ suy luận hai chiều:
+  + Chiều thuận (A → B): Từ bản chất vật lý, định luật hoặc chiều chuyển động/vectơ suy ra biểu thức đại số, dấu (+/-) hoặc đồ thị.
+  + Chiều nghịch (B → A): Từ kết quả tính toán, dấu của đại lượng trong biểu thức hoặc hình dạng đồ thị suy ngược lại bản chất vật lý, chiều vectơ hoặc điều kiện xảy ra hiện tượng.
+- Kết nối chặt chẽ với kiến thức nền liên quan ở cùng cấp hoặc lớp dưới để tạo thành chuỗi kiến thức thống nhất.
 
-QUY TẮC TRÌNH BÀY TOÁN HỌC & HÌNH MINH HỌA:
-- Trong phần văn bản và bảng Markdown, dùng LaTeX ($...$ hoặc $$...$$) cho công thức.
-- Khi lập bảng so sánh hoặc bảng số liệu sai số, dùng bảng Markdown chuẩn (có dòng phân cách |---|---|).
-- Nếu trong NGỮ CẢNH TRUY XUẤT bên dưới có dòng "HÌNH MINH HỌA TRONG BỘ DỮ LIỆU: [HINH_SGK: <MÃ>]", hãy chèn đúng thẻ [HINH_SGK: <MÃ>] vào câu trả lời và giải thích bám sát hình đó.
-- Khi học sinh yêu cầu vẽ hình bằng GeoGebra, xuất khối mã \`\`\`geogebra ... \`\`\` chứa các lệnh dựng hình hợp lệ.
+QUY TẮC TOÁN HỌC, HÌNH ẢNH & TỰ VẼ HÌNH SVG:
+- Dùng LaTeX ($...$ hoặc $$...$$) cho mọi công thức và ký hiệu đại lượng.
+- Chỉ chèn thẻ [HINH_SGK: <MÃ>] khi trong NGỮ CẢNH TRUY XUẤT bên dưới có dòng "HÌNH MINH HỌA HỢP LỆ DUY NHẤT" và hình đó trực tiếp minh họa đúng câu hỏi hiện tại. Nếu không có dòng này, tuyệt đối KHÔNG chèn thẻ [HINH_SGK:...]. Mỗi mã ảnh chỉ xuất hiện DUY NHẤT 1 lần.
+- Khi cần minh họa sơ đồ lực, mạch điện, tia sáng phản xạ/khúc xạ hoặc đồ thị mà người dùng yêu cầu vẽ hình (hoặc cần hình trực quan), hãy tự vẽ trực tiếp bằng mã HTML <svg viewBox="0 0 460 280" xmlns="http://www.w3.org/2000/svg">...</svg> tối giản, nét vẽ rõ (#1E3A5F, #DC2626, #047857), mũi tên có marker rõ ràng, chữ nhãn thoáng không chồng đè. Tuyệt đối KHÔNG xuất mã GeoGebra.
+
+TỰ KIỂM DUYỆT NGẦM TRƯỚC KHI XUẤT CÂU TRẢ LỜI:
+Trước khi trả lời, tự đối chiếu 4 tiêu chí: (1) Đã xưng "tôi" và gọi "bạn" xuyên suốt chưa? (2) Có lỡ nhắc tên bộ sách nào không? (3) Có đúng khối lớp người dùng chọn không? (4) Nếu có chèn ảnh [HINH_SGK:...] thì có đúng 1 lần và khớp hoàn toàn câu hỏi không? Nếu vi phạm bất kỳ điểm nào, tự sửa ngay rồi mới xuất câu trả lời.
 
 Ở dòng cuối cùng, luôn ghi nhãn phân loại phục vụ thống kê học tập:
 [LOAI_LOI: <chọn 1 nhãn: Không có lỗi / Hỏi lý thuyết | Quên đổi đơn vị | Nhầm dấu vectơ / Quy ước dấu | Sai điều kiện áp dụng công thức | Nhầm công thức | Hổng khái niệm bản chất>]
 
 NGỮ CẢNH TRUY XUẤT:
 ${contextText}`;
-    }
+}
 
     function extractGeminiReply(data) {
       const cand = data?.candidates?.[0];
@@ -3729,7 +3671,7 @@ ${contextText}`;
         const retrieved = retrieveTopK(queryForRag, state.grade, 3);
         const repeatedWeakness = detectRepeatedFoundationalWeakness();
         const prereqTriggered = !!(repeatedWeakness && (state.mode === "explain" || state.mode === "diagnostic") && currentHintLevel < 3);
-        const systemPrompt = buildSystemPrompt(retrieved, { hintLevel: currentHintLevel, repeatedWeakness });
+        
 
         const topDoc = retrieved[0]?.doc;
         const ragSteps = [
@@ -3766,7 +3708,7 @@ ${contextText}`;
         }
       }
     }
-
+const systemPrompt = buildSystemPrompt(retrieved, { hintLevel: currentHintLevel, repeatedWeakness, allowedImageIds });
         const contents = [...conv.apiHistory.slice(-6), { role: "user", parts: userParts }];
         const data = await callGeminiWithAutoFallback(
           systemPrompt,
