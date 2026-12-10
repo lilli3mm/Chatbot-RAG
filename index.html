@@ -43,11 +43,6 @@
   flex-shrink: 0;
 }
 
-    .hb-tree-btn span:last-child {
-  flex-shrink: 0;
-  margin-left: 8px;
-}
-
 #formulaList, #personalHandbookList, .formula-card, .theory-text, .cond {
   min-width: 0;
   overflow-wrap: anywhere;
@@ -581,6 +576,24 @@ body.dark .brand-mark {
   justify-content: center;
   flex-shrink: 0;
 }
+
+.hb-split {
+  grid-template-columns: 255px minmax(0, 1fr);
+}
+.hb-tree-btn {
+  line-height: 1.4;
+  gap: 8px;
+}
+.hb-tree-btn span:first-child {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.hb-tree-btn span:not(:first-child):last-child {
+  flex-shrink: 0;
+  margin-left: 8px;
+}
+
   </style>
 </head>
 <body>
@@ -1050,22 +1063,6 @@ body.dark .brand-mark {
           </div>
         </div>
 
-        <button type="button" class="btn" onclick="loginWithGoogleAccount()" style="width:100%; min-height:42px; margin-top:12px; background:#fff; color:#1f2937; border:1px solid #cbd5e1; font-weight:600; justify-content:center; gap:10px;">
-          <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
-            <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
-            <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
-            <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
-            <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
-          </svg>
-          <span>Tiếp tục với tài khoản Google</span>
-        </button>
-
-        <div style="display:flex; align-items:center; gap:10px; margin:14px 0; color:var(--muted); font-size:12px;">
-          <div style="flex:1; height:1px; background:var(--border);"></div>
-          <span>hoặc bằng Email &amp; Mật khẩu</span>
-          <div style="flex:1; height:1px; background:var(--border);"></div>
-        </div>
-
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; background:var(--bg); padding:4px; border-radius:var(--r-sm); border:1px solid var(--border); margin-bottom:12px;">
           <button type="button" id="authTabLogin" class="tab-btn active" style="border:none;" onclick="switchAuthTab('login')">Đăng nhập</button>
           <button type="button" id="authTabRegister" class="tab-btn" style="border:none;" onclick="switchAuthTab('register')">Đăng ký tài khoản</button>
@@ -1178,205 +1175,326 @@ body.dark .brand-mark {
 
   <script>
     const KNOWLEDGE_BASE = [
-      {
-        id: "L6-C1-01", grade: "6", chapter: "Chương 1: Đo lường & Lực cơ bản", type: "Khái niệm & Công thức",
-        title: "Đo độ dài, khối lượng, thời gian và Khối lượng riêng",
-        theory: "Khi đo cần chọn dụng cụ có giới hạn đo và độ chia nhỏ nhất phù hợp, đặt mắt nhìn ngang mặt chia để tránh sai số thị sai. Khối lượng riêng cho biết khối lượng của một mét khối vật chất tạo nên vật.",
-        formula: "$$D = \\frac{m}{V} \\quad (\\text{kg/m}^3)$$",
-        insertText: "D = m / V",
-        conditions: "Đổi đồng nhất đơn vị (m tính bằng kg, V tính bằng m³; 1 L = 1 dm³ = 0,001 m³).",
-        common_errors: "Quên đổi lít hoặc cm³ sang m³ trước khi tính khối lượng riêng."
-      },
-      {
-        id: "L7-C1-01", grade: "7", chapter: "Chương 1: Tốc độ", type: "Lý thuyết & Công thức",
-        title: "Tốc độ chuyển động và Đồ thị quãng đường – thời gian",
-        theory: "Tốc độ đặc trưng cho mức độ nhanh hay chậm của chuyển động, bằng quãng đường đi được trong một đơn vị thời gian. Trên đồ thị quãng đường – thời gian (s–t), đường thẳng nghiêng biểu diễn chuyển động đều, đoạn nằm ngang biểu diễn vật đứng yên.",
-        formula: "$$v = \\frac{s}{t} \\quad ; \\quad 1\\text{ m/s} = 3{,}6\\text{ km/h}$$",
-        insertText: "v = s / t",
-        conditions: "Đổi đồng nhất đơn vị (s bằng m và t bằng s → v bằng m/s; hoặc km và h → km/h).",
-        common_errors: "Quên đổi phút sang giờ hoặc nhân/chia nhầm hệ số 3,6 giữa m/s và km/h."
-      },
-      {
-        id: "L7-C2-01", grade: "7", chapter: "Chương 2: Âm thanh", type: "Lý thuyết & Công thức",
-        title: "Tần số, Độ cao và Độ to của âm",
-        theory: "Nguồn âm đều dao động. Sóng âm truyền được trong chất rắn, lỏng, khí và không truyền được trong chân không. Tần số càng lớn thì âm càng cao; biên độ dao động càng lớn thì âm càng to.",
-        formula: "$$f = \\frac{n}{t} \\text{ (Hz)}$$",
-        insertText: "f = n / t",
-        conditions: "Thời gian t đổi về giây (s), n là số dao động toàn phần.",
-        common_errors: "Nhầm độ cao (do tần số quyết định) với độ to (do biên độ quyết định)."
-      },
-      {
-        id: "L7-C3-01", grade: "7", chapter: "Chương 3: Ánh sáng", type: "Định luật",
-        title: "Định luật phản xạ ánh sáng và Gương phẳng",
-        theory: "Tia phản xạ nằm trong mặt phẳng tới và góc phản xạ bằng góc tới. Ảnh tạo bởi gương phẳng là ảnh ảo, không hứng được trên màn chắn, có kích thước bằng vật và cách gương một khoảng bằng khoảng cách từ vật tới gương.",
-        formula: "$$i' = i$$",
-        insertText: "i' = i",
-        conditions: "Góc tới i là góc hợp bởi tia tới và pháp tuyến tại điểm tới.",
-        common_errors: "Lấy nhầm góc hợp bởi tia tới và mặt gương làm góc tới i."
-      },
-      {
-        id: "L8-C1-01", grade: "8", chapter: "Chương 1: Khối lượng riêng & Áp suất", type: "Lý thuyết & Công thức",
-        title: "Khối lượng riêng và Áp suất trên bề mặt",
-        theory: "Áp suất đặc trưng cho tác dụng làm biến dạng của áp lực vuông góc lên một đơn vị diện tích bị ép. Tăng áp suất bằng cách tăng áp lực hoặc giảm diện tích bị ép.",
-        formula: "$$D = \\frac{m}{V} \\quad ; \\quad p = \\frac{F}{S} \\text{ (Pa)}$$",
-        insertText: "D = m / V; p = F / S",
-        conditions: "Lực F vuông góc với mặt bị ép; diện tích S đổi về m² (1 m² = 10⁴ cm²).",
-        common_errors: "Quên đổi cm² sang m² hoặc nhầm khối lượng riêng D (kg/m³) với trọng lượng riêng d (N/m³)."
-      },
-      {
-        id: "L8-C1-02", grade: "8", chapter: "Chương 1: Khối lượng riêng & Áp suất", type: "Định luật",
-        title: "Lực đẩy Archimedes và Điều kiện nổi",
-        theory: "Vật nhúng trong chất lỏng chịu lực đẩy hướng thẳng đứng từ dưới lên có độ lớn bằng trọng lượng phần chất lỏng bị vật chiếm chỗ.",
-        formula: "$$F_A = d_{\\text{lỏng}} \\cdot V_{\\text{chìm}}$$",
-        insertText: "F_A = d * V",
-        conditions: "d là trọng lượng riêng của chất lỏng; V là thể tích phần vật chìm trong chất lỏng.",
-        common_errors: "Dùng trọng lượng riêng của vật thay vì của chất lỏng, hoặc thay toàn bộ thể tích khi vật chỉ chìm một phần."
-      },
-      {
-        id: "L8-C2-01", grade: "8", chapter: "Chương 2: Tác dụng làm quay của lực", type: "Khái niệm",
-        title: "Moment lực và Đòn bẩy",
-        theory: "Tác dụng làm quay của lực quanh một trục cố định được đặc trưng bằng moment lực, phụ thuộc vào độ lớn lực và cánh tay đòn.",
-        formula: "$$M = F \\cdot d \\text{ (N}\\cdot\\text{m)}$$",
-        insertText: "M = F * d",
-        conditions: "d là khoảng cách vuông góc từ trục quay đến giá của lực, đơn vị mét (m).",
-        common_errors: "Lấy độ dài thanh làm cánh tay đòn d khi lực không vuông góc với thanh."
-      },
-      {
-        id: "L9-C1-01", grade: "9", chapter: "Chương 1: Năng lượng cơ học", type: "Lý thuyết & Công thức",
-        title: "Động năng, Thế năng, Cơ năng và Công suất",
-        theory: "Cơ năng bằng tổng động năng và thế năng trọng trường. Công suất đo tốc độ thực hiện công trong một đơn vị thời gian.",
-        formula: "$$W_đ = \\frac{1}{2}mv^2 \\quad ; \\quad W_t = P \\cdot h \\quad ; \\quad A = F \\cdot s \\quad ; \\quad \\mathcal{P} = \\frac{A}{t}$$",
-        insertText: "W_d = (1/2)mv^2; W_t = P * h",
-        conditions: "m (kg), v (m/s), h (m), t (s) → năng lượng tính bằng J, công suất bằng W.",
-        common_errors: "Quên bình phương v hoặc quên hệ số 1/2 trong động năng."
-      },
-      {
-        id: "L9-C2-01", grade: "9", chapter: "Chương 2: Ánh sáng", type: "Định luật",
-        title: "Khúc xạ ánh sáng và Thấu kính mỏng",
-        theory: "Khúc xạ là hiện tượng tia sáng bị gãy khúc tại mặt phân cách giữa hai môi trường trong suốt khác nhau.",
-        formula: "$$n_1 \\sin i = n_2 \\sin r \\quad ; \\quad n = \\frac{c}{v}$$",
-        insertText: "n_1 * sin(i) = n_2 * sin(r)",
-        conditions: "Góc tới i và góc khúc xạ r đo so với pháp tuyến.",
-        common_errors: "Quên điều kiện n₁ > n₂ khi xét phản xạ toàn phần."
-      },
-      {
-        id: "L9-C3-01", grade: "9", chapter: "Chương 3: Điện học", type: "Lý thuyết & Công thức",
-        title: "Định luật Ohm, Đoạn mạch và Công suất điện",
-        theory: "Cường độ dòng điện chạy qua dây dẫn tỉ lệ thuận với hiệu điện thế hai đầu dây và tỉ lệ nghịch với điện trở.",
-        formula: "$$I = \\frac{U}{R} \\quad ; \\quad R = \\rho \\frac{l}{S} \\quad ; \\quad \\mathcal{P} = UI = I^2 R \\quad ; \\quad W = UIt$$",
-        insertText: "I = U / R; P = U * I",
-        conditions: "Tiết diện S đổi sang m²; trong mạch song song 1/R_td = 1/R_1 + 1/R_2.",
-        common_errors: "Cộng trực tiếp điện trở song song hoặc quên nghịch đảo 1/R_td."
-      },
-      {
-        id: "L10-C1-01", grade: "10", chapter: "Chủ đề 1: Mô tả chuyển động", type: "Lý thuyết & Công thức",
-        title: "Độ dịch chuyển, Vận tốc và Chuyển động biến đổi đều",
-        theory: "Độ dịch chuyển nối vị trí đầu và cuối. Chuyển động thẳng biến đổi đều có gia tốc không đổi; nhanh dần đều khi a·v > 0, chậm dần đều khi a·v < 0.",
-        formula: "$$v = v_0 + a t \\quad ; \\quad d = v_0 t + \\frac{1}{2} a t^2 \\quad ; \\quad v^2 - v_0^2 = 2 a d$$",
-        insertText: "d = v_0*t + (1/2)*a*t^2",
-        conditions: "Chọn trục tọa độ và chiều dương rõ ràng; gia tốc a không đổi.",
-        common_errors: "Nhầm dấu gia tốc a khi vật chậm dần đều hoặc nhầm độ dịch chuyển với quãng đường."
-      },
-      {
-        id: "L10-C1-02", grade: "10", chapter: "Chủ đề 1: Mô tả chuyển động", type: "Lý thuyết & Công thức",
-        title: "Rơi tự do và Chuyển động ném ngang",
-        theory: "Rơi tự do là sự rơi chỉ dưới tác dụng của trọng lực. Chuyển động ném ngang phân tích thành chuyển động thẳng đều theo phương ngang và rơi tự do theo phương thẳng đứng.",
-        formula: "$$v = g t \\quad ; \\quad h = \\frac{1}{2} g t^2 \\quad ; \\quad t = \\sqrt{\\frac{2h}{g}} \\quad ; \\quad L = v_0 \\sqrt{\\frac{2h}{g}}$$",
-        insertText: "L = v_0 * sqrt(2h/g)",
-        conditions: "Bỏ qua lực cản không khí; ném ngang có vận tốc ban đầu nằm ngang.",
-        common_errors: "Áp dụng công thức rơi tự do khi vật có vận tốc đầu thẳng đứng khác 0."
-      },
-      {
-        id: "L10-C2-01", grade: "10", chapter: "Chủ đề 2: Lực và chuyển động", type: "Định luật",
-        title: "Ba định luật Newton và Lực ma sát trượt",
-        theory: "Gia tốc của vật cùng hướng với hợp lực tác dụng lên vật, có độ lớn tỉ lệ thuận với hợp lực và tỉ lệ nghịch với khối lượng của vật.",
-        formula: "$$\\vec{a} = \\frac{\\vec{F}_{\\text{hl}}}{m} \\quad ; \\quad \\vec{F}_{AB} = -\\vec{F}_{BA} \\quad ; \\quad F_{ms} = \\mu N$$",
-        insertText: "F = m * a; F_ms = mu * N",
-        conditions: "Chiếu phương trình lên Ox, Oy; trên mặt nghiêng góc α thì N = mg cos α.",
-        common_errors: "Mặc định N = mg trên mặt phẳng nghiêng hoặc khi lực kéo xiên góc."
-      },
-      {
-        id: "L10-C3-01", grade: "10", chapter: "Chủ đề 3 & 4: Năng lượng & Động lượng", type: "Định luật",
-        title: "Công cơ học, Cơ năng và Bảo toàn động lượng",
-        theory: "Trong hệ kín (tổng ngoại lực bằng 0), tổng động lượng của hệ được bảo toàn.",
-        formula: "$$A = F d \\cos\\theta \\quad ; \\quad W = \\frac{1}{2}mv^2 + mgh \\quad ; \\quad \\vec{p}_1 + \\vec{p}_2 = \\vec{p}'_1 + \\vec{p}'_2$$",
-        insertText: "p_1 + p_2 = p'_1 + p'_2",
-        conditions: "Chiếu vectơ động lượng lên chiều dương trước khi cộng đại số.",
-        common_errors: "Bỏ dấu vectơ khi hai vật chuyển động ngược chiều."
-      },
-      {
-        id: "L11-C1-01", grade: "11", chapter: "Chủ đề 1: Dao động", type: "Lý thuyết & Công thức",
-        title: "Dao động điều hòa, Vận tốc, Gia tốc & Năng lượng",
-        theory: "Li độ dao động điều hòa biến thiên theo hàm cosin của thời gian; gia tốc luôn tỉ lệ và ngược pha với li độ.",
-        formula: "$$x = A\\cos(\\omega t + \\varphi) \\quad ; \\quad a = -\\omega^2 x \\quad ; \\quad A^2 = x^2 + \\frac{v^2}{\\omega^2}$$",
-        insertText: "x = A*cos(omega*t + phi); a = -omega^2*x",
-        conditions: "Góc pha tính bằng radian (rad); đồng nhất đơn vị x, A và v.",
-        common_errors: "Để máy tính ở chế độ Degree thay vì Radian hoặc quên dấu trừ ở a."
-      },
-      {
-        id: "L11-C2-01", grade: "11", chapter: "Chủ đề 2: Sóng", type: "Lý thuyết & Công thức",
-        title: "Bước sóng, Giao thoa sóng & Sóng dừng",
-        theory: "Bước sóng là quãng đường sóng truyền đi được trong một chu kì.",
-        formula: "$$\\lambda = v T = \\frac{v}{f}$$",
-        insertText: "lambda = v / f",
-        conditions: "Đồng nhất đơn vị v (m/s) và f (Hz) → λ (m).",
-        common_errors: "Đổi nhầm đơn vị tần số hoặc bước sóng."
-      },
-      {
-        id: "L11-C3-01", grade: "11", chapter: "Chủ đề 3: Trường tĩnh điện", type: "Lý thuyết & Công thức",
-        title: "Định luật Coulomb, Điện trường và Tụ điện",
-        theory: "Hai điện tích cùng dấu đẩy nhau, trái dấu hút nhau. Cường độ điện trường đặc trưng cho điện trường về mặt tác dụng lực.",
-        formula: "$$F = k\\frac{|q_1 q_2|}{\\varepsilon r^2} \\quad ; \\quad E = \\frac{F}{|q|} = \\frac{U}{d} \\quad ; \\quad Q = C U \\quad ; \\quad W = \\frac{1}{2} C U^2$$",
-        insertText: "F = k*|q_1*q_2|/(epsilon*r^2); Q = C*U",
-        conditions: "Đổi μC, nC, μF về đơn vị chuẩn C và F; r tính bằng m.",
-        common_errors: "Quên bình phương khoảng cách r hoặc đổi sai tiền tố đơn vị."
-      },
-      {
-        id: "L11-C4-01", grade: "11", chapter: "Chủ đề 4: Dòng điện & Mạch điện", type: "Định luật",
-        title: "Suất điện động và Định luật Ohm cho toàn mạch",
-        theory: "Cường độ dòng điện chạy trong mạch điện kín tỉ lệ thuận với suất điện động của nguồn điện và tỉ lệ nghịch với điện trở toàn mạch.",
-        formula: "$$I = \\frac{\\mathcal{E}}{R_N + r} \\quad ; \\quad U_N = \\mathcal{E} - I r$$",
-        insertText: "I = E / (R_N + r); U_N = E - I*r",
-        conditions: "Áp dụng cho mạch kín có nguồn suất điện động E và điện trở trong r.",
-        common_errors: "Quên cộng điện trở trong r vào tổng trở mạch."
-      },
-      {
-        id: "L12-C1-01", grade: "12", chapter: "Chủ đề 1: Vật lý nhiệt", type: "Lý thuyết & Công thức",
-        title: "Định luật I Nhiệt động lực học và Chuyển thể",
-        theory: "Độ biến thiên nội năng của vật bằng tổng công và nhiệt lượng mà vật nhận được.",
-        formula: "$$\\Delta U = A + Q \\quad ; \\quad Q = m c \\Delta T$$",
-        insertText: "Delta U = A + Q; Q = m*c*Delta T",
-        conditions: "Đổi m sang kg; chú ý quy ước dấu của công A và nhiệt lượng Q.",
-        common_errors: "Xác định sai dấu công A khi chất khí giãn nở hoặc bị nén."
-      },
-      {
-        id: "L12-C2-01", grade: "12", chapter: "Chủ đề 2: Khí lý tưởng", type: "Lý thuyết & Công thức",
-        title: "Phương trình trạng thái khí lý tưởng",
-        theory: "Với một lượng khí xác định, tích áp suất và thể tích chia cho nhiệt độ tuyệt đối là một hằng số.",
-        formula: "$$\\frac{p_1 V_1}{T_1} = \\frac{p_2 V_2}{T_2} \\quad ; \\quad T(\\text{K}) = t(^{\\circ}\\text{C}) + 273$$",
-        insertText: "p_1*V_1/T_1 = p_2*V_2/T_2; T(K) = t(°C) + 273",
-        conditions: "Nhiệt độ bắt buộc quy đổi sang Kelvin (K).",
-        common_errors: "Thay trực tiếp nhiệt độ °C vào công thức mà quên cộng 273."
-      },
-      {
-        id: "L12-C3-01", grade: "12", chapter: "Chủ đề 3: Từ trường", type: "Lý thuyết & Công thức",
-        title: "Lực từ, Từ thông và Cảm ứng điện từ",
-        theory: "Từ thông qua một khung dây tỉ lệ với số vòng dây, cảm ứng từ, diện tích khung và cosin góc hợp bởi vectơ pháp tuyến với vectơ cảm ứng từ.",
-        formula: "$$F = B I L \\sin\\theta \\quad ; \\quad \\Phi = N B S \\cos\\alpha \\quad ; \\quad e_c = -\\frac{\\Delta \\Phi}{\\Delta t}$$",
-        insertText: "F = B*I*L*sin(theta); Phi = N*B*S*cos(alpha)",
-        conditions: "α là góc giữa pháp tuyến mặt khung dây và vectơ cảm ứng từ B.",
-        common_errors: "Nhầm góc α với góc hợp bởi mặt phẳng khung và đường sức từ."
-      },
-      {
-        id: "L12-C4-01", grade: "12", chapter: "Chủ đề 4: Vật lý hạt nhân", type: "Lý thuyết & Công thức",
-        title: "Năng lượng liên kết và Định luật phóng xạ",
-        theory: "Số hạt nhân chưa phân rã giảm theo hàm mũ theo thời gian với chu kì bán rã T.",
-        formula: "$$E_{lk} = \\Delta m \\cdot c^2 \\quad ; \\quad N = N_0 \\cdot 2^{-t/T} \\quad ; \\quad \\Delta N = N_0(1 - 2^{-t/T})$$",
-        insertText: "E_lk = Delta m * c^2; N = N_0 * 2^(-t/T)",
-        conditions: "Phân biệt rõ số hạt còn lại N và số hạt đã phân rã ΔN.",
-        common_errors: "Tính nhầm số hạt còn lại N khi đề hỏi số hạt đã phân rã ΔN."
-      }
-    ];
+  // ================= LỚP 6 =================
+  {
+    id: "L6-C1-01", grade: "6", chapter: "Chương 1: Đo lường & Khối lượng riêng", type: "Khái niệm & Công thức",
+    title: "Đo độ dài, khối lượng, thời gian và Khối lượng riêng",
+    theory: "Khi đo cần chọn dụng cụ có giới hạn đo và độ chia nhỏ nhất phù hợp, đặt mắt nhìn ngang mặt chia để tránh sai số thị sai. Khối lượng riêng cho biết khối lượng của một mét khối vật chất tạo nên vật.",
+    formula: "$$D = \\frac{m}{V} \\quad (\\text{kg/m}^3)$$",
+    insertText: "D = m / V",
+    conditions: "Đổi đồng nhất đơn vị (m tính bằng kg, V tính bằng m³; 1 L = 1 dm³ = 0,001 m³).",
+    common_errors: "Quên đổi lít hoặc cm³ sang m³ trước khi tính khối lượng riêng."
+  },
+  {
+    id: "L6-C2-01", grade: "6", chapter: "Chương 2: Lực & Biến dạng", type: "Khái niệm & Công thức",
+    title: "Trọng lực, Lực đàn hồi của lò xo và Lực ma sát",
+    theory: "Trọng lực là lực hút của Trái Đất tác dụng lên vật, có phương thẳng đứng và chiều hướng về phía Trái Đất. Độ dãn của lò xo tỉ lệ thuận với lực kéo tác dụng; lực ma sát trượt cản trở chuyển động trượt giữa hai bề mặt tiếp xúc.",
+    formula: "$$P = 10m \\text{ (N)} \\quad ; \\quad \\Delta l = l - l_0$$",
+    insertText: "P = 10 * m; Delta l = l - l_0",
+    conditions: "Khối lượng m đổi về kilôgam (kg); chiều dài l và l₀ cùng đơn vị đo độ dài.",
+    common_errors: "Nhầm khối lượng m (kg) với trọng lượng P (N) hoặc lấy chiều dài l thay vì độ biến dạng Δl."
+  },
+  {
+    id: "L6-C3-01", grade: "6", chapter: "Chương 3: Năng lượng & Nhiệt độ", type: "Lý thuyết & Công thức",
+    title: "Các dạng năng lượng, Bảo toàn năng lượng và Thang đo nhiệt độ",
+    theory: "Năng lượng không tự sinh ra và không tự mất đi mà chỉ chuyển hóa từ dạng này sang dạng khác hoặc truyền từ vật này sang vật khác. Nhiệt kế hoạt động dựa trên sự giãn nở vì nhiệt của chất lỏng hoặc bức xạ nhiệt.",
+    formula: "$$t(^\\circ\\text{F}) = 1{,}8 \\cdot t(^\\circ\\text{C}) + 32$$",
+    insertText: "t(F) = 1.8 * t(C) + 32",
+    conditions: "Trong thang Celsius ở áp suất tiêu chuẩn, nước đá đang tan ở 0 °C và nước sôi ở 100 °C.",
+    common_errors: "Quên cộng hoặc trừ 32 khi quy đổi giữa độ Celsius (°C) và độ Fahrenheit (°F)."
+  },
+
+  // ================= LỚP 7 =================
+  {
+    id: "L7-C1-01", grade: "7", chapter: "Chương 1: Tốc độ", type: "Lý thuyết & Công thức",
+    title: "Tốc độ chuyển động và Đồ thị quãng đường – thời gian",
+    theory: "Tốc độ đặc trưng cho mức độ nhanh hay chậm của chuyển động, bằng quãng đường đi được trong một đơn vị thời gian. Trên đồ thị quãng đường – thời gian (s–t), đường thẳng nghiêng biểu diễn chuyển động đều, đoạn nằm ngang biểu diễn vật đứng yên.",
+    formula: "$$v = \\frac{s}{t} \\quad ; \\quad 1\\text{ m/s} = 3{,}6\\text{ km/h}$$",
+    insertText: "v = s / t",
+    conditions: "Đổi đồng nhất đơn vị (s bằng m và t bằng s → v bằng m/s; hoặc km và h → km/h).",
+    common_errors: "Quên đổi phút sang giờ hoặc nhân/chia nhầm hệ số 3,6 giữa m/s và km/h."
+  },
+  {
+    id: "L7-C2-01", grade: "7", chapter: "Chương 2: Âm thanh", type: "Lý thuyết & Công thức",
+    title: "Tần số, Độ cao và Độ to của âm",
+    theory: "Nguồn âm đều dao động. Sóng âm truyền được trong chất rắn, lỏng, khí và không truyền được trong chân không. Tần số càng lớn thì âm càng cao; biên độ dao động càng lớn thì âm càng to.",
+    formula: "$$f = \\frac{n}{t} \\text{ (Hz)}$$",
+    insertText: "f = n / t",
+    conditions: "Thời gian t đổi về giây (s), n là số dao động toàn phần.",
+    common_errors: "Nhầm độ cao (do tần số quyết định) với độ to (do biên độ quyết định)."
+  },
+  {
+    id: "L7-C3-01", grade: "7", chapter: "Chương 3: Ánh sáng", type: "Định luật",
+    title: "Định luật phản xạ ánh sáng và Gương phẳng",
+    theory: "Tia phản xạ nằm trong mặt phẳng tới và góc phản xạ bằng góc tới. Ảnh tạo bởi gương phẳng là ảnh ảo, không hứng được trên màn chắn, có kích thước bằng vật và cách gương một khoảng bằng khoảng cách từ vật tới gương.",
+    formula: "$$i' = i$$",
+    insertText: "i' = i",
+    conditions: "Góc tới i là góc hợp bởi tia tới và pháp tuyến tại điểm tới.",
+    common_errors: "Lấy nhầm góc hợp bởi tia tới và mặt gương làm góc tới i."
+  },
+  {
+    id: "L7-C4-01", grade: "7", chapter: "Chương 4: Từ trường", type: "Lý thuyết & Quy tắc",
+    title: "Nam châm, Từ trường và Từ trường Trái Đất",
+    theory: "Xung quanh nam châm và dòng điện tồn tại từ trường tác dụng lực từ lên kim nam châm đặt trong nó. Hai cực cùng tên đẩy nhau, hai cực khác tên hút nhau; cực Bắc địa từ nằm gần cực Nam địa lí.",
+    formula: "$$\\text{Cực cùng tên: Đẩy nhau} \\quad ; \\quad \\text{Cực khác tên: Hút nhau}$$",
+    insertText: "Tuong tac tu: cung ten day nhau, khac ten hut nhau",
+    conditions: "Chiều đường sức từ bên ngoài nam châm đi ra từ cực Bắc (N) và đi vào cực Nam (S).",
+    common_errors: "Nhầm chiều đường sức từ bên ngoài nam châm (đi từ Nam sang Bắc) hoặc nhầm cực địa lí với cực từ Trái Đất."
+  },
+
+  // ================= LỚP 8 =================
+  {
+    id: "L8-C1-01", grade: "8", chapter: "Chương 1: Khối lượng riêng & Áp suất", type: "Lý thuyết & Công thức",
+    title: "Khối lượng riêng và Áp suất trên bề mặt",
+    theory: "Áp suất đặc trưng cho tác dụng làm biến dạng của áp lực vuông góc lên một đơn vị diện tích bị ép. Tăng áp suất bằng cách tăng áp lực hoặc giảm diện tích bị ép.",
+    formula: "$$D = \\frac{m}{V} \\quad ; \\quad p = \\frac{F}{S} \\text{ (Pa)}$$",
+    insertText: "D = m / V; p = F / S",
+    conditions: "Lực F vuông góc với mặt bị ép; diện tích S đổi về m² (1 m² = 10⁴ cm²).",
+    common_errors: "Quên đổi cm² sang m² hoặc nhầm khối lượng riêng D (kg/m³) với trọng lượng riêng d (N/m³)."
+  },
+  {
+    id: "L8-C1-02", grade: "8", chapter: "Chương 1: Khối lượng riêng & Áp suất", type: "Định luật",
+    title: "Lực đẩy Archimedes và Điều kiện nổi",
+    theory: "Vật nhúng trong chất lỏng chịu lực đẩy hướng thẳng đứng từ dưới lên có độ lớn bằng trọng lượng phần chất lỏng bị vật chiếm chỗ. Vật nổi khi trọng lượng riêng của vật nhỏ hơn trọng lượng riêng của chất lỏng.",
+    formula: "$$F_A = d_{\\text{lỏng}} \\cdot V_{\\text{chìm}}$$",
+    insertText: "F_A = d * V",
+    conditions: "d là trọng lượng riêng của chất lỏng (N/m³); V là thể tích phần vật chìm trong chất lỏng (m³).",
+    common_errors: "Dùng trọng lượng riêng của vật thay vì của chất lỏng, hoặc thay toàn bộ thể tích khi vật chỉ chìm một phần."
+  },
+  {
+    id: "L8-C1-03", grade: "8", chapter: "Chương 1: Khối lượng riêng & Áp suất", type: "Lý thuyết & Công thức",
+    title: "Áp suất chất lỏng và Áp suất khí quyển",
+    theory: "Chất lỏng gây ra áp suất theo mọi phương lên đáy bình, thành bình và các vật ở trong lòng nó. Trong cùng một chất lỏng đứng yên, các điểm ở cùng độ sâu có áp suất bằng nhau.",
+    formula: "$$p = d \\cdot h = \\rho g h \\text{ (Pa)}$$",
+    insertText: "p = d * h",
+    conditions: "h là độ sâu tính từ mặt thoáng chất lỏng xuống điểm đang xét, đơn vị mét (m).",
+    common_errors: "Tính h từ đáy bình lên thay vì tính từ mặt thoáng chất lỏng xuống."
+  },
+  {
+    id: "L8-C2-01", grade: "8", chapter: "Chương 2: Tác dụng làm quay của lực", type: "Khái niệm",
+    title: "Moment lực và Đòn bẩy",
+    theory: "Tác dụng làm quay của lực quanh một trục cố định được đặc trưng bằng moment lực, phụ thuộc vào độ lớn lực và cánh tay đòn.",
+    formula: "$$M = F \\cdot d \\text{ (N}\\cdot\\text{m)}$$",
+    insertText: "M = F * d",
+    conditions: "d là khoảng cách vuông góc từ trục quay đến giá của lực, đơn vị mét (m).",
+    common_errors: "Lấy độ dài thanh làm cánh tay đòn d khi lực không vuông góc với thanh."
+  },
+  {
+    id: "L8-C3-01", grade: "8", chapter: "Chương 3: Điện học", type: "Lý thuyết & Công thức",
+    title: "Cường độ dòng điện, Hiệu điện thế và Mạch điện cơ bản",
+    theory: "Dòng điện là dòng chuyển dời có hướng của các hạt mang điện. Ampe kế mắc nối tiếp để đo cường độ dòng điện (A), vôn kế mắc song song để đo hiệu điện thế (V).",
+    formula: "$$\\text{Nối tiếp: } I = I_1 = I_2, \\; U = U_1 + U_2 \\quad ; \\quad \\text{Song song: } I = I_1 + I_2, \\; U = U_1 = U_2$$",
+    insertText: "I = I_1 + I_2; U = U_1 + U_2",
+    conditions: "Đổi đơn vị mA sang A (1 A = 1000 mA); chú ý chốt (+) của dụng cụ đo nối về cực dương nguồn điện.",
+    common_errors: "Mắc nhầm vôn kế nối tiếp hoặc mắc ampe kế song song trực tiếp vào hai cực nguồn điện."
+  },
+  {
+    id: "L8-C4-01", grade: "8", chapter: "Chương 4: Nhiệt", type: "Lý thuyết & Quy tắc",
+    title: "Năng lượng nhiệt, Nội năng và Các hình thức truyền nhiệt",
+    theory: "Nội năng của vật là tổng động năng và thế năng của các phân tử cấu tạo nên vật. Nhiệt truyền từ vật có nhiệt độ cao hơn sang vật có nhiệt độ thấp hơn qua dẫn nhiệt, đối lưu và bức xạ nhiệt.",
+    formula: "$$\\text{Dẫn nhiệt (rắn)} \\quad ; \\quad \\text{Đối lưu (lỏng, khí)} \\quad ; \\quad \\text{Bức xạ nhiệt (cả chân không)}$$",
+    insertText: "Truyen nhiet: dan nhiet, doi luu, buc xa nhiet",
+    conditions: "Nhiệt năng chỉ truyền tự phát từ nơi nhiệt độ cao sang nơi nhiệt độ thấp cho tới khi cân bằng nhiệt.",
+    common_errors: "Nhầm lẫn giữa nhiệt độ (mức độ nóng lạnh) và nhiệt lượng (phần năng lượng nhiệt truyền đi)."
+  },
+
+  // ================= LỚP 9 =================
+  {
+    id: "L9-C1-01", grade: "9", chapter: "Chương 1: Năng lượng cơ học", type: "Lý thuyết & Công thức",
+    title: "Động năng, Thế năng, Cơ năng và Công suất",
+    theory: "Cơ năng bằng tổng động năng và thế năng trọng trường. Công suất đo tốc độ thực hiện công trong một đơn vị thời gian.",
+    formula: "$$W_đ = \\frac{1}{2}mv^2 \\quad ; \\quad W_t = P \\cdot h \\quad ; \\quad A = F \\cdot s \\quad ; \\quad \\mathcal{P} = \\frac{A}{t}$$",
+    insertText: "W_d = (1/2)mv^2; W_t = P * h",
+    conditions: "m (kg), v (m/s), h (m), t (s) → năng lượng tính bằng J, công suất bằng W.",
+    common_errors: "Quên bình phương v hoặc quên hệ số 1/2 trong động năng."
+  },
+  {
+    id: "L9-C2-01", grade: "9", chapter: "Chương 2: Ánh sáng", type: "Định luật",
+    title: "Khúc xạ ánh sáng, Phản xạ toàn phần và Thấu kính mỏng",
+    theory: "Khúc xạ là hiện tượng tia sáng bị gãy khúc tại mặt phân cách giữa hai môi trường trong suốt khác nhau. Khi ánh sáng truyền từ môi trường chiết quang hơn sang kém chiết quang hơn với góc tới lớn hơn góc giới hạn thì xảy ra phản xạ toàn phần.",
+    formula: "$$n_1 \\sin i = n_2 \\sin r \\quad ; \\quad n = \\frac{c}{v} \\quad ; \\quad \\sin i_{gh} = \\frac{n_2}{n_1}$$",
+    insertText: "n_1 * sin(i) = n_2 * sin(r)",
+    conditions: "Góc tới i và góc khúc xạ r đo so với pháp tuyến; phản xạ toàn phần cần n₁ > n₂ và i ≥ i_gh.",
+    common_errors: "Quên điều kiện n₁ > n₂ khi xét phản xạ toàn phần hoặc xác định nhầm tính chất ảnh thật/ảo qua thấu kính."
+  },
+  {
+    id: "L9-C3-01", grade: "9", chapter: "Chương 3: Điện học", type: "Lý thuyết & Công thức",
+    title: "Định luật Ohm, Đoạn mạch và Công suất điện",
+    theory: "Cường độ dòng điện chạy qua dây dẫn tỉ lệ thuận với hiệu điện thế hai đầu dây và tỉ lệ nghịch với điện trở.",
+    formula: "$$I = \\frac{U}{R} \\quad ; \\quad R = \\rho \\frac{l}{S} \\quad ; \\quad \\mathcal{P} = UI = I^2 R \\quad ; \\quad W = UIt$$",
+    insertText: "I = U / R; P = U * I",
+    conditions: "Tiết diện S đổi sang m² (1 mm² = 10⁻⁶ m²); trong mạch song song 1/R_tđ = 1/R₁ + 1/R₂.",
+    common_errors: "Cộng trực tiếp điện trở song song hoặc quên nghịch đảo 1/R_tđ."
+  },
+  {
+    id: "L9-C4-01", grade: "9", chapter: "Chương 4: Điện từ học", type: "Lý thuyết & Quy tắc",
+    title: "Cảm ứng điện từ và Dòng điện xoay chiều",
+    theory: "Dòng điện cảm ứng xuất hiện trong cuộn dây dẫn kín khi số đường sức từ xuyên qua tiết diện của cuộn dây đó biến thiên. Dòng điện xoay chiều có chiều và cường độ luân phiên thay đổi theo thời gian.",
+    formula: "$$\\text{Điều kiện xuất hiện } I_c: \\text{ Số đường sức từ xuyên qua khung dây kín biến thiên}$$",
+    insertText: "Cam ung dien tu: bien thien so duong suc tu qua khung day kin",
+    conditions: "Cuộn dây dẫn phải kín và từ trường xuyên qua cuộn dây phải tăng hoặc giảm.",
+    common_errors: "Cho rằng chỉ cần đặt nam châm đứng yên cạnh cuộn dây kín là có dòng điện cảm ứng."
+  },
+
+  // ================= LỚP 10 =================
+  {
+    id: "L10-C1-01", grade: "10", chapter: "Chương 1: Mô tả chuyển động", type: "Lý thuyết & Công thức",
+    title: "Độ dịch chuyển, Vận tốc và Chuyển động biến đổi đều",
+    theory: "Độ dịch chuyển nối vị trí đầu và cuối. Chuyển động thẳng biến đổi đều có gia tốc không đổi; nhanh dần đều khi a·v > 0, chậm dần đều khi a·v < 0.",
+    formula: "$$v = v_0 + a t \\quad ; \\quad d = v_0 t + \\frac{1}{2} a t^2 \\quad ; \\quad v^2 - v_0^2 = 2 a d$$",
+    insertText: "d = v_0 * t + (1/2) * a * t^2",
+    conditions: "Chọn trục tọa độ và chiều dương rõ ràng; gia tốc a không đổi.",
+    common_errors: "Nhầm dấu gia tốc a khi vật chậm dần đều hoặc nhầm độ dịch chuyển với quãng đường."
+  },
+  {
+    id: "L10-C1-02", grade: "10", chapter: "Chương 1: Mô tả chuyển động", type: "Lý thuyết & Công thức",
+    title: "Rơi tự do và Chuyển động ném ngang",
+    theory: "Rơi tự do là sự rơi chỉ dưới tác dụng của trọng lực. Chuyển động ném ngang phân tích thành chuyển động thẳng đều theo phương ngang và rơi tự do theo phương thẳng đứng.",
+    formula: "$$v = g t \\quad ; \\quad h = \\frac{1}{2} g t^2 \\quad ; \\quad t = \\sqrt{\\frac{2h}{g}} \\quad ; \\quad L = v_0 \\sqrt{\\frac{2h}{g}}$$",
+    insertText: "L = v_0 * sqrt(2h / g)",
+    conditions: "Bỏ qua lực cản không khí; ném ngang có vận tốc ban đầu nằm ngang.",
+    common_errors: "Áp dụng công thức rơi tự do khi vật có vận tốc đầu thẳng đứng khác 0."
+  },
+  {
+    id: "L10-C2-01", grade: "10", chapter: "Chương 2: Lực và chuyển động", type: "Định luật",
+    title: "Ba định luật Newton và Lực ma sát trượt",
+    theory: "Gia tốc của vật cùng hướng với hợp lực tác dụng lên vật, có độ lớn tỉ lệ thuận với hợp lực và tỉ lệ nghịch với khối lượng của vật.",
+    formula: "$$\\vec{a} = \\frac{\\vec{F}_{\\text{hl}}}{m} \\quad ; \\quad \\vec{F}_{AB} = -\\vec{F}_{BA} \\quad ; \\quad F_{ms} = \\mu N$$",
+    insertText: "F = m * a; F_ms = mu * N",
+    conditions: "Chiếu phương trình lên Ox, Oy; trên mặt nghiêng góc α thì N = mg cos α.",
+    common_errors: "Mặc định N = mg trên mặt phẳng nghiêng hoặc khi lực kéo xiên góc."
+  },
+  {
+    id: "L10-C2-02", grade: "10", chapter: "Chương 2: Lực và chuyển động", type: "Quy tắc & Công thức",
+    title: "Tổng hợp lực, Phân tích lực và Quy tắc Moment lực",
+    theory: "Hợp lực của hai lực đồng quy tuân theo quy tắc hình bình hành. Vật rắn có trục quay cố định cân bằng khi tổng các moment lực làm vật quay theo chiều kim đồng hồ bằng tổng các moment lực làm vật quay ngược chiều kim đồng hồ.",
+    formula: "$$F^2 = F_1^2 + F_2^2 + 2F_1F_2\\cos\\alpha \\quad ; \\quad \\sum M_{\\text{thuận}} = \\sum M_{\\text{nghịch}}$$",
+    insertText: "F^2 = F_1^2 + F_2^2 + 2*F_1*F_2*cos(alpha)",
+    conditions: "α là góc hợp bởi hai vectơ lực đồng quy; d là cánh tay đòn vuông góc với giá của lực.",
+    common_errors: "Cộng đại số độ lớn hai lực không cùng phương hoặc quên tính moment của trọng lực thanh đồng chất."
+  },
+  {
+    id: "L10-C3-01", grade: "10", chapter: "Chương 3 & 4: Năng lượng & Động lượng", type: "Định luật",
+    title: "Công cơ học, Cơ năng và Bảo toàn động lượng",
+    theory: "Trong hệ kín (tổng ngoại lực bằng 0), tổng động lượng của hệ được bảo toàn.",
+    formula: "$$A = F d \\cos\\theta \\quad ; \\quad W = \\frac{1}{2}mv^2 + mgh \\quad ; \\quad \\vec{p}_1 + \\vec{p}_2 = \\vec{p}'_1 + \\vec{p}'_2$$",
+    insertText: "p_1 + p_2 = p'_1 + p'_2",
+    conditions: "Chiếu vectơ động lượng lên chiều dương trước khi cộng đại số.",
+    common_errors: "Bỏ dấu vectơ khi hai vật chuyển động ngược chiều."
+  },
+  {
+    id: "L10-C5-01", grade: "10", chapter: "Chương 5: Chuyển động tròn & Biến dạng", type: "Lý thuyết & Công thức",
+    title: "Chuyển động tròn đều, Lực hướng tâm và Định luật Hooke",
+    theory: "Trong chuyển động tròn đều, vectơ vận tốc có độ lớn không đổi nhưng phương luôn thay đổi; gia tốc hướng tâm luôn hướng vào tâm quỹ đạo. Trong giới hạn đàn hồi, độ lớn lực đàn hồi của lò xo tỉ lệ thuận với độ biến dạng.",
+    formula: "$$v = \\omega r \\quad ; \\quad a_{ht} = \\frac{v^2}{r} = \\omega^2 r \\quad ; \\quad F_{ht} = m a_{ht} \\quad ; \\quad F_{\\text{đh}} = k|\\Delta l|$$",
+    insertText: "v = omega * r; a_ht = v^2 / r; F_dh = k * |Delta l|",
+    conditions: "Tốc độ góc ω tính bằng rad/s, bán kính r và độ biến dạng Δl đổi về mét (m).",
+    common_errors: "Coi lực hướng tâm là một loại lực mới độc lập thay vì hợp lực của các lực tác dụng lên vật."
+  },
+
+  // ================= LỚP 11 =================
+  {
+    id: "L11-C1-01", grade: "11", chapter: "Chương 1: Dao động", type: "Lý thuyết & Công thức",
+    title: "Dao động điều hòa, Vận tốc và Gia tốc",
+    theory: "Li độ dao động điều hòa biến thiên theo hàm cosin của thời gian; vận tốc sớm pha π/2 so với li độ; gia tốc luôn tỉ lệ và ngược pha với li độ.",
+    formula: "$$x = A\\cos(\\omega t + \\varphi) \\quad ; \\quad a = -\\omega^2 x \\quad ; \\quad A^2 = x^2 + \\frac{v^2}{\\omega^2}$$",
+    insertText: "x = A * cos(omega * t + phi); a = -omega^2 * x",
+    conditions: "Góc pha tính bằng radian (rad); đồng nhất đơn vị x, A và v.",
+    common_errors: "Để máy tính ở chế độ Degree thay vì Radian hoặc quên dấu trừ ở a."
+  },
+  {
+    id: "L11-C1-02", grade: "11", chapter: "Chương 1: Dao động", type: "Lý thuyết & Công thức",
+    title: "Con lắc lò xo, Con lắc đơn và Năng lượng dao động",
+    theory: "Tần số góc dao động tự do chỉ phụ thuộc vào đặc tính của hệ dao động. Trong dao động điều hòa không ma sát, cơ năng tỉ lệ với bình phương biên độ và được bảo toàn.",
+    formula: "$$\\omega_{\\text{lò xo}} = \\sqrt{\\frac{k}{m}} \\quad ; \\quad \\omega_{\\text{đơn}} = \\sqrt{\\frac{g}{l}} \\quad ; \\quad W = \\frac{1}{2}kA^2 = \\frac{1}{2}m\\omega^2 A^2$$",
+    insertText: "omega = sqrt(k / m); W = (1/2) * k * A^2",
+    conditions: "Đổi m (kg), l (m), A (m) sang đơn vị chuẩn SI để tính năng lượng theo Jun (J).",
+    common_errors: "Quên đổi biên độ A từ cm sang m khi tính cơ năng W."
+  },
+  {
+    id: "L11-C2-01", grade: "11", chapter: "Chương 2: Sóng", type: "Lý thuyết & Công thức",
+    title: "Bước sóng, Giao thoa sóng cơ và Sóng dừng",
+    theory: "Bước sóng là quãng đường sóng truyền đi được trong một chu kì. Sóng dừng trên dây hai đầu cố định xuất hiện khi chiều dài dây bằng số nguyên lần nửa bước sóng.",
+    formula: "$$\\lambda = v T = \\frac{v}{f} \\quad ; \\quad l = k\\frac{\\lambda}{2} \\text{ (hai đầu cố định)}$$",
+    insertText: "lambda = v / f; l = k * lambda / 2",
+    conditions: "Đồng nhất đơn vị v (m/s) và f (Hz) → λ (m); k = 1, 2, 3... là số bó sóng.",
+    common_errors: "Nhầm khoảng cách giữa hai nút hoặc hai bụng liên tiếp là λ thay vì λ/2."
+  },
+  {
+    id: "L11-C2-02", grade: "11", chapter: "Chương 2: Sóng", type: "Lý thuyết & Công thức",
+    title: "Sóng điện từ và Giao thoa ánh sáng Young",
+    theory: "Mọi sóng điện từ đều truyền trong chân không với tốc độ c = 3·10⁸ m/s. Trong thí nghiệm giao thoa khe Young, các vân sáng và vân tối xen kẽ đều đặn trên màn quan sát.",
+    formula: "$$i = \\frac{\\lambda D}{a} \\quad ; \\quad x_s = k i \\quad ; \\quad x_t = \\left(k + \\frac{1}{2}\\right)i$$",
+    insertText: "i = lambda * D / a",
+    conditions: "Quy đổi đồng nhất: a (mm), D (m), λ (μm) → khoảng vân i tính bằng mm.",
+    common_errors: "Đổi sai bậc của μm (10⁻⁶ m) và mm (10⁻³ m) dẫn tới lệch 1000 lần kết quả."
+  },
+  {
+    id: "L11-C3-01", grade: "11", chapter: "Chương 3: Trường tĩnh điện", type: "Lý thuyết & Công thức",
+    title: "Định luật Coulomb, Điện trường và Tụ điện",
+    theory: "Hai điện tích cùng dấu đẩy nhau, trái dấu hút nhau. Cường độ điện trường đặc trưng cho điện trường về mặt tác dụng lực.",
+    formula: "$$F = k\\frac{|q_1 q_2|}{\\varepsilon r^2} \\quad ; \\quad E = \\frac{F}{|q|} = \\frac{U}{d} \\quad ; \\quad Q = C U \\quad ; \\quad W = \\frac{1}{2}C U^2$$",
+    insertText: "F = k * |q_1 * q_2| / (epsilon * r^2); Q = C * U",
+    conditions: "Đổi μC, nC, μF về đơn vị chuẩn C và F; r tính bằng m.",
+    common_errors: "Quên bình phương khoảng cách r hoặc đổi sai tiền tố đơn vị."
+  },
+  {
+    id: "L11-C4-01", grade: "11", chapter: "Chương 4: Dòng điện & Mạch điện", type: "Định luật",
+    title: "Suất điện động và Định luật Ohm cho toàn mạch",
+    theory: "Cường độ dòng điện chạy trong mạch điện kín tỉ lệ thuận với suất điện động của nguồn điện và tỉ lệ nghịch với điện trở toàn mạch.",
+    formula: "$$I = \\frac{\\mathcal{E}}{R_N + r} \\quad ; \\quad U_N = \\mathcal{E} - I r$$",
+    insertText: "I = E / (R_N + r); U_N = E - I * r",
+    conditions: "Áp dụng cho mạch kín có nguồn suất điện động E và điện trở trong r.",
+    common_errors: "Quên cộng điện trở trong r vào tổng trở mạch."
+  },
+
+  // ================= LỚP 12 =================
+  {
+    id: "L12-C1-01", grade: "12", chapter: "Chương 1: Vật lý nhiệt", type: "Lý thuyết & Công thức",
+    title: "Định luật I Nhiệt động lực học và Nhiệt chuyển thể",
+    theory: "Độ biến thiên nội năng của vật bằng tổng công và nhiệt lượng mà vật nhận được. Trong quá trình nóng chảy hoặc hóa hơi ở nhiệt độ không đổi, nhiệt lượng cung cấp dùng để phá vỡ liên kết phân tử.",
+    formula: "$$\\Delta U = A + Q \\quad ; \\quad Q = m c \\Delta T \\quad ; \\quad Q_{\\text{nc}} = \\lambda m \\quad ; \\quad Q_{\\text{hh}} = L m$$",
+    insertText: "Delta U = A + Q; Q = m * c * Delta T",
+    conditions: "Đổi m sang kg; Q > 0 khi nhận nhiệt, Q < 0 khi truyền nhiệt; A > 0 khi nhận công, A < 0 khi thực hiện công.",
+    common_errors: "Xác định sai dấu công A khi chất khí giãn nở (A < 0) hoặc bị nén (A > 0)."
+  },
+  {
+    id: "L12-C2-01", grade: "12", chapter: "Chương 2: Khí lý tưởng", type: "Lý thuyết & Công thức",
+    title: "Phương trình trạng thái khí lý tưởng và Động học phân tử",
+    theory: "Với một lượng khí xác định, tích áp suất và thể tích chia cho nhiệt độ tuyệt đối là một hằng số. Động năng tịnh tiến trung bình của phân tử khí tỉ lệ thuận với nhiệt độ tuyệt đối.",
+    formula: "$$\\frac{p_1 V_1}{T_1} = \\frac{p_2 V_2}{T_2} \\quad ; \\quad pV = nRT \\quad ; \\quad \\overline{W_đ} = \\frac{3}{2}kT \\quad ; \\quad T(\\text{K}) = t(^\\circ\\text{C}) + 273$$",
+    insertText: "p_1 * V_1 / T_1 = p_2 * V_2 / T_2; T(K) = t(C) + 273",
+    conditions: "Nhiệt độ bắt buộc quy đổi sang Kelvin (K); R = 8,31 J/(mol·K), k = 1,38·10⁻²³ J/K.",
+    common_errors: "Thay trực tiếp nhiệt độ °C vào công thức mà quên cộng 273."
+  },
+  {
+    id: "L12-C3-01", grade: "12", chapter: "Chương 3: Từ trường", type: "Lý thuyết & Công thức",
+    title: "Lực từ, Từ thông và Cảm ứng điện từ",
+    theory: "Từ thông qua một khung dây tỉ lệ với số vòng dây, cảm ứng từ, diện tích khung và cosin góc hợp bởi vectơ pháp tuyến với vectơ cảm ứng từ.",
+    formula: "$$F = B I L \\sin\\theta \\quad ; \\quad \\Phi = N B S \\cos\\alpha \\quad ; \\quad e_c = -\\frac{\\Delta \\Phi}{\\Delta t}$$",
+    insertText: "F = B * I * L * sin(theta); Phi = N * B * S * cos(alpha)",
+    conditions: "α là góc giữa pháp tuyến mặt khung dây và vectơ cảm ứng từ B.",
+    common_errors: "Nhầm góc α với góc hợp bởi mặt phẳng khung và đường sức từ."
+  },
+  {
+    id: "L12-C3-02", grade: "12", chapter: "Chương 3: Từ trường", type: "Lý thuyết & Công thức",
+    title: "Dòng điện xoay chiều, Máy biến áp và Sóng điện từ",
+    theory: "Các thiết bị đo điện xoay chiều đo giá trị hiệu dụng. Máy biến áp hoạt động dựa trên hiện tượng cảm ứng điện từ để biến đổi điện áp xoay chiều mà không làm thay đổi tần số.",
+    formula: "$$I = \\frac{I_0}{\\sqrt{2}} \\quad ; \\quad U = \\frac{U_0}{\\sqrt{2}} \\quad ; \\quad \\mathcal{P} = U I \\cos\\varphi \\quad ; \\quad \\frac{U_1}{U_2} = \\frac{N_1}{N_2}$$",
+    insertText: "I = I_0 / sqrt(2); U_1 / U_2 = N_1 / N_2",
+    conditions: "Công thức máy biến áp lý tưởng chỉ áp dụng cho dòng điện xoay chiều, không dùng cho dòng không đổi.",
+    common_errors: "Dùng giá trị cực đại U₀, I₀ thay vì giá trị hiệu dụng U, I khi tính công suất tiêu thụ."
+  },
+  {
+    id: "L12-C4-01", grade: "12", chapter: "Chương 4: Vật lý hạt nhân", type: "Lý thuyết & Công thức",
+    title: "Năng lượng liên kết và Định luật phóng xạ",
+    theory: "Số hạt nhân chưa phân rã giảm theo hàm mũ theo thời gian với chu kì bán rã T.",
+    formula: "$$E_{lk} = \\Delta m \\cdot c^2 \\quad ; \\quad N = N_0 \\cdot 2^{-t/T} \\quad ; \\quad \\Delta N = N_0(1 - 2^{-t/T})$$",
+    insertText: "E_lk = Delta m * c^2; N = N_0 * 2^(-t/T)",
+    conditions: "Phân biệt rõ số hạt còn lại N và số hạt đã phân rã ΔN; 1 u·c² = 931,5 MeV.",
+    common_errors: "Tính nhầm số hạt còn lại N khi đề hỏi số hạt đã phân rã ΔN."
+  }
+];
 
     const SGK_IMAGE_DATASET = {};
     const sgkImgBase64Cache = {};
@@ -1406,6 +1524,31 @@ body.dark .brand-mark {
         return null;
       }
     }
+
+function cleanBookNames(text) {
+  return String(text || "")
+    .replace(/\(\s*(?:chương trình\s+(?:chuẩn\s+)?)?(?:Cánh Diều|Kết nối tri thức(?:\s+với cuộc sống)?|Chân trời sáng tạo)(?:\s*[,;/]\s*(?:Cánh Diều|Kết nối tri thức(?:\s+với cuộc sống)?|Chân trời sáng tạo))*\s*\)/gi, "(chương trình phổ thông)")
+    .replace(/\b(?:bộ sách\s+)?(?:Cánh Diều|Kết nối tri thức(?:\s+với cuộc sống)?|Chân trời sáng tạo)\b/gi, "")
+    .replace(/\(\s*[,;·\-]+\s*/g, "(")
+    .replace(/\s*[,;·\-]+\s*\)/g, ")")
+    .replace(/ {2,}/g, " ");
+}
+
+function cleanFigCaption(caption, docId) {
+  const gradeMatch = String(docId || "").match(/^L(\d+)/i);
+  const gradeText = gradeMatch ? `Lớp ${gradeMatch[1]}` : "phổ thông";
+  const cleaned = String(caption || "")
+    .replace(/Hình gốc SGK\s*[·\-:]\s*/gi, "")
+    .replace(/SGK\s*(?:Vật\s*Lý|Khoa\s*học\s*tự\s*nhiên)\s*(?:lớp\s*)?\d*\s*/gi, "")
+    .replace(/\b(?:Cánh Diều|CD|Kết nối tri thức(?:\s+với cuộc sống)?|Chân trời sáng tạo)\b/gi, "")
+    .replace(/\(Trang\s*\d+\)/gi, "")
+    .replace(/\s{2,}/g, " ")
+    .replace(/^[\s·\-:,]+|[\s·\-:,]+$/g, "")
+    .trim();
+  return cleaned
+    ? `Hình minh họa (${gradeText}) · ${cleaned}`
+    : `Hình minh họa · Chương trình Vật lý ${gradeText}`;
+}
 
 function cleanBookNames(text) {
   return String(text || "")
@@ -2615,51 +2758,55 @@ function renderPersonalHandbook() {
       sendMessage();
     }
 
-    function renderFormulaModal(selectedGrade = activeHandbookGrade) {
-      activeHandbookGrade = selectedGrade;
-      activeHandbookChapter = "all";
-      const grades = ["6", "7", "8", "9", "10", "11", "12"];
-      const gradeTabsEl = document.getElementById("gradeTabs");
-      if (gradeTabsEl) {
-        gradeTabsEl.innerHTML = grades.map(g =>
-          `<button type="button" class="pal-tab ${g === activeHandbookGrade ? "active" : ""}" onclick="renderFormulaModal('${g}')">Lớp ${g}</button>`
-        ).join("");
-      }
-      const gradeItems = KNOWLEDGE_BASE.filter(k => k.grade === activeHandbookGrade);
-      const chapters = [...new Set(gradeItems.map(k => k.chapter))];
-      const treeEl = document.getElementById("chapterTree");
-      const cleanChapName = c => String(c || "").replace(/^Chủ đề\s*/i, "Chương ");
-treeEl.innerHTML =
-  `<div class="side-label" style="margin-bottom:4px;">Danh sách chương Lớp ${activeHandbookGrade}</div>` +
-  `<button type="button" class="hb-tree-btn active" data-chap="all" onclick="selectHandbookChapter('all', this)"><span>Tất cả chương</span><span class="mono" style="font-size:11px;">${chapters.length}</span></button>` +
-  chapters.map(c =>
-    `<button type="button" class="hb-tree-btn" data-chap="${escapeHtml(c)}" onclick="selectHandbookChapter(this.dataset.chap, this)"><span>${escapeHtml(cleanChapName(c))}</span></button>`
-  ).join("");
-      renderFormulaCards();
-    }
+    function formatChapterTitle(chap) {
+  return cleanBookNames(String(chap || "")).replace(/^Chủ đề\s*/i, "Chương ");
+}
 
-    function selectHandbookChapter(chap, btn) {
-      activeHandbookChapter = chap;
-      document.querySelectorAll("#chapterTree .hb-tree-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderFormulaCards();
-    }
+function renderFormulaModal(selectedGrade = activeHandbookGrade) {
+  activeHandbookGrade = selectedGrade;
+  activeHandbookChapter = "all";
+  const grades = ["6", "7", "8", "9", "10", "11", "12"];
+  const gradeTabsEl = document.getElementById("gradeTabs");
+  if (gradeTabsEl) {
+    gradeTabsEl.innerHTML = grades.map(g =>
+      `<button type="button" class="pal-tab ${g === activeHandbookGrade ? "active" : ""}" onclick="renderFormulaModal('${g}')">Lớp ${g}</button>`
+    ).join("");
+  }
+  const gradeItems = KNOWLEDGE_BASE.filter(k => k.grade === activeHandbookGrade);
+  const chapters = [...new Set(gradeItems.map(k => k.chapter))];
+  const treeEl = document.getElementById("chapterTree");
+  treeEl.innerHTML =
+    `<div class="side-label" style="margin-bottom:4px;">Danh sách chương Lớp ${activeHandbookGrade}</div>` +
+    `<button type="button" class="hb-tree-btn active" data-chap="all" onclick="selectHandbookChapter('all', this)"><span>Tất cả chương</span><span class="mono" style="font-size:11px;">${chapters.length}</span></button>` +
+    chapters.map(c =>
+      `<button type="button" class="hb-tree-btn" data-chap="${escapeHtml(c)}" onclick="selectHandbookChapter(this.dataset.chap, this)"><span>${escapeHtml(formatChapterTitle(c))}</span></button>`
+    ).join("");
+  renderFormulaCards();
+}
 
-    function renderFormulaCards() {
-      const prof = getActiveProfile();
-      const kw = (document.getElementById("handbookSearch")?.value || "").trim().toLowerCase();
-      let items = kw ? KNOWLEDGE_BASE.slice() : KNOWLEDGE_BASE.filter(k => k.grade === activeHandbookGrade);
-      if (!kw && activeHandbookChapter !== "all") items = items.filter(k => k.chapter === activeHandbookChapter);
-      if (kw) items = items.filter(k => `${k.title} ${k.chapter} lớp ${k.grade} ${k.theory} ${k.conditions}`.toLowerCase().includes(kw));
-      const listEl = document.getElementById("formulaList");
-      if (!listEl) return;
-      if (!items.length) {
-        listEl.innerHTML = `<div class="formula-card"><p style="font-size:13px; color:var(--muted);">Không tìm thấy mục kiến thức phù hợp với từ khóa "${escapeHtml(kw)}".</p></div>`;
-        return;
-      }
-      const grouped = {};
-      items.forEach(item => {
-        const key = kw ? `Lớp ${item.grade} · ${item.chapter}` : item.chapter;
+function selectHandbookChapter(chap, btn) {
+  activeHandbookChapter = chap;
+  document.querySelectorAll("#chapterTree .hb-tree-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderFormulaCards();
+}
+
+function renderFormulaCards() {
+  const prof = getActiveProfile();
+  const kw = (document.getElementById("handbookSearch")?.value || "").trim().toLowerCase();
+  let items = kw ? KNOWLEDGE_BASE.slice() : KNOWLEDGE_BASE.filter(k => k.grade === activeHandbookGrade);
+  if (!kw && activeHandbookChapter !== "all") items = items.filter(k => k.chapter === activeHandbookChapter);
+  if (kw) items = items.filter(k => `${k.title} ${k.chapter} lớp ${k.grade} ${k.theory} ${k.conditions}`.toLowerCase().includes(kw));
+  const listEl = document.getElementById("formulaList");
+  if (!listEl) return;
+  if (!items.length) {
+    listEl.innerHTML = `<div class="formula-card"><p style="font-size:13px; color:var(--muted);">Không tìm thấy mục kiến thức phù hợp với từ khóa "${escapeHtml(kw)}".</p></div>`;
+    return;
+  }
+  const grouped = {};
+  items.forEach(item => {
+    const chapLabel = formatChapterTitle(item.chapter);
+    const key = kw ? `Lớp ${item.grade} · ${chapLabel}` : chapLabel;
         if (!grouped[key]) grouped[key] = [];
         grouped[key].push(item);
       });
@@ -4304,6 +4451,7 @@ async function loadExternalMmkgDataset() {
       applyRolePermissions();
       switchAuthTab("login");
       openOnboardingModal(1);
+      switchAuthTab("register");
       showToast("Đã đăng xuất tài khoản.");
     }
 
