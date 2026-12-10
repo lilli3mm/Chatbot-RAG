@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Sổ tay Vật lý AI — Gia sư SGK Cánh Diều (Lớp 7–12)</title>
+  <title>PhiTutor — Gia sư Vật lý AI SGK Cánh Diều (Lớp 6–12)</title>
 
   <!-- Fonts: Be Vietnam Pro + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -535,7 +535,7 @@ body.dark .ob-tag { color: #141311; }
     <div class="brand-bar">
       <div class="brand-mark" aria-hidden="true">Φ</div>
       <div class="brand-copy">
-        <strong>SỔ TAY VẬT LÝ AI</strong>
+        <strong>PhiTutor</strong>
         <span>Gia sư Vật lý 7–12 · SGK Cánh Diều</span>
       </div>
     </div>
@@ -607,20 +607,23 @@ body.dark .ob-tag { color: #141311; }
 
     <!-- HỒ SƠ & TRẠNG THÁI API -->
     <div class="sidebar-foot">
-      <button type="button" class="profile-trigger" onclick="openModal('settingsModal')" aria-label="Mở cài đặt hồ sơ và API Key" title="Hồ sơ học sinh &amp; API Key">
-        <div class="profile-avatar" id="profileAvatarLetter" aria-hidden="true">H</div>
-        <div class="profile-info">
-          <strong id="sidebarProfileText">Học sinh mặc định • Mức Khá</strong>
-          <div class="profile-status">
-            <span id="settingsStatusDot" class="status-dot" aria-hidden="true"></span>
-            <span id="apiStatusText">Cần nhập API Key</span>
-          </div>
-        </div>
-      </button>
-      <button type="button" class="icon-btn icon-btn-ghost" onclick="openModal('settingsModal')" aria-label="Cài đặt hệ thống" title="Cài đặt">
-        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-      </button>
+  <button type="button" class="profile-trigger" onclick="openModal('settingsModal')" aria-label="Mở cài đặt hồ sơ và API Key" title="Hồ sơ học sinh &amp; API Key">
+    <div class="profile-avatar" id="profileAvatarLetter" aria-hidden="true">H</div>
+    <div class="profile-info">
+      <strong id="sidebarProfileText">Học sinh mặc định • Mức Khá</strong>
+      <div class="profile-status">
+        <span id="settingsStatusDot" class="status-dot" aria-hidden="true"></span>
+        <span id="apiStatusText">Cần nhập API Key</span>
+      </div>
     </div>
+  </button>
+  <button type="button" class="icon-btn icon-btn-ghost" onclick="openModal('settingsModal')" aria-label="Cài đặt hệ thống" title="Cài đặt">
+    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+  </button>
+  <button type="button" class="icon-btn icon-btn-ghost" onclick="logoutAccount()" style="color:var(--err-text);" aria-label="Đăng xuất tài khoản" title="Đăng xuất tài khoản">
+    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+  </button>
+</div>
   </aside>
 
   <!-- =====================================================================
@@ -1011,7 +1014,7 @@ body.dark .ob-tag { color: #141311; }
   <div id="guideModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="guideTitle" onclick="if(event.target===this) dismissGuideModal()">
     <div class="modal" style="max-width:670px;">
       <div class="modal-header">
-        <strong id="guideTitle">Hướng dẫn học Vật lý thông minh cùng Sổ tay Vật lý AI</strong>
+        <strong id="guideTitle">Hướng dẫn học Vật lý thông minh cùng PhiTutor</strong>
         <button type="button" class="icon-btn icon-btn-ghost" onclick="dismissGuideModal()" aria-label="Đóng hướng dẫn">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
@@ -1122,39 +1125,129 @@ body.dark .ob-tag { color: #141311; }
   <!-- TOAST THÔNG BÁO (HỖ TRỢ HOÀN TÁC UNDO) -->
   <div id="toastStack" class="toast-stack" aria-live="polite"></div>
 
-<!-- MODAL CHÀO MỪNG 3 BƯỚC: ĐĂNG NHẬP -> CHỌN LỚP -> HƯỚNG DẪN & PROMPT MẪU -->
-<div id="onboardingModal" class="ob-backdrop" role="dialog" aria-modal="true" aria-label="Thiết lập học tập ban đầu">
-  <div class="ob-card">
+<!-- MODAL XÁC THỰC & THIẾT LẬP 3 BƯỚC: ĐĂNG NHẬP/ĐĂNG KÝ/QUÊN MK -> CHỌN LỚP -> PROMPT MẪU -->
+<div id="onboardingModal" class="ob-backdrop" role="dialog" aria-modal="true" aria-label="Đăng nhập và thiết lập học tập">
+  <div class="ob-card" style="max-width: 480px;">
     <div class="ob-stepper">
       <div id="obDot1" class="ob-dot active"></div>
       <div id="obDot2" class="ob-dot"></div>
       <div id="obDot3" class="ob-dot"></div>
     </div>
 
-    <!-- BƯỚC 1: ĐĂNG KÝ / LIÊN KẾT TÀI KHOẢN -->
+    <!-- BƯỚC 1: ĐĂNG NHẬP GOOGLE, ĐĂNG KÝ, ĐĂNG NHẬP & QUÊN MẬT KHẨU -->
     <div id="obStep1" class="ob-step active">
-      <div class="ob-title">Chào mừng đến với Sổ tay Vật lý AI Cánh Diều</div>
-      <div class="ob-sub">Nhập tên của em hoặc liên kết tài khoản Google để hệ thống lưu lại lớp học, sổ tay công thức và gợi ý bài tập phù hợp.</div>
-      
-      <div class="form-group" style="margin-bottom:10px;">
-        <label for="obNameInput">Họ tên hoặc biệt danh của em</label>
-        <input type="text" id="obNameInput" placeholder="Ví dụ: Minh Anh" />
+      <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+        <div class="brand-mark" style="width:36px; height:36px;">Φ</div>
+        <div>
+          <div class="ob-title" style="margin-bottom:0;">PhiTutor — Vật lý Cánh Diều</div>
+          <div style="font-size:12px; color:var(--muted);">Nền tảng học tập &amp; giải bài tập Vật lý 6–12</div>
+        </div>
       </div>
-      <div class="form-group" style="margin-bottom:10px;">
-        <label for="obEmailInput">Email Google (không bắt buộc – dùng để liên kết tài khoản)</label>
-        <input type="email" id="obEmailInput" placeholder="Ví dụ: hocsinh@gmail.com" />
-      </div>
-      <div class="form-group" style="margin-bottom:14px;">
-        <label for="obLevelInput">Mức độ giải thích mong muốn</label>
-        <select id="obLevelInput">
-          <option value="Mức Cơ bản">Mức Cơ bản (Giải thích chậm, từng bước dễ hiểu)</option>
-          <option value="Mức Khá" selected>Mức Khá (Chuẩn SGK Cánh Diều &amp; vận dụng)</option>
-          <option value="Mức Giỏi">Mức Giỏi (Đào sâu bản chất &amp; bài tập nâng cao)</option>
-        </select>
-      </div>
-      <button type="button" class="btn btn-primary" style="width:100%; min-height:42px;" onclick="submitOnboardingStep1()">
-        Tiếp tục chọn lớp →
+
+      <!-- NÚT LIÊN KẾT / ĐĂNG NHẬP TÀI KHOẢN GOOGLE -->
+      <button type="button" class="btn" onclick="loginWithGoogleAccount()" style="width:100%; min-height:42px; margin-top:12px; background:#fff; color:#1f2937; border:1px solid #cbd5e1; font-weight:600; justify-content:center; gap:10px;">
+        <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+          <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+          <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+          <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+          <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+        </svg>
+        <span>Tiếp tục với tài khoản Google</span>
       </button>
+
+      <div style="display:flex; align-items:center; gap:10px; margin:14px 0; color:var(--muted); font-size:12px;">
+        <div style="flex:1; height:1px; background:var(--border);"></div>
+        <span>hoặc bằng Email &amp; Mật khẩu</span>
+        <div style="flex:1; height:1px; background:var(--border);"></div>
+      </div>
+
+      <!-- 2 TAB CHUYỂN ĐỔI: ĐĂNG NHẬP / ĐĂNG KÝ -->
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; background:var(--bg); padding:4px; border-radius:var(--r-sm); border:1px solid var(--border); margin-bottom:12px;">
+        <button type="button" id="authTabLogin" class="tab-btn active" style="border:none;" onclick="switchAuthTab('login')">Đăng nhập</button>
+        <button type="button" id="authTabRegister" class="tab-btn" style="border:none;" onclick="switchAuthTab('register')">Đăng ký tài khoản</button>
+      </div>
+
+      <div id="authErrorMsg" style="display:none; background:var(--err-bg); color:var(--err-text); border:1px solid var(--err-border); padding:8px 11px; border-radius:var(--r-xs); font-size:12.5px; margin-bottom:10px;"></div>
+
+      <!-- FORM 1: ĐĂNG NHẬP -->
+      <form id="authLoginForm" onsubmit="handlePasswordLogin(event)" style="display:flex; flex-direction:column; gap:10px;">
+        <div class="form-group">
+          <label for="loginEmail">Email đăng nhập</label>
+          <input type="email" id="loginEmail" required placeholder="nhapemail@gmail.com" />
+        </div>
+        <div class="form-group">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <label for="loginPassword">Mật khẩu</label>
+            <button type="button" onclick="switchAuthTab('forgot')" style="background:none; border:none; color:var(--primary); font-size:12px; font-weight:600; cursor:pointer; padding:0;">
+              Quên mật khẩu?
+            </button>
+          </div>
+          <input type="password" id="loginPassword" required placeholder="Nhập mật khẩu của bạn" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; min-height:40px; margin-top:4px;">
+          Đăng nhập →
+        </button>
+      </form>
+
+      <!-- FORM 2: ĐĂNG KÝ TÀI KHOẢN MỚI -->
+      <form id="authRegisterForm" onsubmit="handleRegisterAccount(event)" style="display:none; flex-direction:column; gap:10px;">
+        <div class="form-group">
+          <label for="regName">Họ và tên</label>
+          <input type="text" id="regName" required placeholder="Ví dụ: Nguyễn Minh Anh" />
+        </div>
+        <div class="form-group">
+          <label for="regEmail">Email đăng ký</label>
+          <input type="email" id="regEmail" required placeholder="nhapemail@gmail.com" />
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <div class="form-group">
+            <label for="regPassword">Mật khẩu</label>
+            <input type="password" id="regPassword" required minlength="6" placeholder="Ít nhất 6 ký tự" />
+          </div>
+          <div class="form-group">
+            <label for="regPasswordConfirm">Nhập lại mật khẩu</label>
+            <input type="password" id="regPasswordConfirm" required minlength="6" placeholder="Xác nhận mật khẩu" />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; min-height:40px; margin-top:4px;">
+          Đăng ký tài khoản &amp; Tiếp tục →
+        </button>
+      </form>
+
+      <!-- FORM 3: QUÊN MẬT KHẨU (CẤP MÃ 6 SỐ & ĐẶT LẠI MẬT KHẨU MỚI) -->
+      <form id="authForgotForm" onsubmit="handleResetPassword(event)" style="display:none; flex-direction:column; gap:10px;">
+        <div style="font-size:13px; color:var(--text-2); line-height:1.5;">
+          Nhập email đã đăng ký để nhận mã xác nhận 6 số và tạo mật khẩu mới.
+        </div>
+        <div class="form-group">
+          <label for="forgotEmail">Email đã đăng ký</label>
+          <div style="display:flex; gap:6px;">
+            <input type="email" id="forgotEmail" required placeholder="nhapemail@gmail.com" style="flex:1;" />
+            <button type="button" class="btn" onclick="sendPasswordResetCode()">Lấy mã</button>
+          </div>
+        </div>
+
+        <div id="forgotStep2Area" style="display:none; flex-direction:column; gap:10px;">
+          <div id="forgotOtpNotice" style="background:var(--ok-bg); color:var(--ok-text); border:1px solid var(--ok-border); padding:9px 11px; border-radius:var(--r-xs); font-size:12.5px; line-height:1.45;"></div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <div class="form-group">
+              <label for="forgotOtpInput">Mã xác nhận (6 số)</label>
+              <input type="text" id="forgotOtpInput" maxlength="6" placeholder="VD: 482910" />
+            </div>
+            <div class="form-group">
+              <label for="forgotNewPass">Mật khẩu mới</label>
+              <input type="password" id="forgotNewPass" minlength="6" placeholder="Ít nhất 6 ký tự" />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%; min-height:40px;">
+            Đặt lại mật khẩu &amp; Đăng nhập →
+          </button>
+        </div>
+
+        <button type="button" class="btn" onclick="switchAuthTab('login')" style="width:100%; margin-top:2px;">
+          ← Quay lại đăng nhập
+        </button>
+      </form>
     </div>
 
     <!-- BƯỚC 2: CHỌN LỚP (THCS 6-9 & THPT 10-12) -->
@@ -4937,10 +5030,12 @@ body.dark .ob-tag { color: #141311; }
   }
 
   /* =========================================================================
-   11. PHÂN QUYỀN CHỦ CHATBOT (ADMIN) & LUỒNG ONBOARDING + PROMPT MẪU
+   11. XÁC THỰC TÀI KHOẢN (GOOGLE + EMAIL/MK + QUÊN MK), PHÂN QUYỀN & PROMPT MẪU
    ========================================================================= */
 const ADMIN_EMAILS = ["thanhliem2007a@gmail.com"]; // Thêm email thành viên nhóm tại đây
 const ADMIN_PIN = "2026";
+// Dán Google OAuth Client ID tại đây để bật nút "Tiếp tục với tài khoản Google" cho mọi người dùng
+const GOOGLE_AUTH_CLIENT_ID = "";
 
 const PROMPT_TEMPLATES_BY_LEVEL = {
   thcs: [
@@ -4958,11 +5053,18 @@ const PROMPT_TEMPLATES_BY_LEVEL = {
   ]
 };
 
+let pendingResetData = null;
+
+function getCurrentUserSession() {
+  return safeReadStorage("phys_current_user", null);
+}
+
 function applyRolePermissions() {
   const params = new URLSearchParams(window.location.search);
-  const savedEmail = (localStorage.getItem("phys_user_email") || "").toLowerCase();
+  const session = getCurrentUserSession();
+  const savedEmail = (session?.email || "").toLowerCase();
   const isAdminFlag = localStorage.getItem("phys_is_admin") === "1";
-  const isAdmin = params.get("admin") === "1" || ADMIN_EMAILS.includes(savedEmail) || isAdminFlag;
+  const isAdmin = params.get("admin") === "1" || (savedEmail && ADMIN_EMAILS.includes(savedEmail)) || isAdminFlag;
   document.body.classList.toggle("is-admin", isAdmin);
 }
 
@@ -4984,7 +5086,7 @@ function toggleAdminMode(enable) {
   }
 }
 
-// Bấm 5 lần liên tiếp vào biểu tượng góc trên bên trái để mở khóa Admin
+// Bấm 5 lần liên tiếp vào biểu tượng Φ góc trên bên trái để mở khóa Admin
 (() => {
   let tapCount = 0, tapTimer = null;
   document.querySelector(".brand-mark")?.addEventListener("click", () => {
@@ -4998,19 +5100,270 @@ function toggleAdminMode(enable) {
   });
 })();
 
+function switchAuthTab(tab) {
+  const isLogin = tab === "login";
+  const isReg = tab === "register";
+  const isForgot = tab === "forgot";
+
+  document.getElementById("authTabLogin")?.classList.toggle("active", isLogin);
+  document.getElementById("authTabRegister")?.classList.toggle("active", isReg);
+
+  const loginForm = document.getElementById("authLoginForm");
+  const regForm = document.getElementById("authRegisterForm");
+  const forgotForm = document.getElementById("authForgotForm");
+
+  if (loginForm) loginForm.style.display = isLogin ? "flex" : "none";
+  if (regForm) regForm.style.display = isReg ? "flex" : "none";
+  if (forgotForm) forgotForm.style.display = isForgot ? "flex" : "none";
+
+  if (isForgot) {
+    pendingResetData = null;
+    const step2 = document.getElementById("forgotStep2Area");
+    if (step2) step2.style.display = "none";
+    const loginMail = document.getElementById("loginEmail")?.value.trim();
+    const forgotMailInp = document.getElementById("forgotEmail");
+    if (loginMail && forgotMailInp && !forgotMailInp.value) forgotMailInp.value = loginMail;
+  }
+  showAuthError("");
+}
+
+function showAuthError(msg) {
+  const el = document.getElementById("authErrorMsg");
+  if (!el) return;
+  if (!msg) {
+    el.style.display = "none";
+    el.textContent = "";
+  } else {
+    el.style.display = "block";
+    el.textContent = msg;
+  }
+}
+
+function finishAccountAuthentication(userObj) {
+  safeWriteStorage("phys_current_user", userObj);
+  const prof = getActiveProfile();
+  prof.name = userObj.name || "Học sinh";
+  persistState();
+  syncUIState();
+  applyRolePermissions();
+
+  if (userObj.grade && userObj.grade !== "all") {
+    selectGrade(userObj.grade);
+    closeOnboardingModal();
+    showToast(`Chào mừng ${userObj.name} quay trở lại!`);
+  } else {
+    openOnboardingModal(2);
+  }
+}
+
+// 1. ĐĂNG KÝ TÀI KHOẢN MỚI BẰNG EMAIL + MẬT KHẨU
+function handleRegisterAccount(e) {
+  e.preventDefault();
+  const name = document.getElementById("regName")?.value.trim();
+  const email = document.getElementById("regEmail")?.value.trim().toLowerCase();
+  const pass = document.getElementById("regPassword")?.value || "";
+  const pass2 = document.getElementById("regPasswordConfirm")?.value || "";
+
+  if (!name || !email || !pass) {
+    showAuthError("Vui lòng điền đầy đủ họ tên, email và mật khẩu.");
+    return;
+  }
+  if (pass !== pass2) {
+    showAuthError("Mật khẩu xác nhận chưa khớp. Vui lòng nhập lại.");
+    return;
+  }
+
+  const users = safeReadStorage("phys_registered_users", []);
+  if (users.some(u => u.email === email)) {
+    showAuthError("Email này đã được đăng ký. Hãy chuyển sang tab 'Đăng nhập'.");
+    return;
+  }
+
+  const newUser = { name, email, password: btoa(unescape(encodeURIComponent(pass))), provider: "password", grade: "" };
+  users.push(newUser);
+  safeWriteStorage("phys_registered_users", users);
+  showAuthError("");
+  finishAccountAuthentication({ name, email, provider: "password", grade: "" });
+}
+
+// 2. ĐĂNG NHẬP BẰNG EMAIL + MẬT KHẨU
+function handlePasswordLogin(e) {
+  e.preventDefault();
+  const email = document.getElementById("loginEmail")?.value.trim().toLowerCase();
+  const pass = document.getElementById("loginPassword")?.value || "";
+  const encodedPass = btoa(unescape(encodeURIComponent(pass)));
+
+  const users = safeReadStorage("phys_registered_users", []);
+  const matched = users.find(u => u.email === email);
+  if (!matched) {
+    showAuthError("Tài khoản chưa tồn tại. Bạn hãy bấm sang tab 'Đăng ký tài khoản' nhé.");
+    return;
+  }
+  if (matched.provider === "google") {
+    showAuthError("Tài khoản này đăng ký bằng Google. Bạn hãy bấm nút 'Tiếp tục với tài khoản Google' ở trên nhé.");
+    return;
+  }
+  if (matched.password !== encodedPass) {
+    showAuthError("Mật khẩu không chính xác. Vui lòng thử lại hoặc bấm 'Quên mật khẩu?'.");
+    return;
+  }
+
+  showAuthError("");
+  finishAccountAuthentication({
+    name: matched.name,
+    email: matched.email,
+    provider: "password",
+    grade: matched.grade || ""
+  });
+}
+
+// 3. QUÊN MẬT KHẨU: CẤP MÃ 6 SỐ & ĐẶT LẠI MẬT KHẨU MỚI
+function sendPasswordResetCode() {
+  const email = document.getElementById("forgotEmail")?.value.trim().toLowerCase();
+  if (!email) {
+    showAuthError("Vui lòng nhập địa chỉ email đã đăng ký.");
+    return;
+  }
+
+  const users = safeReadStorage("phys_registered_users", []);
+  const matched = users.find(u => u.email === email);
+  if (!matched) {
+    showAuthError("Email này chưa tồn tại trong hệ thống. Bạn hãy chuyển sang tab 'Đăng ký tài khoản' nhé.");
+    return;
+  }
+  if (matched.provider === "google") {
+    showAuthError("Tài khoản này liên kết trực tiếp qua Google. Bạn hãy bấm nút 'Tiếp tục với tài khoản Google' ở trên nhé.");
+    return;
+  }
+
+  const code = String(Math.floor(100000 + Math.random() * 900000));
+  pendingResetData = { email, code, expiresAt: Date.now() + 5 * 60 * 1000 };
+
+  showAuthError("");
+  const step2 = document.getElementById("forgotStep2Area");
+  const notice = document.getElementById("forgotOtpNotice");
+  if (step2) step2.style.display = "flex";
+  if (notice) {
+    notice.innerHTML = `Mã xác nhận khôi phục của bạn là: <strong class="mono" style="font-size:14px;">${code}</strong> (có hiệu lực trong 5 phút).`;
+  }
+}
+
+function handleResetPassword(e) {
+  e.preventDefault();
+  if (!pendingResetData) {
+    showAuthError("Vui lòng bấm nút 'Lấy mã' trước khi đặt lại mật khẩu.");
+    return;
+  }
+  if (Date.now() > pendingResetData.expiresAt) {
+    showAuthError("Mã xác nhận đã hết hạn. Vui lòng bấm 'Lấy mã' lại.");
+    return;
+  }
+
+  const email = document.getElementById("forgotEmail")?.value.trim().toLowerCase();
+  const otp = document.getElementById("forgotOtpInput")?.value.trim();
+  const newPass = document.getElementById("forgotNewPass")?.value || "";
+
+  if (email !== pendingResetData.email || otp !== pendingResetData.code) {
+    showAuthError("Mã xác nhận 6 số chưa chính xác. Vui lòng kiểm tra lại.");
+    return;
+  }
+  if (newPass.length < 6) {
+    showAuthError("Mật khẩu mới phải có ít nhất 6 ký tự.");
+    return;
+  }
+
+  const users = safeReadStorage("phys_registered_users", []);
+  const idx = users.findIndex(u => u.email === email);
+  if (idx < 0) {
+    showAuthError("Không tìm thấy tài khoản.");
+    return;
+  }
+
+  users[idx].password = btoa(unescape(encodeURIComponent(newPass)));
+  safeWriteStorage("phys_registered_users", users);
+  pendingResetData = null;
+
+  showAuthError("");
+  showToast("Đã cập nhật mật khẩu mới thành công!");
+  finishAccountAuthentication({
+    name: users[idx].name,
+    email: users[idx].email,
+    provider: "password",
+    grade: users[idx].grade || ""
+  });
+}
+
+// 4. ĐĂNG NHẬP / LIÊN KẾT TÀI KHOẢN GOOGLE THẬT
+async function loginWithGoogleAccount() {
+  const clientId = (GOOGLE_AUTH_CLIENT_ID || state.driveClientId || "").trim();
+  if (!clientId) {
+    showAuthError("Chưa cấu hình Google OAuth Client ID. Bạn hãy dán Client ID vào dòng GOOGLE_AUTH_CLIENT_ID trong code (hoặc dùng tab Đăng ký tài khoản bên dưới).");
+    return;
+  }
+
+  try {
+    showAuthError("");
+    await ensureGoogleIdentityLoaded();
+    const tokenClient = window.google.accounts.oauth2.initTokenClient({
+      client_id: clientId,
+      scope: "openid email profile",
+      callback: async (resp) => {
+        if (resp.error || !resp.access_token) {
+          showAuthError("Bạn đã hủy đăng nhập Google hoặc chưa cấp quyền.");
+          return;
+        }
+        try {
+          const infoRes = await fetch("https://www.googleapis.com/oauth2/v3/userinfo", {
+            headers: { Authorization: `Bearer ${resp.access_token}` }
+          });
+          const profile = await infoRes.json();
+          const email = String(profile.email || "").toLowerCase();
+          const name = profile.name || email.split("@")[0] || "Người dùng Google";
+
+          const users = safeReadStorage("phys_registered_users", []);
+          const existingIdx = users.findIndex(u => u.email === email);
+          if (existingIdx < 0) {
+            users.push({ name, email, password: "", provider: "google", grade: "" });
+            safeWriteStorage("phys_registered_users", users);
+          }
+
+          finishAccountAuthentication({
+            name,
+            email,
+            picture: profile.picture || "",
+            provider: "google",
+            grade: existingIdx >= 0 ? (users[existingIdx].grade || "") : ""
+          });
+        } catch (err) {
+          showAuthError("Không lấy được thông tin tài khoản Google: " + err.message);
+        }
+      }
+    });
+    tokenClient.requestAccessToken({ prompt: "select_account" });
+  } catch (err) {
+    showAuthError("Không tải được dịch vụ đăng nhập Google: " + err.message);
+  }
+}
+
+// 5. ĐĂNG XUẤT TÀI KHOẢN
+function logoutAccount() {
+  localStorage.removeItem("phys_current_user");
+  localStorage.removeItem("phys_is_admin");
+  localStorage.removeItem("phys_onboarding_done");
+  state.grade = "all";
+  persistState();
+  syncUIState();
+  applyRolePermissions();
+  switchAuthTab("login");
+  openOnboardingModal(1);
+  showToast("Đã đăng xuất tài khoản.");
+}
+
 function openOnboardingModal(step = 1) {
   closeAllPopovers();
   const modal = document.getElementById("onboardingModal");
   if (!modal) return;
   modal.classList.add("open");
-
-  const prof = getActiveProfile();
-  const nameInp = document.getElementById("obNameInput");
-  const emailInp = document.getElementById("obEmailInput");
-  const lvlInp = document.getElementById("obLevelInput");
-  if (nameInp && !nameInp.value && prof.name !== "Học sinh mặc định") nameInp.value = prof.name;
-  if (emailInp && !emailInp.value) emailInp.value = localStorage.getItem("phys_user_email") || "";
-  if (lvlInp) lvlInp.value = prof.level || "Mức Khá";
 
   [1, 2, 3].forEach(n => {
     document.getElementById(`obStep${n}`)?.classList.toggle("active", n === step);
@@ -5025,29 +5378,24 @@ function closeOnboardingModal() {
   document.getElementById("onboardingModal")?.classList.remove("open");
 }
 
-function submitOnboardingStep1() {
-  const nameVal = document.getElementById("obNameInput")?.value.trim() || "Bạn học sinh";
-  const emailVal = document.getElementById("obEmailInput")?.value.trim() || "";
-  const levelVal = document.getElementById("obLevelInput")?.value || "Mức Khá";
-
-  const prof = getActiveProfile();
-  prof.name = nameVal;
-  prof.level = levelVal;
-  persistState();
-  syncUIState();
-
-  if (emailVal) localStorage.setItem("phys_user_email", emailVal);
-  else localStorage.removeItem("phys_user_email");
-  applyRolePermissions();
-
-  openOnboardingModal(2);
-}
-
 function chooseOnboardingGrade(grade) {
   selectGrade(grade);
   document.querySelectorAll(".ob-grade-btn").forEach(btn => {
     btn.classList.toggle("active", btn.textContent.includes(grade));
   });
+
+  const session = getCurrentUserSession();
+  if (session) {
+    session.grade = grade;
+    safeWriteStorage("phys_current_user", session);
+    const users = safeReadStorage("phys_registered_users", []);
+    const idx = users.findIndex(u => u.email === session.email);
+    if (idx >= 0) {
+      users[idx].grade = grade;
+      safeWriteStorage("phys_registered_users", users);
+    }
+  }
+
   openOnboardingModal(3);
 }
 
@@ -5094,9 +5442,14 @@ renderHistorySidebar();
 renderRecentFiles();
 showWelcomeCard();
 applyRolePermissions();
-if (!localStorage.getItem("phys_onboarding_done") || state.grade === "all") {
+
+const activeSession = getCurrentUserSession();
+if (!activeSession) {
   openOnboardingModal(1);
+} else if (!localStorage.getItem("phys_onboarding_done") || state.grade === "all") {
+  openOnboardingModal(2);
 }
+
 window.addEventListener("load", () => typesetMath(document.body));
 loadExternalMmkgDataset();
 </script>
