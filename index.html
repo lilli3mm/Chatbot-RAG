@@ -1753,7 +1753,7 @@ function retrieveTopK(query, gradeFilter = "all", k = 3, minScore = 0.08) {
   return scored.slice(0, k);
 }
 
-if (shouldAttachSgkImage(text, topItem, currentFiles, effectiveGrade)) {
+function shouldAttachSgkImage(text, topItem, currentFiles, effectiveGrade = state.grade) {
   if (!topItem || !topItem.doc) return false;
   if (Array.isArray(currentFiles) && currentFiles.some(f => f.kind === "image")) return false;
   if (Number(topItem.score || 0) < 0.22) return false;
@@ -3914,7 +3914,7 @@ const retrieved = retrieveTopK(queryForRag, effectiveGrade, 3, 0.10);
 
         const topItem = retrieved[0];
     const allowedImageIds = [];
-    if (shouldAttachSgkImage(text, topItem, currentFiles)) {
+    if (shouldAttachSgkImage(text, topItem, currentFiles, effectiveGrade)) {
       const topDocId = topItem.doc.id;
       const topSgkFigs = SGK_IMAGE_DATASET[topDocId];
       if (Array.isArray(topSgkFigs) && topSgkFigs.length) {
