@@ -1434,20 +1434,98 @@
       }
     }
 
-    function renderSgkFigureHtml(docId) {
-      const figs = SGK_IMAGE_DATASET[String(docId || "").trim().toUpperCase()];
-      if (!Array.isArray(figs) || !figs.length) return "";
-      return figs.map(fig => `
-        <div class="sgk-fig-card">
-          <div class="sgk-fig-top">
-            <span class="sgk-fig-badge">Hình minh họa <span class="mono">${escapeHtml(docId)}</span></span>
-            <button type="button" class="chip-btn" onclick="openLightbox('${escapeHtml(fig.src)}', '${escapeHtml(fig.caption)}')">Phóng to ảnh</button>
-          </div>
-          <img class="sgk-crop-img" src="${escapeHtml(fig.src)}" alt="${escapeHtml(fig.caption)}" loading="lazy" onclick="openLightbox(this.src, this.alt)" title="Bấm để phóng to ảnh" onerror="this.closest('.sgk-fig-card').style.display='none'" />
-          <div class="sgk-fig-caption">${escapeHtml(fig.caption)}</div>
-        </div>
-      `).join("");
-    }
+    function cleanBookNames(text) {
+  return String(text || "")
+    .replace(/\(\s*(?:chương trình\s+(?:chuẩn\s+)?)?(?:Cánh Diều|Kết nối tri thức(?:\s+với cuộc sống)?|Chân trời sáng tạo)(?:\s*[,;/]\s*(?:Cánh Diều|Kết nối tri thức(?:\s+với cuộc sống)?|Chân trời sáng tạo))*\s*\)/gi, "(chương trình phổ thông)")
+    .replace(/\b(?:bộ sách\s+)?(?:Cánh Diều|Kết nối tri thức(?:\s+với cuộc sống)?|Chân trời sáng tạo)\b/gi, "")
+    .replace(/\(\s*[,;·\-]+\s*/g, "(")
+    .replace(/\s*[,;·\-]+\s*\)/g, ")")
+    .replace(/ {2,}/g, " ");
+}
+
+function cleanFigCaption(caption, docId) {
+  const gradeMatch = String(docId || "").match(/^L(\d+)/i);
+  const gradeText = gradeMatch ? `Lớp ${gradeMatch[1]}` : "phổ thông";
+  const cleaned = String(caption || "")
+    .replace(/Hình gốc SGK\s*[·\-:]\s*/gi, "")
+    .replace(/SGK\s*(?:Vật\s*Lý|Khoa\s*học\s*tự\s*nhiên)\s*(?:lớp\s*)?\d*\s*/gi, "")
+    .replace(/\b(?:Cánh Diều|CD|Kết nối tri thức(?:\s+với cuộc sống)?|Chân trời sáng tạo)\b/gi, "")
+    .replace(/\(Trang\s*\d+\)/gi, "")
+    .replace(/\s{2,}/g, " ")
+    .replace(/^[\s·\-:,]+|[\s·\-:,]+$/g, "")
+    .trim();
+  return cleaned
+    ? `Hình minh họa (${gradeText}) · ${cleaned}`
+    : `Hình minh họa · Chương trình Vật lý ${gradeText}`;
+}
+
+function cleanBookNames(text) {
+  return String(text || "")
+    .replace(/\(\s*(?:chương trình\s+(?:chuẩn\s+)?)?(?:Cánh Diều|Kết nối tri thức(?:\s+với cuộc sống)?|Chân trời sáng tạo)(?:\s*[,;/]\s*(?:Cánh Diều|Kết nối tri thức(?:\s+với cuộc sống)?|Chân trời sáng tạo))*\s*\)/gi, "(chương trình phổ thông)")
+    .replace(/\b(?:bộ sách\s+)?(?:Cánh Diều|Kết nối tri thức(?:\s+với cuộc sống)?|Chân trời sáng tạo)\b/gi, "")
+    .replace(/\(\s*[,;·\-]+\s*/g, "(")
+    .replace(/\s*[,;·\-]+\s*\)/g, ")")
+    .replace(/ {2,}/g, " ");
+}
+
+function cleanFigCaption(caption, docId) {
+  const gradeMatch = String(docId || "").match(/^L(\d+)/i);
+  const gradeText = gradeMatch ? `Lớp ${gradeMatch[1]}` : "phổ thông";
+  const cleaned = String(caption || "")
+    .replace(/Hình gốc SGK\s*[·\-:]\s*/gi, "")
+    .replace(/SGK\s*(?:Vật\s*Lý|Khoa\s*học\s*tự\s*nhiên)\s*(?:lớp\s*)?\d*\s*/gi, "")
+    .replace(/\b(?:Cánh Diều|CD|Kết nối tri thức(?:\s+với cuộc sống)?|Chân trời sáng tạo)\b/gi, "")
+    .replace(/\(Trang\s*\d+\)/gi, "")
+    .replace(/\s{2,}/g, " ")
+    .replace(/^[\s·\-:,]+|[\s·\-:,]+$/g, "")
+    .trim();
+  return cleaned
+    ? `Hình minh họa (${gradeText}) · ${cleaned}`
+    : `Hình minh họa · Chương trình Vật lý ${gradeText}`;
+}
+
+function cleanBookNames(text) {
+  return String(text || "")
+    .replace(/\(\s*(?:chương trình\s+(?:chuẩn\s+)?)?(?:Cánh Diều|Kết nối tri thức(?:\s+với cuộc sống)?|Chân trời sáng tạo)(?:\s*[,;/]\s*(?:Cánh Diều|Kết nối tri thức(?:\s+với cuộc sống)?|Chân trời sáng tạo))*\s*\)/gi, "(chương trình phổ thông)")
+    .replace(/\b(?:bộ sách\s+)?(?:Cánh Diều|Kết nối tri thức(?:\s+với cuộc sống)?|Chân trời sáng tạo)\b/gi, "")
+    .replace(/\(\s*[,;·\-]+\s*/g, "(")
+    .replace(/\s*[,;·\-]+\s*\)/g, ")")
+    .replace(/ {2,}/g, " ");
+}
+
+function cleanFigCaption(caption, docId) {
+  const gradeMatch = String(docId || "").match(/^L(\d+)/i);
+  const gradeText = gradeMatch ? `Lớp ${gradeMatch[1]}` : "phổ thông";
+  const cleaned = String(caption || "")
+    .replace(/Hình gốc SGK\s*[·\-:]\s*/gi, "")
+    .replace(/SGK\s*(?:Vật\s*Lý|Khoa\s*học\s*tự\s*nhiên)\s*(?:lớp\s*)?\d*\s*/gi, "")
+    .replace(/\b(?:Cánh Diều|CD|Kết nối tri thức(?:\s+với cuộc sống)?|Chân trời sáng tạo)\b/gi, "")
+    .replace(/\(Trang\s*\d+\)/gi, "")
+    .replace(/\s{2,}/g, " ")
+    .replace(/^[\s·\-:,]+|[\s·\-:,]+$/g, "")
+    .trim();
+  return cleaned
+    ? `Hình minh họa (${gradeText}) · ${cleaned}`
+    : `Hình minh họa · Chương trình Vật lý ${gradeText}`;
+}
+
+function renderSgkFigureHtml(docId) {
+  const key = String(docId || "").trim().toUpperCase();
+  const figs = SGK_IMAGE_DATASET[key];
+  if (!Array.isArray(figs) || !figs.length) return "";
+  const fig = figs[0];
+  const safeCap = cleanFigCaption(fig.caption, key);
+  return `
+    <div class="sgk-fig-card">
+      <div class="sgk-fig-top">
+        <span class="sgk-fig-badge">Hình minh họa <span class="mono">${escapeHtml(key)}</span></span>
+        <button type="button" class="chip-btn" onclick="openLightbox('${escapeHtml(fig.src)}', '${escapeHtml(safeCap)}')">Phóng to ảnh</button>
+      </div>
+      <img class="sgk-crop-img" src="${escapeHtml(fig.src)}" alt="${escapeHtml(safeCap)}" loading="lazy" onclick="openLightbox(this.src, this.alt)" title="Bấm để phóng to ảnh" onerror="this.closest('.sgk-fig-card').style.display='none'" />
+      <div class="sgk-fig-caption">${escapeHtml(safeCap)}</div>
+    </div>
+  `;
+}
 
     const QUICK_PALETTE_BY_GRADE = {
       common: [
@@ -1535,31 +1613,70 @@
       return { idf, vectors };
     })();
 
-    function retrieveTopK(query, gradeFilter = "all", k = 3) {
-      const qTokens = normalizeAndTokenize(query);
-      const qTf = {};
-      qTokens.forEach(t => { qTf[t] = (qTf[t] || 0) + 1; });
-      const qVec = {};
-      let qNorm = 0;
-      Object.keys(qTf).forEach(t => {
-        const w = (qTf[t] / Math.max(qTokens.length, 1)) * (TFIDF_INDEX.idf[t] || 1);
-        qVec[t] = w;
-        qNorm += w * w;
-      });
-      qNorm = Math.sqrt(qNorm) || 1;
-      const scored = AI_RAG_BASE.map((doc, idx) => {
-        const { vec, norm } = TFIDF_INDEX.vectors[idx];
-        let dot = 0;
-        Object.keys(qVec).forEach(t => { if (vec[t]) dot += qVec[t] * vec[t]; });
-        let cosine = dot / (qNorm * norm);
-        if (gradeFilter !== "all" && doc.grade === gradeFilter && cosine > 0) {
-          cosine = Math.min(1, cosine * 1.18);
-        }
-        return { doc, score: cosine };
-      });
-      scored.sort((a, b) => b.score - a.score);
-      return scored.slice(0, k);
-    }
+   function retrieveTopK(query, gradeFilter = "all", k = 3) {
+  const qTokens = normalizeAndTokenize(query);
+  if (!qTokens.length) return [];
+  const qTf = {};
+  qTokens.forEach(t => { qTf[t] = (qTf[t] || 0) + 1; });
+  const qVec = {};
+  let qNorm = 0;
+  Object.keys(qTf).forEach(t => {
+    const w = (qTf[t] / Math.max(qTokens.length, 1)) * (TFIDF_INDEX.idf[t] || 1);
+    qVec[t] = w;
+    qNorm += w * w;
+  });
+  qNorm = Math.sqrt(qNorm) || 1;
+
+  const scored = [];
+  AI_RAG_BASE.forEach((doc, idx) => {
+    // Khóa cứng đúng khối lớp đang chọn, không kéo chéo lớp khác
+    if (gradeFilter !== "all" && String(doc.grade) !== String(gradeFilter)) return;
+    const entry = TFIDF_INDEX.vectors[idx];
+    if (!entry) return;
+    let dot = 0;
+    Object.keys(qVec).forEach(t => { if (entry.vec[t]) dot += qVec[t] * entry.vec[t]; });
+    const cosine = dot / (qNorm * entry.norm);
+    if (cosine > 0) scored.push({ doc, score: cosine });
+  });
+
+  scored.sort((a, b) => b.score - a.score);
+  return scored.slice(0, k);
+}
+
+function shouldAttachSgkImage(text, topItem, currentFiles) {
+  if (!topItem || !topItem.doc) return false;
+  // Không tự nhét ảnh kho nếu người dùng đã tự gửi ảnh bài tập
+  if (Array.isArray(currentFiles) && currentFiles.some(f => f.kind === "image")) return false;
+  // Yêu cầu độ khớp tối thiểu để chặn ảnh rác không liên quan
+  if (Number(topItem.score || 0) < 0.25) return false;
+  // Khóa cứng đúng khối lớp đang chọn
+  if (state.grade !== "all" && String(topItem.doc.grade) !== String(state.grade)) return false;
+
+  const cleanText = String(text || "").trim();
+  if (cleanText.length < 12) return false;
+  if (/^((em|tôi|mình)\s*)?(chọn|đáp án|câu)?\s*[a-d][\s.!?]*$/i.test(cleanText)) return false;
+  if (/^(xin\s*chào|chào|hello|hi|tiếp\s*tục|cảm\s*ơn|ok|bắt\s*đầu)/i.test(cleanText)) return false;
+  if (/(ra\s*(cho\s*)?(em|tôi|mình)?\s*\d*\s*câu\s*hỏi\s*trắc\s*nghiệm|toàn\s*bộ\s*(nội\s*dung|kiến\s*thức))/i.test(cleanText)) return false;
+  return true;
+}
+
+function sanitizeAndValidateBotReply(rawReply, allowedImageIds = []) {
+  const allowedSet = new Set(allowedImageIds.map(id => String(id).trim().toUpperCase()));
+  const seen = new Set();
+  let text = String(rawReply || "");
+
+  // Chỉ cho phép tối đa 1 ảnh hợp lệ nằm trong allowedSet và không trùng lặp
+  text = text.replace(/\[HINH_SGK:\s*([A-Z0-9-]+)\]/gi, (_, rawId) => {
+    const id = String(rawId || "").trim().toUpperCase();
+    if (!allowedSet.has(id) || seen.has(id) || seen.size >= 1) return "";
+    seen.add(id);
+    return `[HINH_SGK: ${id}]`;
+  });
+
+  text = text.replace(/\(\s*\)/g, "");
+  text = cleanBookNames(text);
+  return text.replace(/\n{3,}/g, "\n\n").trim();
+}
 
     function safeReadStorage(key, fallback) {
       try {
@@ -2975,15 +3092,18 @@ treeEl.innerHTML =
       return tpl.innerHTML;
     }
 
-    function renderSafeMarkdown(text) {
-      const sgkFigStore = [];
-      const ggbStore = [];
-      const mathStore = [];
-      let cleaned = String(text || "").replace(/\[HINH_SGK:\s*([A-Z0-9-]+)\]/gi, (_, rawId) => {
-        const figHtml = renderSgkFigureHtml(rawId);
-        if (!figHtml) return "";
-        return `\n\n@@SGKFIG_${sgkFigStore.push(figHtml) - 1}@@\n\n`;
-      });
+    const sgkFigStore = [];
+  const usedFigIds = new Set();
+  const ggbStore = [];
+  const mathStore = [];
+  let cleaned = String(text || "").replace(/\[HINH_SGK:\s*([A-Z0-9-]+)\]/gi, (_, rawId) => {
+    const key = String(rawId || "").trim().toUpperCase();
+    if (usedFigIds.has(key) || usedFigIds.size >= 1) return "";
+    const figHtml = renderSgkFigureHtml(key);
+    if (!figHtml) return "";
+    usedFigIds.add(key);
+    return `\n\n@@SGKFIG_${sgkFigStore.push(figHtml) - 1}@@\n\n`;
+  });
       cleaned = cleaned.replace(/\x60{3}(?:geogebra|ggb)\s*([\s\S]*?)\x60{3}/gi, (_, body) => {
         const cmds = body.trim();
         if (!cmds) return "";
@@ -3008,7 +3128,6 @@ treeEl.innerHTML =
       html = html.replace(/(?:<p>\s*)?@@SGKFIG_(\d+)@@(?:\s*<\/p>)?/g, (_, i) => sgkFigStore[Number(i)]);
       html = html.replace(/(?:<p>\s*)?@@GGB_(\d+)@@(?:\s*<\/p>)?/g, (_, i) => ggbStore[Number(i)]);
       return html;
-    }
 
     function renderStreamingPreview(rawPartial) {
       const cleanPreview = String(rawPartial || "")
@@ -3114,7 +3233,7 @@ treeEl.innerHTML =
       const pedagogyFlowInstruction = `\nMẠCH TRÌNH BÀY SƯ PHẠM:
 - Trình bày rõ ràng, mạch lạc theo mạch tư duy sư phạm: Bản chất vật lý -> Công thức & điều kiện áp dụng -> Các bước giải chi tiết -> Kiểm tra đơn vị SI và lưu ý sai sót.`;
 
-      return `Bạn là Gia sư AI Vật lý chuyên biệt cho Chương trình giáo dục phổ thông môn Vật lý (${gradeNote}).
+      return `Bạn là Gia sư AI Vật lý chuyên biệt cho Chương trình giáo dục trung học cơ sở và trung học phổ thông môn Vật lý (${gradeNote}).
 Hồ sơ học sinh hiện tại: ${prof.name} (${prof.level}).${weakLine}
 
 PHẠM VI CHUYÊN MÔN:
@@ -3631,17 +3750,22 @@ ${contextText}`;
           }
         });
 
-        const topDocId = retrieved[0]?.doc.id;
-        const topSgkFigs = topDocId ? SGK_IMAGE_DATASET[topDocId] : null;
-        if (Array.isArray(topSgkFigs) && topSgkFigs.length) {
-          const inlineSgk = await loadSgkImageAsInlineData(topSgkFigs[0].src);
-          if (inlineSgk) {
-            userParts.push({
-              text: `[Hình ảnh minh họa thuộc mã ${topDocId} – "${topSgkFigs[0].caption}": Hãy quan sát kỹ hình ảnh này để giải thích bám sát từng ký hiệu, dụng cụ cho học sinh và chèn thẻ [HINH_SGK: ${topDocId}] trong câu trả lời.]`
-            });
-            userParts.push({ inline_data: { mime_type: inlineSgk.mimeType, data: inlineSgk.data } });
-          }
+        const topItem = retrieved[0];
+    const allowedImageIds = [];
+    if (shouldAttachSgkImage(text, topItem, currentFiles)) {
+      const topDocId = topItem.doc.id;
+      const topSgkFigs = SGK_IMAGE_DATASET[topDocId];
+      if (Array.isArray(topSgkFigs) && topSgkFigs.length) {
+        const inlineSgk = await loadSgkImageAsInlineData(topSgkFigs[0].src);
+        if (inlineSgk) {
+          allowedImageIds.push(topDocId);
+          userParts.push({
+            text: `[Tư liệu ảnh tham khảo nội bộ của hệ thống (KHÔNG phải ảnh người dùng tải lên) - mã ${topDocId}: CHỈ chèn thẻ [HINH_SGK: ${topDocId}] đúng 1 lần nếu ảnh này thật sự cần thiết và trực tiếp giải thích đúng câu hỏi hiện tại. Nếu không liên quan trực tiếp, tuyệt đối KHÔNG nhắc đến và KHÔNG chèn thẻ ảnh này.]`
+          });
+          userParts.push({ inline_data: { mime_type: inlineSgk.mimeType, data: inlineSgk.data } });
         }
+      }
+    }
 
         const contents = [...conv.apiHistory.slice(-6), { role: "user", parts: userParts }];
         const data = await callGeminiWithAutoFallback(
@@ -3681,6 +3805,7 @@ ${contextText}`;
           const matched = ERROR_CATEGORIES.find(c => cand.toLowerCase().includes(c.toLowerCase().split(" ")[0]));
           if (matched) detectedError = matched;
           rawReply = rawReply.replace(/\[LOAI_LOI:\s*[^\]]+\]/gi, "").trim();
+          rawReply = sanitizeAndValidateBotReply(rawReply, allowedImageIds);
         }
 
         if (state.mode === "diagnostic") {
