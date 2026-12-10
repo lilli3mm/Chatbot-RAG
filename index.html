@@ -4317,70 +4317,91 @@ if (state.mode === "diagnostic") {
     }
 
     function renderDataMiningModal() {
-      document.getElementById("edaSummary").innerHTML =
-        `Tổng đoạn kiến thức chuẩn hóa: <strong>${KNOWLEDGE_BASE.length} chunks</strong> (Lớp 6–12) · Tổng lượt tương tác đã ghi nhận: <strong>${dmLogs.length}</strong>.`;
-      const gradeCounts = {};
-      KNOWLEDGE_BASE.forEach(k => { gradeCounts[k.grade] = (gradeCounts[k.grade] || 0) + 1; });
-      const maxG = Math.max(...Object.values(gradeCounts), 1);
-      document.getElementById("gradeBars").innerHTML = ["6", "7", "8", "9", "10", "11", "12"].map(g => {
-        const c = gradeCounts[g] || 0;
-        return `<div class="bar-row"><span style="width:55px;">Lớp ${g}</span><div class="bar-track"><div class="bar-fill" style="width:${(c / maxG) * 100}%"></div></div><span class="mono" style="width:28px;text-align:right;">${c}</span></div>`;
-      }).join("");
+  const edaEl = document.getElementById("edaSummary");
+  if (edaEl) {
+    const totalChunks = typeof AI_RAG_BASE !== "undefined" && Array.isArray(AI_RAG_BASE)
+      ? AI_RAG_BASE.length
+      : KNOWLEDGE_BASE.length;
+    const logLen = Array.isArray(dmLogs) ? dmLogs.length : 0;
+    edaEl.innerHTML = `Tổng đoạn kiến thức chuẩn hóa: <strong>${totalChunks} chunks</strong> (Lớp 6–12) · Tổng lượt tương tác đã ghi nhận: <strong>${logLen}</strong>.`;
+  }
 
-      const errCounts = {};
-      dmLogs.forEach(l => { errCounts[l.error_type] = (errCounts[l.error_type] || 0) + 1; });
-      const maxE = Math.max(...Object.values(errCounts), 1);
-      document.getElementById("errorBars").innerHTML = dmLogs.length === 0
-        ? `<span style="font-size:12.5px; color:var(--muted);">Chưa có dữ liệu tương tác. Hãy thử gửi câu hỏi hoặc bài làm sai để thống kê.</span>`
-        : ERROR_CATEGORIES.map(cat => {
-            const c = errCounts[cat] || 0;
-            return `<div class="bar-row"><span style="width:210px;">${cat}</span><div class="bar-track"><div class="bar-fill" style="width:${(c / maxE) * 100}%; background:#d97706;"></div></div><span class="mono" style="width:28px;text-align:right;">${c}</span></div>`;
-          }).join("");
+  const gradeCounts = {};
+  KNOWLEDGE_BASE.forEach(k => {
+    gradeCounts[k.grade] = (gradeCounts[k.grade] || 0) + 1;
+  });
+  const maxG = Math.max(...Object.values(gradeCounts), 1);
+  const gradeBarsEl = document.getElementById("gradeBars");
+  if (gradeBarsEl) {
+    gradeBarsEl.innerHTML = ["6", "7", "8", "9", "10", "11", "12"].map(g => {
+      const c = gradeCounts[g] || 0;
+      return `<div class="bar-row"><span style="width:55px;">Lớp ${g}</span><div class="bar-track"><div class="bar-fill" style="width:${(c / maxG) * 100}%"></div></div><span class="mono" style="width:28px;text-align:right;">${c}</span></div>`;
+    }).join("");
+  }
 
-      const hintEl = document.getElementById("hintStats");
-      if (hintEl) {
-        if (!dmLogs.length) {
-          hintEl.textContent = "Chưa có dữ liệu về nấc gợi ý và chế độ Feynman.";
-        } else {
-          const h1 = dmLogs.filter(l => Number(l.hint_level) === 1).length;
-          const h2 = dmLogs.filter(l => Number(l.hint_level) === 2).length;
-          const h3 = dmLogs.filter(l => Number(l.hint_level) === 3).length;
-          const feynmanCount = dmLogs.filter(l => l.tutor_mode === "feynman").length;
-          const prereqCount = dmLogs.filter(l => l.prereq_check && l.prereq_check !== "Không").length;
-          hintEl.innerHTML = `Gợi ý Nấc 1: <strong>${h1}</strong> · Nấc 2: <strong>${h2}</strong> · Nấc 3 (xem giải): <strong>${h3}</strong> | Chế độ Feynman: <strong>${feynmanCount}</strong> lượt | Kiểm tra nền 10s: <strong>${prereqCount}</strong> lượt`;
-        }
-      }
+  const errCounts = {};
+  (dmLogs || []).forEach(l => {
+    errCounts[l.error_type] = (errCounts[l.error_type] || 0) + 1;
+  });
+  const maxE = Math.max(...Object.values(errCounts), 1);
+  const errorBarsEl = document.getElementById("errorBars");
+  if (errorBarsEl) {
+    errorBarsEl.innerHTML = !dmLogs || dmLogs.length === 0
+      ? `<span style="font-size:12.5px; color:var(--muted);">Chưa có dữ liệu tương tác. Hãy thử gửi câu hỏi hoặc bài làm sai để thống kê.</span>`
+      : ERROR_CATEGORIES.map(cat => {
+          const c = errCounts[cat] || 0;
+          return `<div class="bar-row"><span style="width:210px;">${escapeHtml(cat)}</span><div class="bar-track"><div class="bar-fill" style="width:${(c / maxE) * 100}%; background:#d97706;"></div></div><span class="mono" style="width:28px;text-align:right;">${c}</span></div>`;
+        }).join("");
+  }
 
-      const rated = dmLogs.filter(l => l.r_accuracy !== "");
-      if (!rated.length) {
-        document.getElementById("rubricStats").textContent = "Chưa có lượt đánh giá Rubric nào.";
-      } else {
-        const avg = key => (rated.reduce((s, r) => s + Number(r[key]), 0) / rated.length).toFixed(2);
-        document.getElementById("rubricStats").innerHTML =
-          `Số mẫu đã chấm: <strong>${rated.length}</strong> | Chính xác Vật lý: <strong>${avg("r_accuracy")}/5</strong> | Bám sát chương trình: <strong>${avg("r_curriculum")}/5</strong> | Gợi mở sư phạm: <strong>${avg("r_pedagogy")}/5</strong>`;
-      }
-
-      const wrap = document.getElementById("logTableWrap");
-      if (!dmLogs.length) {
-        wrap.innerHTML = `<p style="font-size:12.5px; color:var(--muted);">Chưa có bản ghi nào.</p>`;
-      } else {
-        wrap.innerHTML = `<table class="eval-table">
-          <thead><tr><th>Thời gian</th><th>Hồ sơ</th><th>Chế độ</th><th>Nấc</th><th>Câu hỏi / Bài làm</th><th>Top-1</th><th>Cosine</th><th>Nhãn lỗi sai</th><th>Rubric</th></tr></thead>
-          <tbody>${dmLogs.slice().reverse().map(l => `
-            <tr>
-              <td class="mono">${formatDateTimeVN(l.timestamp)}</td>
-              <td>${escapeHtml((l.student_profile || "").split(" (")[0])}</td>
-              <td>${escapeHtml(l.tutor_mode || "explain")}</td>
-              <td>${Number(l.hint_level) ? `Nấc ${l.hint_level}` : "0"}</td>
-              <td>${escapeHtml(String(l.query || "").slice(0, 42))}</td>
-              <td class="mono">${l.top1_id}</td>
-              <td class="mono">${l.top1_cosine}</td>
-              <td>${escapeHtml(l.error_type)}</td>
-              <td class="mono">${l.r_accuracy ? `${l.r_accuracy}/${l.r_curriculum}/${l.r_pedagogy}` : "—"}</td>
-            </tr>`).join("")}
-          </tbody></table>`;
-      }
+  const hintEl = document.getElementById("hintStats");
+  if (hintEl) {
+    if (!dmLogs || !dmLogs.length) {
+      hintEl.textContent = "Chưa có dữ liệu về nấc gợi ý và chế độ Feynman.";
+    } else {
+      const h1 = dmLogs.filter(l => Number(l.hint_level) === 1).length;
+      const h2 = dmLogs.filter(l => Number(l.hint_level) === 2).length;
+      const h3 = dmLogs.filter(l => Number(l.hint_level) === 3).length;
+      const feynmanCount = dmLogs.filter(l => l.tutor_mode === "feynman").length;
+      const prereqCount = dmLogs.filter(l => l.prereq_check && l.prereq_check !== "Không").length;
+      hintEl.innerHTML = `Gợi ý Nấc 1: <strong>${h1}</strong> · Nấc 2: <strong>${h2}</strong> · Nấc 3 (xem giải): <strong>${h3}</strong> | Chế độ Feynman: <strong>${feynmanCount}</strong> lượt | Kiểm tra nền 10s: <strong>${prereqCount}</strong> lượt`;
     }
+  }
+
+  const rubricEl = document.getElementById("rubricStats");
+  if (rubricEl) {
+    const rated = (dmLogs || []).filter(l => l.r_accuracy !== "");
+    if (!rated.length) {
+      rubricEl.textContent = "Chưa có lượt đánh giá Rubric nào.";
+    } else {
+      const avg = key => (rated.reduce((s, r) => s + Number(r[key]), 0) / rated.length).toFixed(2);
+      rubricEl.innerHTML = `Số mẫu đã chấm: <strong>${rated.length}</strong> | Chính xác Vật lý: <strong>${avg("r_accuracy")}/5</strong> | Bám sát chương trình: <strong>${avg("r_curriculum")}/5</strong> | Gợi mở sư phạm: <strong>${avg("r_pedagogy")}/5</strong>`;
+    }
+  }
+
+  const wrap = document.getElementById("logTableWrap");
+  if (wrap) {
+    if (!dmLogs || !dmLogs.length) {
+      wrap.innerHTML = `<p style="font-size:12.5px; color:var(--muted);">Chưa có bản ghi nào.</p>`;
+    } else {
+      wrap.innerHTML = `<table class="eval-table">
+        <thead><tr><th>Thời gian</th><th>Hồ sơ</th><th>Chế độ</th><th>Nấc</th><th>Câu hỏi / Bài làm</th><th>Top-1</th><th>Cosine</th><th>Nhãn lỗi sai</th><th>Rubric</th></tr></thead>
+        <tbody>${dmLogs.slice().reverse().map(l => `
+          <tr>
+            <td class="mono">${formatDateTimeVN(l.timestamp)}</td>
+            <td>${escapeHtml((l.student_profile || "").split(" (")[0])}</td>
+            <td>${escapeHtml(l.tutor_mode || "explain")}</td>
+            <td>${Number(l.hint_level) ? `Nấc ${l.hint_level}` : "0"}</td>
+            <td>${escapeHtml(String(l.query || "").slice(0, 42))}</td>
+            <td class="mono">${escapeHtml(l.top1_id || "")}</td>
+            <td class="mono">${escapeHtml(String(l.top1_cosine ?? ""))}</td>
+            <td>${escapeHtml(l.error_type || "")}</td>
+            <td class="mono">${l.r_accuracy ? `${l.r_accuracy}/${l.r_curriculum}/${l.r_pedagogy}` : "—"}</td>
+          </tr>`).join("")}
+        </tbody></table>`;
+    }
+  }
+}
 
     function runIRBenchmark() {
       let hitAt3 = 0, mrrSum = 0;
