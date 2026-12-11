@@ -6883,6 +6883,101 @@ async function runAdminApiHealthCheck() {
     };
   }
 })();
+
+/* ===== TỰ ĐỘNG GHI NHẬN & BÁO LỖI NGƯỜI DÙNG VỀ GOOGLE SHEETS ===== */
+(() => {
+  // Dán cùng URL Web App Google Apps Script của bạn vào đây
+  const DEFAULT_ERROR_WEBHOOK_URL = "";
+
+  let errorCountThisSession = 0;
+  let lastErrorSignature = "";
+  let lastErrorAt = 0;
+
+  function getErrorWebhookUrl() {
+    try {
+      return (localStorage.getItem("phys_telemetry_webhook_url") || DEFAULT_ERROR_WEBHOOK_URL || "").trim();
+    } catch (e) {
+      return (DEFAULT_ERROR_WEBHOOK_URL || "").trim();
+    }
+  }
+
+  function sanitizeErrorText(msg) {
+    return String(msg || "Lỗi không xác định")
+      .replace(/AIza[0-9A-Za-z\-_]{20,}/g, "[API_KEY_HIDDEN]")
+      .slice(0, 400);
+  }
+
+  function reportClientError(source, rawMessage) {
+    const url = getErrorWebhookUrl();
+    if (!url || !/^https?:\/\//i.test(url)) return;
+    if (errorCountThisSession >= 15) return; // Chặn spam nếu phát sinh vòng lặp lỗi
+
+    const cleanMsg = sanitizeErrorText(rawMessage);
+    const sig = source + "|" + cleanMsg;
+    const now = Date.now();
+    if (sig === lastErrorSignature && now - lastErrorAt < 10000) return;
+
+    lastErrorSignature = sig;
+    lastErrorAt = now;
+    errorCountThisSession++;
+
+    let devId = "dev_unknown";
+    try {
+      devId = localStorage.getItem("phys_anon_device_id") || "dev_unknown";
+    } catch (e) {}
+
+    const payload = {
+      record_type: "error",
+      timestamp: new Date().toISOString(),
+      device_id: devId,
+      error_source: source,
+      error_message: cleanMsg,
+      model: (typeof state !== "undefined" && state?.model) ? state.model : "",
+      grade: (typeof state !== "undefined" && state?.grade) ? state.grade : "",
+      mode: (typeof state !== "undefined" && state?.mode) ? state.mode : "",
+      screen: `${window.innerWidth}x${window.innerHeight}`,
+      device_info: (navigator.userAgent || "").slice(0, 180)
+    };
+
+    try {
+      fetch(url, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      }).catch(() => {});
+    } catch (e) {}
+  }
+
+  // 1. Bắt mọi lỗi phát sinh khi gọi Gemini API (sai Key, 404 model, 429 quota, timeout...)
+  if (typeof window.callGeminiWithAutoFallback === "function") {
+    const origGeminiCall = window.callGeminiWithAutoFallback;
+    window.callGeminiWithAutoFallback = async function (...args) {
+      try {
+        return await origGeminiCall.apply(this, args);
+      } catch (err) {
+        if (err && err.name !== "UserAbortError") {
+          reportClientError("gemini_api", err.message || String(err));
+        }
+        throw err;
+      }
+    };
+  }
+
+  // 2. Bắt lỗi JavaScript bất ngờ trên thiết bị người dùng (VD: trình duyệt cũ, lỗi render)
+  window.addEventListener("error", (event) => {
+    const detail = `${event.message || "Script error"} (line ${event.lineno || 0})`;
+    reportClientError("js_runtime", detail);
+  });
+
+  // 3. Bắt lỗi Promise bất đồng bộ chưa được xử lý (VD: đọc file/Drive/fetch bị sập)
+  window.addEventListener("unhandledrejection", (event) => {
+    const reason = event.reason;
+    if (reason && reason.name === "UserAbortError") return;
+    const detail = reason?.message || String(reason || "Unhandled rejection");
+    reportClientError("async_promise", detail);
+  });
+})();
   </script>
 </body>
 </html>
