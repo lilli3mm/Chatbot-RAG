@@ -1123,25 +1123,29 @@ body.dark .brand-mark {
 }
 
 /* ==========================================================================
-   MACOS, SAFARI WEBKIT & MACBOOK SPLIT-VIEW OPTIMIZATION
+   DESKTOP OPTIMIZATION: WINDOWS (DPI/PROJECTOR) & MACOS (SAFARI/RETINA)
    ========================================================================== */
 
-/* 1. Đồng bộ điều khiển gốc (select, scrollbar, popup) theo Sáng/Tối trên macOS */
+/* 1. Đồng bộ điều khiển gốc (select, scroll, dialog) theo Sáng/Tối trên Windows & Mac */
 :root {
   color-scheme: light;
 }
 body.dark {
   color-scheme: dark;
 }
+body.dark select option,
+body.dark select optgroup {
+  background-color: #1e1f20;
+  color: #e3e3e3;
+}
 
-/* 2. Dự phòng chiều cao 100vh cho Safari cũ & chặn hiệu ứng nảy khung trang */
+/* 2. Dự phòng chiều cao cho Safari & chặn nảy trang / văng Back trên Trackpad */
 html, body {
   height: 100vh;
   height: var(--app-h, 100dvh);
   overscroll-behavior: none;
 }
 
-/* 3. Chặn vuốt ngang Trackpad kích hoạt cử chỉ Back/Forward ngoài ý muốn */
 .katex-display,
 .formula-box,
 .bubble .table-wrap,
@@ -1153,7 +1157,7 @@ html, body {
   overscroll-behavior-x: contain;
 }
 
-/* 4. Hỗ trợ tiền tố WebKit cho hiệu ứng kính mờ trên Safari macOS */
+/* 3. Tiền tố WebKit cho hiệu ứng kính mờ trên Safari macOS */
 .ob-backdrop {
   -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
@@ -1163,7 +1167,7 @@ html, body {
   backdrop-filter: blur(3px);
 }
 
-/* 5. Tinh chỉnh hiển thị chữ Retina, nút & hiệu ứng bề mặt riêng cho macOS */
+/* 4. Tinh chỉnh chữ & bề mặt riêng cho macOS */
 body.is-mac {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -1196,40 +1200,70 @@ body.is-mac select {
   }
 }
 
-/* 6. Thanh cuộn mảnh tinh tế kiểu macOS khi dùng chuột/Trackpad trên desktop */
+/* 5. Thanh cuộn mảnh gọn gàng cho chuột Windows & Trackpad Mac */
 @media (pointer: fine) {
   #chatBox,
   .page-scroll,
   .sidebar-inner,
-  .modal-body {
+  .modal-body,
+  .katex-display,
+  .bubble .table-wrap,
+  #logTableWrap,
+  #irResults {
     scrollbar-width: thin;
     scrollbar-color: var(--border-strong) transparent;
   }
+
   #chatBox::-webkit-scrollbar,
   .page-scroll::-webkit-scrollbar,
   .sidebar-inner::-webkit-scrollbar,
-  .modal-body::-webkit-scrollbar {
+  .modal-body::-webkit-scrollbar,
+  .katex-display::-webkit-scrollbar,
+  .bubble .table-wrap::-webkit-scrollbar,
+  #logTableWrap::-webkit-scrollbar,
+  #irResults::-webkit-scrollbar {
     display: block;
     width: 6px;
     height: 6px;
   }
+
   #chatBox::-webkit-scrollbar-thumb,
   .page-scroll::-webkit-scrollbar-thumb,
   .sidebar-inner::-webkit-scrollbar-thumb,
-  .modal-body::-webkit-scrollbar-thumb {
+  .modal-body::-webkit-scrollbar-thumb,
+  .katex-display::-webkit-scrollbar-thumb,
+  .bubble .table-wrap::-webkit-scrollbar-thumb,
+  #logTableWrap::-webkit-scrollbar-thumb,
+  #irResults::-webkit-scrollbar-thumb {
     background: var(--border-strong);
     border-radius: 999px;
   }
+
+  #chatBox::-webkit-scrollbar-thumb:hover,
+  .page-scroll::-webkit-scrollbar-thumb:hover,
+  .sidebar-inner::-webkit-scrollbar-thumb:hover,
+  .modal-body::-webkit-scrollbar-thumb:hover,
+  .katex-display::-webkit-scrollbar-thumb:hover,
+  .bubble .table-wrap::-webkit-scrollbar-thumb:hover,
+  #logTableWrap::-webkit-scrollbar-thumb:hover,
+  #irResults::-webkit-scrollbar-thumb:hover {
+    background: var(--muted);
+  }
+
   #chatBox::-webkit-scrollbar-track,
   .page-scroll::-webkit-scrollbar-track,
   .sidebar-inner::-webkit-scrollbar-track,
-  .modal-body::-webkit-scrollbar-track {
+  .modal-body::-webkit-scrollbar-track,
+  .katex-display::-webkit-scrollbar-track,
+  .bubble .table-wrap::-webkit-scrollbar-track,
+  #logTableWrap::-webkit-scrollbar-track,
+  #irResults::-webkit-scrollbar-track {
     background: transparent;
   }
 }
 
-/* 7. Tối ưu cửa sổ chia đôi màn hình trên MacBook 13"-14" & iPad (769px–1080px) */
-@media (min-width: 769px) and (max-width: 1080px) {
+/* 6. Cửa sổ chia đôi (Windows Snap / MacBook Split View: 769px - 1120px) */
+@media (min-width: 769px) and (max-width: 1120px) {
   :root {
     --sidebar-w: 244px;
   }
@@ -1253,17 +1287,358 @@ body.is-mac select {
     display: none;
   }
   #modePillLabel {
-    max-width: 138px;
+    max-width: 145px;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
     display: inline-block;
   }
   #chatBox {
-    padding: 20px 18px 14px;
+    padding: 18px 18px 14px;
   }
   .composer-wrap {
-    padding: 8px 18px 14px;
+    padding: 8px 18px 12px;
+  }
+}
+
+/* 7. Laptop Windows DPI 125%-150% & Máy chiếu thấp chiều dọc (<= 780px) */
+@media (min-width: 769px) and (max-height: 780px) {
+  :root {
+    --header-h: 52px;
+  }
+  #chatBox {
+    padding: 14px 20px 10px;
+    gap: 14px;
+  }
+  .welcome-card {
+    padding: 4px 4px 10px;
+    gap: 14px;
+  }
+  .welcome-emblem {
+    width: 44px;
+    height: 44px;
+    font-size: 20px;
+  }
+  .welcome-copy h1 {
+    font-size: 1.32rem;
+    margin-bottom: 5px;
+  }
+  .welcome-copy p {
+    font-size: 13.2px;
+  }
+  .prompt-grid {
+    gap: 9px;
+  }
+  .prompt-card {
+    padding: 11px 13px;
+    gap: 5px;
+  }
+  .composer-wrap {
+    padding: 6px 20px 10px;
+  }
+}
+
+/* 8. Màn hình Desktop rộng (>= 1440px): Khung đọc & bảng thoáng hơn */
+@media (min-width: 1440px) {
+  #chatBox,
+  .composer-wrap {
+    max-width: 920px;
+  }
+  .page-inner {
+    max-width: 1140px;
+  }
+}
+
+/* ==========================================================================
+   MULTI-DEVICE: PHONE BRANDS, FOLDABLES, IPAD/TABLET & CLASSROOM PROJECTOR
+   ========================================================================== */
+
+/* 1. Chuẩn hóa cảm ứng & chống tự phóng chữ trên Samsung Internet / Android / iOS */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+button, a, select, input, textarea {
+  touch-action: manipulation;
+}
+
+/* Vùng an toàn trái/phải cho tai thỏ, Dynamic Island & camera đục lỗ khi xoay ngang */
+@media (max-width: 1024px) {
+  header.topbar {
+    padding-left: max(8px, env(safe-area-inset-left, 0px));
+    padding-right: max(8px, env(safe-area-inset-right, 0px));
+  }
+  #chatBox,
+  .composer-wrap,
+  .page-scroll {
+    padding-left: max(12px, env(safe-area-inset-left, 0px));
+    padding-right: max(12px, env(safe-area-inset-right, 0px));
+  }
+}
+
+/* 2. Màn hình điện thoại siêu hẹp (<= 390px: iPhone SE, Android 360px, màn ngoài máy gập) */
+@media (max-width: 390px) {
+  header.topbar {
+    gap: 4px;
+  }
+  .topbar-left,
+  .topbar-right {
+    gap: 3px;
+  }
+  header.topbar .icon-btn,
+  header.topbar .topbar-right .btn {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    min-height: 32px;
+  }
+  .pill-select {
+    min-height: 32px;
+    padding: 3px 7px;
+    font-size: 11.4px;
+  }
+  .msg.bot .bubble,
+  .msg.user .bubble {
+    padding: 11px 12px;
+    font-size: 13.8px;
+  }
+}
+
+/* 3. Điện thoại xoay ngang (chiều cao nhỏ <= 500px): Giữ khung chat rộng để vẫn gõ được */
+@media (max-height: 500px) and (orientation: landscape) {
+  :root {
+    --header-h: 44px;
+  }
+  header.topbar .icon-btn,
+  header.topbar .topbar-right .btn,
+  .pill-select {
+    min-height: 32px;
+    height: 32px;
+  }
+  #chatBox {
+    padding-top: 10px;
+    padding-bottom: 8px;
+    gap: 10px;
+  }
+  .welcome-card {
+    gap: 8px;
+    padding: 4px 0 6px;
+  }
+  .welcome-emblem {
+    display: none;
+  }
+  .prompt-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .prompt-card {
+    padding: 8px 10px;
+  }
+  .composer-wrap {
+    padding-top: 4px;
+    padding-bottom: max(4px, env(safe-area-inset-bottom, 0px));
+  }
+  .composer-box {
+    padding: 6px 8px;
+    gap: 4px;
+  }
+  #chatInput {
+    min-height: 30px;
+    max-height: 72px;
+  }
+  .composer-wrap > div:last-child {
+    display: none;
+  }
+}
+
+/* 4. iPad, Tablet Android & Máy gập mở rộng (600px - 1180px cảm ứng) */
+@media (min-width: 600px) and (max-width: 1180px) and (pointer: coarse) {
+  .nav-item,
+  .history-item,
+  .hb-tree-btn,
+  .pill-select,
+  .btn,
+  .tab-btn,
+  .mcq-btn,
+  .hint-btn {
+    min-height: 40px;
+  }
+  .chip-btn,
+  .composer-tool-btn,
+  .pal-tab,
+  .sym-btn {
+    min-height: 36px;
+  }
+  .icon-btn {
+    width: 40px;
+    height: 40px;
+  }
+  .history-del {
+    opacity: 0.72 !important;
+    min-width: 34px;
+    min-height: 34px;
+  }
+  #chatInput,
+  .hb-search,
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    font-size: 16px;
+  }
+}
+
+/* iPad / Tablet cầm dọc (769px - 1024px): Sidebar chuyển dạng ngăn kéo để giữ khung đọc rộng */
+@media (min-width: 769px) and (max-width: 1024px) and (orientation: portrait) {
+  aside.sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 280px;
+    box-shadow: var(--shadow-lg);
+    will-change: transform;
+  }
+  aside.sidebar.collapsed {
+    margin-left: 0;
+    transform: translateX(-100%);
+  }
+  .sidebar-backdrop {
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+  }
+  #chatBox,
+  .composer-wrap {
+    max-width: 780px;
+  }
+  .bubble {
+    max-width: 90%;
+  }
+  #logTableWrap,
+  #irResults {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* 5. Nút & Chế độ Trình chiếu lớp học (Máy chiếu, TV, Bảng tương tác) */
+@media (max-width: 768px) {
+  #projectorModeBtn {
+    display: none !important;
+  }
+}
+
+#projectorModeBtn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #FAF9F6;
+  font-weight: 600;
+}
+body.dark #projectorModeBtn.active {
+  color: #141311;
+}
+
+/* Khi bật Chế độ Trình chiếu: tăng tương phản, chữ lớn, công thức & sơ đồ rõ từ cuối lớp */
+body.projector-mode {
+  --border: rgba(20, 42, 74, 0.24);
+  --border-strong: rgba(20, 42, 74, 0.42);
+  --muted: #475467;
+  --text-2: #1F2937;
+}
+body.dark.projector-mode {
+  --border: rgba(255, 255, 255, 0.20);
+  --border-strong: rgba(255, 255, 255, 0.34);
+  --muted: #B8BDC0;
+  --text-2: #E5E7EB;
+}
+
+body.projector-mode #chatBox,
+body.projector-mode .composer-wrap {
+  max-width: min(94vw, 1180px);
+}
+body.projector-mode .page-inner {
+  max-width: min(94vw, 1280px);
+}
+body.projector-mode .bubble {
+  font-size: clamp(16.5px, 1.35vw, 19.5px);
+  line-height: 1.72;
+  max-width: 92%;
+  padding: 18px 22px;
+}
+body.projector-mode .bubble h3,
+body.projector-mode .bubble h4 {
+  font-size: 1.12em;
+}
+body.projector-mode .bubble table,
+body.projector-mode table.eval-table {
+  font-size: clamp(14.5px, 1.15vw, 17px);
+}
+body.projector-mode .katex {
+  font-size: 1.12em;
+}
+body.projector-mode .katex-display {
+  font-size: 1.18em;
+  padding: 12px 10px;
+}
+body.projector-mode .sgk-fig-card img.sgk-crop-img {
+  max-height: 440px;
+}
+body.projector-mode .ai-svg-stage svg {
+  max-width: 680px;
+  max-height: 420px;
+}
+body.projector-mode .welcome-copy h1 {
+  font-size: clamp(1.7rem, 2.5vw, 2.2rem);
+}
+body.projector-mode .welcome-copy p {
+  font-size: 16.5px;
+  max-width: 720px;
+}
+body.projector-mode .prompt-grid {
+  max-width: 880px;
+}
+body.projector-mode .prompt-card strong {
+  font-size: 16px;
+}
+body.projector-mode .prompt-card span {
+  font-size: 14px;
+}
+body.projector-mode #chatInput {
+  font-size: 16.5px;
+}
+body.projector-mode .mcq-btn,
+body.projector-mode .hint-btn {
+  min-height: 44px;
+  padding: 8px 18px;
+  font-size: 15px;
+}
+body.projector-mode .chip-btn,
+body.projector-mode .composer-tool-btn,
+body.projector-mode .pill-select {
+  min-height: 38px;
+  font-size: 13.5px;
+}
+body.projector-mode .formula-card h4 {
+  font-size: 17.5px;
+}
+body.projector-mode .theory-text {
+  font-size: 16px;
+}
+body.projector-mode .cond,
+body.projector-mode .sgk-fig-caption {
+  font-size: 14.5px;
+}
+body.projector-mode .composer-wrap > div:last-child {
+  display: none;
+}
+
+/* 6. Tự động tăng nhẹ tỷ lệ hiển thị trên TV / Bảng tương tác 4K (>= 1920px) */
+@media (min-width: 1920px) and (min-height: 1000px) {
+  body:not(.projector-mode) #chatBox,
+  body:not(.projector-mode) .composer-wrap {
+    max-width: 1040px;
+  }
+  body:not(.projector-mode) .bubble {
+    font-size: 16px;
   }
 }
   </style>
@@ -5749,17 +6124,20 @@ async function runAdminApiHealthCheck() {
     }
   }, { passive: true });
 })();
-/* ===== TỐI ƯU MACOS, SAFARI WEBKIT & BỘ GÕ TIẾNG VIỆT (IME) ===== */
+
+/* ===== TỐI ƯU DESKTOP: WINDOWS (CHROME/EDGE) & MACOS (SAFARI/CHROME) ===== */
 (() => {
   const ua = navigator.userAgent || "";
   const platform = navigator.userAgentData?.platform || navigator.platform || "";
   const isMac = /Mac|iPhone|iPad|iPod/i.test(platform) || (/Macintosh/i.test(ua) && !/Windows/i.test(ua));
+  const isWin = /Win/i.test(platform) || /Windows/i.test(ua);
   const isSafari = /^((?!chrome|android|crios|fxios|edg).)*safari/i.test(ua);
 
-  if (isMac) {
-    document.body.classList.add("is-mac");
+  if (isMac) document.body.classList.add("is-mac");
+  if (isWin) document.body.classList.add("is-win");
 
-    // 1. Tự động chuyển gợi ý phím tắt Ctrl -> ⌘ trên macOS
+  // 1. Tự đổi gợi ý phím tắt sang chuẩn macOS (⌘V, ⌘K) khi mở trên Mac
+  if (isMac) {
     const chatInput = document.getElementById("chatInput");
     if (chatInput && chatInput.placeholder) {
       chatInput.placeholder = chatInput.placeholder.replace(/Ctrl\s*\+\s*V/gi, "⌘V");
@@ -5773,7 +6151,7 @@ async function runAdminApiHealthCheck() {
     }
   }
 
-  // 2. Vá lỗi bộ gõ Tiếng Việt (Telex/VNI) trên Safari macOS bị gửi tin nhắn sớm khi nhấn Enter
+  // 2. Vá lỗi bộ gõ Tiếng Việt (UniKey/EVKey/Telex/VNI) trên Safari macOS & Windows
   const chatInput = document.getElementById("chatInput");
   if (chatInput) {
     let imeComposing = false;
@@ -5787,7 +6165,6 @@ async function runAdminApiHealthCheck() {
       lastCompositionEnd = Date.now();
     });
 
-    // Bắt ở pha capture để chặn trước onkeydown inline nếu đang gõ tổ hợp dấu IME
     chatInput.addEventListener("keydown", (e) => {
       if (e.key === "Enter" && !e.shiftKey) {
         const justFinishedIme = Date.now() - lastCompositionEnd < 65;
@@ -5796,7 +6173,7 @@ async function runAdminApiHealthCheck() {
           return;
         }
       }
-      // Hỗ trợ thêm tổ hợp ⌘ + Enter (Mac) hoặc Ctrl + Enter (Windows) để gửi nhanh
+      // Hỗ trợ Ctrl+Enter (Windows) và ⌘+Enter (Mac) để gửi nhanh
       if (e.key === "Enter" && (e.metaKey || e.ctrlKey) && !e.isComposing && e.keyCode !== 229) {
         e.preventDefault();
         e.stopImmediatePropagation();
@@ -5807,7 +6184,14 @@ async function runAdminApiHealthCheck() {
     }, true);
   }
 
-  // 3. Đảm bảo xuất file CSV / JSON hoạt động ổn định trên Safari macOS
+  // 3. Tự dọn lớp phủ Sidebar khi kéo giãn cửa sổ từ hẹp sang Desktop
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 768) {
+      document.getElementById("sidebarBackdrop")?.classList.remove("open");
+    }
+  });
+
+  // 4. Đảm bảo tải file CSV/JSON ổn định trên Safari macOS lẫn Chrome/Edge Windows
   if (typeof window.downloadBlob === "function") {
     window.downloadBlob = function (content, filename, mime) {
       const a = document.createElement("a");
@@ -5824,19 +6208,166 @@ async function runAdminApiHealthCheck() {
     };
   }
 
-  // 4. Thông báo thân thiện nếu người dùng Safari macOS gặp hạn chế với nhận diện giọng nói
+  // 5. Thông báo rõ ràng nếu mở micro trên trình duyệt Safari chưa hỗ trợ Speech API
   if (isMac && isSafari && typeof window.toggleVoiceInput === "function") {
     const origVoice = window.toggleVoiceInput;
     window.toggleVoiceInput = function () {
       if (!(window.SpeechRecognition || window.webkitSpeechRecognition)) {
         if (typeof showToast === "function") {
-          showToast("Safari chưa hỗ trợ nhận diện giọng nói ở phiên bản này — hãy dùng Chrome/Edge hoặc Đọc chính tả của macOS.");
+          showToast("Safari bản này chưa hỗ trợ nhận diện giọng nói — hãy dùng Chrome/Edge hoặc Đọc chính tả của macOS.");
         }
         return;
       }
       origVoice();
     };
   }
+})();
+
+/* ===== ĐA THIẾT BỊ: ĐIỆN THOẠI, IPAD/TABLET & CHẾ ĐỘ TRÌNH CHIẾU LỚP HỌC ===== */
+(() => {
+  const ua = navigator.userAgent || "";
+  const isIPad = /iPad/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+  const isAndroidTablet = /Android/i.test(ua) && !/Mobile/i.test(ua);
+  if (isIPad || isAndroidTablet) {
+    document.body.classList.add("is-tablet");
+  }
+
+  // Kiểm tra trạng thái màn hình dùng Sidebar dạng ngăn kéo (Mobile hoặc Tablet cầm dọc)
+  const isPortraitTablet = () =>
+    window.innerWidth > 768 && window.innerWidth <= 1024 && window.innerHeight > window.innerWidth;
+  const isDrawerViewport = () => window.innerWidth <= 768 || isPortraitTablet();
+
+  // Mặc định thu gọn Sidebar khi mở lần đầu trên iPad / Tablet cầm dọc
+  const sbInit = document.getElementById("sidebar");
+  if (sbInit && isPortraitTablet()) {
+    sbInit.classList.add("collapsed");
+  }
+
+  // Mở rộng hàm toggleSidebar để lớp phủ nền hoạt động đúng cả trên Tablet cầm dọc
+  if (typeof window.toggleSidebar === "function") {
+    window.toggleSidebar = function () {
+      const sb = document.getElementById("sidebar");
+      if (!sb) return;
+      sb.classList.toggle("collapsed");
+      const openBackdrop = isDrawerViewport() && !sb.classList.contains("collapsed");
+      document.getElementById("sidebarBackdrop")?.classList.toggle("open", openBackdrop);
+    };
+  }
+
+  // Tự đóng ngăn kéo Sidebar khi chọn mục điều hướng / lịch sử trên Tablet cầm dọc
+  document.getElementById("sidebar")?.addEventListener("click", (e) => {
+    if (!isPortraitTablet()) return;
+    if (e.target.closest(".nav-item, .history-item, .new-chat-btn")) {
+      const sb = document.getElementById("sidebar");
+      if (sb && !sb.classList.contains("collapsed")) window.toggleSidebar();
+    }
+  });
+
+  // Đồng bộ lớp phủ Sidebar khi xoay ngang/dọc Tablet hoặc kéo giãn cửa sổ
+  window.addEventListener("resize", () => {
+    const sb = document.getElementById("sidebar");
+    const bd = document.getElementById("sidebarBackdrop");
+    if (!sb || !bd) return;
+    if (!isDrawerViewport()) {
+      bd.classList.remove("open");
+    } else {
+      bd.classList.toggle("open", !sb.classList.contains("collapsed"));
+    }
+  });
+
+  // Cuộn khung chat xuống đáy sau khi bàn phím ảo bật lên trên các hãng điện thoại/tablet
+  const chatInput = document.getElementById("chatInput");
+  if (chatInput) {
+    chatInput.addEventListener("focus", () => {
+      if (!window.matchMedia("(pointer: coarse)").matches) return;
+      const box = document.getElementById("chatBox");
+      if (!box) return;
+      const nearBottom = typeof isNearBottom === "function" ? isNearBottom(box, 180) : true;
+      if (nearBottom) {
+        setTimeout(() => {
+          box.scrollTop = box.scrollHeight;
+        }, 280);
+      }
+    });
+  }
+
+  // --- CHẾ ĐỘ TRÌNH CHIẾU LỚP HỌC (MÁY CHIẾU / TV / BẢNG TƯƠNG TÁC) ---
+  function applyProjectorMode(enable, silent = false) {
+    document.body.classList.toggle("projector-mode", enable);
+    const btn = document.getElementById("projectorModeBtn");
+    if (btn) {
+      btn.classList.toggle("active", enable);
+      btn.setAttribute("aria-pressed", String(enable));
+    }
+    try {
+      if (enable) sessionStorage.setItem("phys_projector_mode", "1");
+      else sessionStorage.removeItem("phys_projector_mode");
+    } catch (e) {}
+
+    // Tự thu gọn Sidebar khi bật Trình chiếu để mở rộng tối đa vùng hiển thị công thức
+    if (enable) {
+      const sb = document.getElementById("sidebar");
+      if (sb && !sb.classList.contains("collapsed") && typeof window.toggleSidebar === "function") {
+        window.toggleSidebar();
+      }
+    }
+
+    if (!silent && typeof showToast === "function") {
+      showToast(
+        enable
+          ? "Đã bật chế độ Trình chiếu lớp học (nhấn F11 để toàn màn hình, Alt+P để tắt)."
+          : "Đã trở về giao diện tiêu chuẩn."
+      );
+    }
+  }
+
+  window.toggleProjectorMode = function (forceState) {
+    const next = typeof forceState === "boolean"
+      ? forceState
+      : !document.body.classList.contains("projector-mode");
+    applyProjectorMode(next, false);
+  };
+
+  // Tự gắn nút Trình chiếu vào thanh công cụ trên cùng mà không cần sửa HTML gốc
+  const topbarRight = document.querySelector("header.topbar .topbar-right");
+  if (topbarRight && !document.getElementById("projectorModeBtn")) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "projectorModeBtn";
+    btn.className = "btn";
+    btn.title = "Bật/tắt chế độ Trình chiếu lớp học (Alt + P)";
+    btn.setAttribute("aria-label", "Bật hoặc tắt chế độ trình chiếu lớp học");
+    btn.setAttribute("aria-pressed", "false");
+    btn.innerHTML =
+      `<svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true">` +
+      `<rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>` +
+      `<line x1="8" y1="21" x2="16" y2="21"/>` +
+      `<line x1="12" y1="17" x2="12" y2="21"/>` +
+      `</svg><span class="hide-sm">Trình chiếu</span>`;
+    btn.addEventListener("click", () => window.toggleProjectorMode());
+
+    const adminBtn = document.getElementById("adminToolkitBtn");
+    if (adminBtn && adminBtn.parentNode === topbarRight) {
+      topbarRight.insertBefore(btn, adminBtn);
+    } else {
+      topbarRight.appendChild(btn);
+    }
+  }
+
+  // Khôi phục chế độ Trình chiếu nếu người dùng vừa bấm tải lại trang trong giờ giảng
+  try {
+    if (sessionStorage.getItem("phys_projector_mode") === "1") {
+      applyProjectorMode(true, true);
+    }
+  } catch (e) {}
+
+  // Phím tắt Alt + P (Windows) / Option + P (Mac) bật tắt nhanh Trình chiếu
+  document.addEventListener("keydown", (e) => {
+    if (e.altKey && !e.ctrlKey && !e.metaKey && e.code === "KeyP") {
+      e.preventDefault();
+      window.toggleProjectorMode();
+    }
+  });
 })();
   </script>
 </body>
