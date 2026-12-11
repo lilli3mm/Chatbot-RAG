@@ -1122,6 +1122,150 @@ body.dark .brand-mark {
   }
 }
 
+/* ==========================================================================
+   MACOS, SAFARI WEBKIT & MACBOOK SPLIT-VIEW OPTIMIZATION
+   ========================================================================== */
+
+/* 1. Đồng bộ điều khiển gốc (select, scrollbar, popup) theo Sáng/Tối trên macOS */
+:root {
+  color-scheme: light;
+}
+body.dark {
+  color-scheme: dark;
+}
+
+/* 2. Dự phòng chiều cao 100vh cho Safari cũ & chặn hiệu ứng nảy khung trang */
+html, body {
+  height: 100vh;
+  height: var(--app-h, 100dvh);
+  overscroll-behavior: none;
+}
+
+/* 3. Chặn vuốt ngang Trackpad kích hoạt cử chỉ Back/Forward ngoài ý muốn */
+.katex-display,
+.formula-box,
+.bubble .table-wrap,
+#logTableWrap,
+#irResults,
+.composer-tools,
+.tabs,
+.palette-tabs {
+  overscroll-behavior-x: contain;
+}
+
+/* 4. Hỗ trợ tiền tố WebKit cho hiệu ứng kính mờ trên Safari macOS */
+.ob-backdrop {
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+.modal-backdrop {
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+
+/* 5. Tinh chỉnh hiển thị chữ Retina, nút & hiệu ứng bề mặt riêng cho macOS */
+body.is-mac {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body.is-mac select {
+  -webkit-appearance: none;
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
+                    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 14px) 50%, calc(100% - 9px) 50%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 28px;
+}
+
+@supports ((-webkit-backdrop-filter: blur(12px)) or (backdrop-filter: blur(12px))) {
+  body.is-mac header.topbar {
+    background: rgba(255, 255, 255, 0.84);
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    backdrop-filter: saturate(180%) blur(14px);
+  }
+  body.is-mac.dark header.topbar {
+    background: rgba(30, 31, 32, 0.84);
+  }
+  body.is-mac .popover {
+    -webkit-backdrop-filter: saturate(160%) blur(16px);
+    backdrop-filter: saturate(160%) blur(16px);
+  }
+}
+
+/* 6. Thanh cuộn mảnh tinh tế kiểu macOS khi dùng chuột/Trackpad trên desktop */
+@media (pointer: fine) {
+  #chatBox,
+  .page-scroll,
+  .sidebar-inner,
+  .modal-body {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+  }
+  #chatBox::-webkit-scrollbar,
+  .page-scroll::-webkit-scrollbar,
+  .sidebar-inner::-webkit-scrollbar,
+  .modal-body::-webkit-scrollbar {
+    display: block;
+    width: 6px;
+    height: 6px;
+  }
+  #chatBox::-webkit-scrollbar-thumb,
+  .page-scroll::-webkit-scrollbar-thumb,
+  .sidebar-inner::-webkit-scrollbar-thumb,
+  .modal-body::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: 999px;
+  }
+  #chatBox::-webkit-scrollbar-track,
+  .page-scroll::-webkit-scrollbar-track,
+  .sidebar-inner::-webkit-scrollbar-track,
+  .modal-body::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+/* 7. Tối ưu cửa sổ chia đôi màn hình trên MacBook 13"-14" & iPad (769px–1080px) */
+@media (min-width: 769px) and (max-width: 1080px) {
+  :root {
+    --sidebar-w: 244px;
+  }
+  header.topbar {
+    padding: 0 12px;
+    gap: 8px;
+  }
+  .topbar-left {
+    min-width: 0;
+    gap: 6px;
+  }
+  .topbar-right {
+    gap: 5px;
+  }
+  .topbar-right .btn {
+    padding: 6px 9px;
+    font-size: 12.2px;
+  }
+  #adminToolkitBtn span,
+  .topbar-right .hide-sm {
+    display: none;
+  }
+  #modePillLabel {
+    max-width: 138px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    display: inline-block;
+  }
+  #chatBox {
+    padding: 20px 18px 14px;
+  }
+  .composer-wrap {
+    padding: 8px 18px 14px;
+  }
+}
   </style>
 </head>
 <body>
@@ -5604,6 +5748,95 @@ async function runAdminApiHealthCheck() {
       toggleSidebar();
     }
   }, { passive: true });
+})();
+/* ===== TỐI ƯU MACOS, SAFARI WEBKIT & BỘ GÕ TIẾNG VIỆT (IME) ===== */
+(() => {
+  const ua = navigator.userAgent || "";
+  const platform = navigator.userAgentData?.platform || navigator.platform || "";
+  const isMac = /Mac|iPhone|iPad|iPod/i.test(platform) || (/Macintosh/i.test(ua) && !/Windows/i.test(ua));
+  const isSafari = /^((?!chrome|android|crios|fxios|edg).)*safari/i.test(ua);
+
+  if (isMac) {
+    document.body.classList.add("is-mac");
+
+    // 1. Tự động chuyển gợi ý phím tắt Ctrl -> ⌘ trên macOS
+    const chatInput = document.getElementById("chatInput");
+    if (chatInput && chatInput.placeholder) {
+      chatInput.placeholder = chatInput.placeholder.replace(/Ctrl\s*\+\s*V/gi, "⌘V");
+    }
+    const guideModal = document.getElementById("guideModal");
+    if (guideModal) {
+      guideModal.querySelectorAll("kbd, strong").forEach((el) => {
+        if (/Ctrl\s*\+\s*K/i.test(el.textContent)) el.textContent = el.textContent.replace(/Ctrl\s*\+\s*K/gi, "⌘K");
+        if (/Ctrl\s*\+\s*V/i.test(el.textContent)) el.textContent = el.textContent.replace(/Ctrl\s*\+\s*V/gi, "⌘V");
+      });
+    }
+  }
+
+  // 2. Vá lỗi bộ gõ Tiếng Việt (Telex/VNI) trên Safari macOS bị gửi tin nhắn sớm khi nhấn Enter
+  const chatInput = document.getElementById("chatInput");
+  if (chatInput) {
+    let imeComposing = false;
+    let lastCompositionEnd = 0;
+
+    chatInput.addEventListener("compositionstart", () => {
+      imeComposing = true;
+    });
+    chatInput.addEventListener("compositionend", () => {
+      imeComposing = false;
+      lastCompositionEnd = Date.now();
+    });
+
+    // Bắt ở pha capture để chặn trước onkeydown inline nếu đang gõ tổ hợp dấu IME
+    chatInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        const justFinishedIme = Date.now() - lastCompositionEnd < 65;
+        if (imeComposing || e.isComposing || e.keyCode === 229 || (isSafari && justFinishedIme)) {
+          e.stopImmediatePropagation();
+          return;
+        }
+      }
+      // Hỗ trợ thêm tổ hợp ⌘ + Enter (Mac) hoặc Ctrl + Enter (Windows) để gửi nhanh
+      if (e.key === "Enter" && (e.metaKey || e.ctrlKey) && !e.isComposing && e.keyCode !== 229) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        if (typeof sendMessage === "function" && !isSending && pendingFileOps === 0) {
+          sendMessage();
+        }
+      }
+    }, true);
+  }
+
+  // 3. Đảm bảo xuất file CSV / JSON hoạt động ổn định trên Safari macOS
+  if (typeof window.downloadBlob === "function") {
+    window.downloadBlob = function (content, filename, mime) {
+      const a = document.createElement("a");
+      const blobUrl = URL.createObjectURL(new Blob([content], { type: mime }));
+      a.href = blobUrl;
+      a.download = filename;
+      a.style.display = "none";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => {
+        a.remove();
+        URL.revokeObjectURL(blobUrl);
+      }, 1500);
+    };
+  }
+
+  // 4. Thông báo thân thiện nếu người dùng Safari macOS gặp hạn chế với nhận diện giọng nói
+  if (isMac && isSafari && typeof window.toggleVoiceInput === "function") {
+    const origVoice = window.toggleVoiceInput;
+    window.toggleVoiceInput = function () {
+      if (!(window.SpeechRecognition || window.webkitSpeechRecognition)) {
+        if (typeof showToast === "function") {
+          showToast("Safari chưa hỗ trợ nhận diện giọng nói ở phiên bản này — hãy dùng Chrome/Edge hoặc Đọc chính tả của macOS.");
+        }
+        return;
+      }
+      origVoice();
+    };
+  }
 })();
   </script>
 </body>
