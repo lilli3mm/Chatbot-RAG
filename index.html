@@ -1848,6 +1848,7 @@ body.projector-mode .composer-wrap > div:last-child {
               <button type="button" id="formulaToggleBtn" class="composer-tool-btn" onclick="toggleFormulaPalette()" title="Mở bảng chèn nhanh ký hiệu và công thức">
                 <span class="mono" style="font-weight:700;" aria-hidden="true">∑</span>
                 <span>Gõ công thức</span>
+              </button>
             </div>
           </div>
         </div>
@@ -2964,13 +2965,14 @@ function sanitizeAndValidateBotReply(rawReply, allowedImageIds = []) {
 
 
 const DEFAULT_DEMO_API_KEY = ""; // Có thể dán Key dùng chung nếu muốn học sinh dùng ngay không cần tự nhập
-const isUnsupportedModel = (name) => !name || /tts|audio|image|live|embed|veo|imagen|robotics|gemini-2\.0|gemini-1\.5/i.test(name);
+const isUnsupportedModel = (name) => !name ||
+  /tts|audio|image|live|embed|veo|imagen|robotics|gemini-2\.5|gemini-2\.0|gemini-1\.5/i.test(name);
 
     let state = {
       apiKey: rawState.apiKey || DEFAULT_DEMO_API_KEY || "",
       driveClientId: rawState.driveClientId || "",
       driveApiKey: rawState.driveApiKey || "",
-      model: isUnsupportedModel(rawState.model) ? "gemini-2.5-flash" : rawState.model,
+      model: isUnsupportedModel(rawState.model) ? "gemini-3.5-flash-lite" : rawState.model,
       grade: rawState.grade || "all",
       mode: rawState.mode || "explain",
       theme: rawState.theme || "light",
@@ -3066,7 +3068,7 @@ const isUnsupportedModel = (name) => !name || /tts|audio|image|live|embed|veo|im
           const decoded = JSON.parse(atob(decodeURIComponent(window.location.hash.slice(3))));
           if (decoded.apiKey) {
             state.apiKey = String(decoded.apiKey).trim();
-state.model = "gemini-2.5-flash";
+state.model = "gemini-3.5-flash-lite";
             persistState();
             showToast("Đã tự động nạp Gemini API Key từ liên kết chia sẻ.");
           }
@@ -4662,7 +4664,12 @@ ${contextText}`;
     }
 
     async function callGeminiWithAutoFallback(systemPrompt, contents, onStatus, externalSignal, onStreamChunk = null) {
-  const defaultCandidates = ["gemini-2.5-flash", "gemini-2.5-flash-lite"];
+  const defaultCandidates = [
+  "gemini-3.5-flash-lite",
+  "gemini-3.8-flash",
+  "gemini-3.6-flash",
+  "gemini-3.1-flash-lite"
+];
   const candidates = [];
   if (!isUnsupportedModel(state.model)) candidates.push(state.model);
   defaultCandidates.forEach(m => { if (!candidates.includes(m)) candidates.push(m); });
@@ -6013,7 +6020,7 @@ function openAdminToolkitModal() {
   const box = document.getElementById("adminToolkitStatusBox");
   if (box) {
     const hasKey = !!(state?.apiKey && state.apiKey.trim());
-    const modelStr = typeof escapeHtml === "function" ? escapeHtml(state?.model || "gemini-2.5-flash") : (state?.model || "gemini-2.5-flash");
+    const modelStr = typeof escapeHtml === "function" ? escapeHtml(state?.model || "gemini-3.5-flash-lite") : (state?.model || "gemini-3.5-flash-lite");
     const logCount = Array.isArray(dmLogs) ? dmLogs.length : 0;
     box.innerHTML = `Model hiện tại: <strong class="mono">${modelStr}</strong> · API Key: <strong>${hasKey ? "Đã cấu hình" : "Chưa nhập"}</strong> · Số log đã ghi: <strong>${logCount}</strong>.`;
   }
@@ -6041,7 +6048,7 @@ async function runAdminApiHealthCheck() {
     if (box) box.innerHTML = `<span style="color:var(--err-text);">Chưa có Gemini API Key. Hãy mở Cài đặt hệ thống để dán Key.</span>`;
     return;
   }
-  const modelName = state?.model || "gemini-2.5-flash";
+  const modelName = state?.model || "gemini-3.5-flash-lite";
   const safeModel = typeof escapeHtml === "function" ? escapeHtml(modelName) : modelName;
   if (box) box.innerHTML = `Đang kiểm tra kết nối tới model <strong class="mono">${safeModel}</strong>...`;
   try {
@@ -6368,6 +6375,513 @@ async function runAdminApiHealthCheck() {
       window.toggleProjectorMode();
     }
   });
+})();
+
+/* ===== VÁ KHAI PHÁ DỮ LIỆU + THU THẬP DỮ LIỆU NGƯỜI DÙNG TẬP TRUNG (ADMIN) ===== */
+(() => {
+  // Dán URL Web App của Google Apps Script vào đây sau khi tạo ở Bước 3
+  // để MỌI người dùng (điện thoại, laptop) tự động gửi log ẩn danh về Google Sheet của bạn:
+  const DEFAULT_TELEMETRY_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwZJTng6QOcgP-z7inPjNnGKPGSVMhBux6ed3DUDE_ntICEuKHVvL8yTXtcZ0_m1feY/exec";
+
+  const TELEMETRY_URL_KEY = "phys_telemetry_webhook_url";
+  const SYNCED_KEYS_STORAGE = "phys_telemetry_synced_keys";
+  const DEVICE_ID_KEY = "phys_anon_device_id";
+  const UNANSWERABLE_THRESHOLD = 0.22;
+
+  function getAnonDeviceId() {
+    try {
+      let id = localStorage.getItem(DEVICE_ID_KEY);
+      if (!id) {
+        id = "dev_" + Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4);
+        localStorage.setItem(DEVICE_ID_KEY, id);
+      }
+      return id;
+    } catch (e) {
+      return "dev_session";
+    }
+  }
+
+  function getTelemetryUrl() {
+    try {
+      return (localStorage.getItem(TELEMETRY_URL_KEY) || DEFAULT_TELEMETRY_WEBHOOK_URL || "").trim();
+    } catch (e) {
+      return (DEFAULT_TELEMETRY_WEBHOOK_URL || "").trim();
+    }
+  }
+
+  function getActiveRagDataset() {
+    return (typeof AI_RAG_BASE !== "undefined" && Array.isArray(AI_RAG_BASE) && AI_RAG_BASE.length)
+      ? AI_RAG_BASE
+      : KNOWLEDGE_BASE;
+  }
+
+  function normalizeLogRecord(rec) {
+    return {
+      device_id: rec.device_id || getAnonDeviceId(),
+      timestamp: rec.timestamp || new Date().toISOString(),
+      student_profile: rec.student_profile || "Học sinh mặc định (Mức Khá)",
+      grade_setting: String(rec.grade_setting || "all"),
+      tutor_mode: rec.tutor_mode || "explain",
+      hint_level: Number(rec.hint_level) || 0,
+      anti_abuse_blocked: rec.anti_abuse_blocked || "Không",
+      prereq_check: rec.prereq_check || "Không",
+      query: String(rec.query || ""),
+      top1_id: String(rec.top1_id || ""),
+      top1_cosine: rec.top1_cosine === "" || rec.top1_cosine === undefined ? "" : Number(rec.top1_cosine),
+      top3_ids: String(rec.top3_ids || ""),
+      error_type: rec.error_type || "Không có lỗi / Hỏi lý thuyết",
+      r_accuracy: rec.r_accuracy ?? "",
+      r_curriculum: rec.r_curriculum ?? "",
+      r_pedagogy: rec.r_pedagogy ?? ""
+    };
+  }
+
+  function getSyncKey(rec) {
+    return [
+      rec.timestamp || "",
+      String(rec.query || "").slice(0, 40),
+      rec.error_type || "",
+      rec.r_accuracy ?? "",
+      rec.r_curriculum ?? "",
+      rec.r_pedagogy ?? ""
+    ].join("|");
+  }
+
+  function readSyncedSet() {
+    try {
+      return new Set(JSON.parse(localStorage.getItem(SYNCED_KEYS_STORAGE) || "[]"));
+    } catch (e) {
+      return new Set();
+    }
+  }
+
+  function writeSyncedSet(setObj) {
+    try {
+      const arr = Array.from(setObj).slice(-400);
+      localStorage.setItem(SYNCED_KEYS_STORAGE, JSON.stringify(arr));
+    } catch (e) {}
+  }
+
+  async function pushLogToWebhook(rec, customUrl) {
+    const url = (customUrl || getTelemetryUrl()).trim();
+    if (!url || !/^https?:\/\//i.test(url)) return false;
+    const payload = normalizeLogRecord(rec);
+    try {
+      // Dùng text/plain + no-cors để tránh lỗi CORS preflight với Google Apps Script
+      await fetch(url, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  // Tự động đẩy bản ghi mới hoặc bản ghi vừa chấm Rubric lên Google Sheet
+  if (typeof window.safeWriteStorage === "function") {
+    const origSafeWrite = window.safeWriteStorage;
+    window.safeWriteStorage = function (key, val) {
+      origSafeWrite(key, val);
+      if (key === "phys_dm_logs" && Array.isArray(val) && val.length) {
+        const url = getTelemetryUrl();
+        if (!url) return;
+        const synced = readSyncedSet();
+        let changed = false;
+        val.forEach((raw) => {
+          const rec = normalizeLogRecord(raw);
+          const sk = getSyncKey(rec);
+          if (!synced.has(sk)) {
+            synced.add(sk);
+            changed = true;
+            pushLogToWebhook(rec, url);
+          }
+        });
+        if (changed) writeSyncedSet(synced);
+      }
+    };
+  }
+
+  // --- 1. VÁ TRANG KHAI PHÁ DỮ LIỆU (KHỚP AI_RAG_BASE + THỐNG KÊ CHẶN GIẢI HỘ) ---
+  window.renderDataMiningModal = function () {
+    const dataset = getActiveRagDataset();
+    const logLen = Array.isArray(dmLogs) ? dmLogs.length : 0;
+
+    const edaEl = document.getElementById("edaSummary");
+    if (edaEl) {
+      const unansCount = Array.isArray(MMKG_UNANSWERABLE) ? MMKG_UNANSWERABLE.length : 0;
+      edaEl.innerHTML =
+        `Tổng đoạn kiến thức chuẩn hóa (<strong>AI_RAG_BASE</strong>): <strong>${dataset.length} chunks</strong> (Lớp 6–12)` +
+        (unansCount ? ` · Mẫu ngoài phạm vi kiểm thử: <strong>${unansCount}</strong>` : "") +
+        ` · Tổng lượt tương tác đã ghi nhận: <strong>${logLen}</strong>.`;
+    }
+
+    const gradeCounts = {};
+    dataset.forEach((k) => {
+      const g = String(k.grade || "").trim();
+      if (g) gradeCounts[g] = (gradeCounts[g] || 0) + 1;
+    });
+    const maxG = Math.max(...Object.values(gradeCounts), 1);
+    const gradeBarsEl = document.getElementById("gradeBars");
+    if (gradeBarsEl) {
+      gradeBarsEl.innerHTML = ["6", "7", "8", "9", "10", "11", "12"].map((g) => {
+        const c = gradeCounts[g] || 0;
+        return `<div class="bar-row"><span style="width:55px;">Lớp ${g}</span><div class="bar-track"><div class="bar-fill" style="width:${(c / maxG) * 100}%"></div></div><span class="mono" style="width:36px;text-align:right;">${c}</span></div>`;
+      }).join("");
+    }
+
+    const errCounts = {};
+    (dmLogs || []).forEach((l) => {
+      errCounts[l.error_type] = (errCounts[l.error_type] || 0) + 1;
+    });
+    const maxE = Math.max(...Object.values(errCounts), 1);
+    const errorBarsEl = document.getElementById("errorBars");
+    if (errorBarsEl) {
+      errorBarsEl.innerHTML = !logLen
+        ? `<span style="font-size:12.5px; color:var(--muted);">Chưa có dữ liệu tương tác. Hãy thử gửi câu hỏi/bài làm hoặc dùng nút Gộp log từ máy khác.</span>`
+        : ERROR_CATEGORIES.map((cat) => {
+            const c = errCounts[cat] || 0;
+            return `<div class="bar-row"><span style="width:210px;">${escapeHtml(cat)}</span><div class="bar-track"><div class="bar-fill" style="width:${(c / maxE) * 100}%; background:#d97706;"></div></div><span class="mono" style="width:32px;text-align:right;">${c}</span></div>`;
+          }).join("");
+    }
+
+    const hintEl = document.getElementById("hintStats");
+    if (hintEl) {
+      if (!logLen) {
+        hintEl.textContent = "Chưa có dữ liệu về nấc gợi ý, chống giải hộ và chế độ Feynman.";
+      } else {
+        const h1 = dmLogs.filter((l) => Number(l.hint_level) === 1).length;
+        const h2 = dmLogs.filter((l) => Number(l.hint_level) === 2).length;
+        const h3 = dmLogs.filter((l) => Number(l.hint_level) === 3).length;
+        const feynmanCount = dmLogs.filter((l) => l.tutor_mode === "feynman").length;
+        const prereqCount = dmLogs.filter((l) => l.prereq_check && l.prereq_check !== "Không").length;
+        const antiAbuseCount = dmLogs.filter((l) => l.anti_abuse_blocked === "Có").length;
+        hintEl.innerHTML =
+          `Gợi ý Nấc 1: <strong>${h1}</strong> · Nấc 2: <strong>${h2}</strong> · Nấc 3 (xem giải): <strong>${h3}</strong>` +
+          ` | Chặn giải hộ: <strong>${antiAbuseCount}</strong> lượt` +
+          ` | Feynman: <strong>${feynmanCount}</strong> lượt` +
+          ` | Kiểm tra nền 10s: <strong>${prereqCount}</strong> lượt`;
+      }
+    }
+
+    const rubricEl = document.getElementById("rubricStats");
+    if (rubricEl) {
+      const rated = (dmLogs || []).filter((l) => l.r_accuracy !== "" && l.r_accuracy !== undefined);
+      if (!rated.length) {
+        rubricEl.textContent = "Chưa có lượt đánh giá Rubric nào.";
+      } else {
+        const avg = (key) => (rated.reduce((s, r) => s + Number(r[key]), 0) / rated.length).toFixed(2);
+        rubricEl.innerHTML =
+          `Số mẫu đã chấm: <strong>${rated.length}</strong>` +
+          ` | Chính xác Vật lý: <strong>${avg("r_accuracy")}/5</strong>` +
+          ` | Bám sát chương trình: <strong>${avg("r_curriculum")}/5</strong>` +
+          ` | Gợi mở sư phạm: <strong>${avg("r_pedagogy")}/5</strong>`;
+      }
+    }
+
+    const wrap = document.getElementById("logTableWrap");
+    if (wrap) {
+      if (!logLen) {
+        wrap.innerHTML = `<p style="font-size:12.5px; color:var(--muted);">Chưa có bản ghi nào.</p>`;
+      } else {
+        wrap.innerHTML = `<div style="overflow-x:auto;"><table class="eval-table">
+          <thead><tr><th>Thời gian</th><th>Hồ sơ</th><th>Chế độ</th><th>Nấc</th><th>Chặn giải hộ</th><th>Câu hỏi / Bài làm</th><th>Top-1</th><th>Cosine</th><th>Nhãn lỗi sai</th><th>Rubric</th></tr></thead>
+          <tbody>${dmLogs.slice().reverse().map((l) => `
+            <tr>
+              <td class="mono">${formatDateTimeVN(l.timestamp)}</td>
+              <td>${escapeHtml((l.student_profile || "").split(" (")[0])}</td>
+              <td>${escapeHtml(l.tutor_mode || "explain")}</td>
+              <td>${Number(l.hint_level) ? `Nấc ${l.hint_level}` : "0"}</td>
+              <td>${escapeHtml(l.anti_abuse_blocked || "Không")}</td>
+              <td>${escapeHtml(String(l.query || "").slice(0, 42))}</td>
+              <td class="mono">${escapeHtml(l.top1_id || "")}</td>
+              <td class="mono">${escapeHtml(String(l.top1_cosine ?? ""))}</td>
+              <td>${escapeHtml(l.error_type || "")}</td>
+              <td class="mono">${l.r_accuracy ? `${l.r_accuracy}/${l.r_curriculum}/${l.r_pedagogy}` : "—"}</td>
+            </tr>`).join("")}
+          </tbody></table></div>`;
+      }
+    }
+
+    ensureAdminCollectionControls();
+  };
+
+  // --- 2. VÁ ĐÁNH GIÁ IR BENCHMARK: THÊM KIỂM THỬ MMKG_UNANSWERABLE ---
+  window.runIRBenchmark = function () {
+    let hitAt3 = 0, mrrSum = 0;
+    const rows = BENCHMARK_QUERIES.map((item, i) => {
+      const top3 = retrieveTopK(item.query, "all", 3);
+      const ids = top3.map((r) => r.doc.id);
+      const rank = ids.indexOf(item.expectedId) + 1;
+      if (rank > 0) { hitAt3 += 1; mrrSum += 1 / rank; }
+      return `<tr>
+        <td class="mono">${i + 1}</td>
+        <td>${escapeHtml(item.query)}</td>
+        <td><strong class="mono">${escapeHtml(item.expectedId)}</strong></td>
+        <td class="mono">${escapeHtml(ids.join(", "))}</td>
+        <td style="color:${rank > 0 ? "var(--ok-text)" : "var(--err-text)"}; font-weight:600;">${rank > 0 ? `Top ${rank}` : "Trượt"}</td>
+      </tr>`;
+    }).join("");
+
+    const n = Math.max(BENCHMARK_QUERIES.length, 1);
+
+    let unansHtml = "";
+    const unansList = Array.isArray(MMKG_UNANSWERABLE) ? MMKG_UNANSWERABLE : [];
+    if (unansList.length) {
+      let rejectedOk = 0;
+      const uRows = unansList.map((u, idx) => {
+        const q = typeof u === "string" ? u : (u.question || u.query || "");
+        const top1 = retrieveTopK(q, "all", 1, 0.01)[0];
+        const score = top1 ? Number(top1.score || 0) : 0;
+        const ok = score < UNANSWERABLE_THRESHOLD;
+        if (ok) rejectedOk += 1;
+        return `<tr>
+          <td class="mono">${idx + 1}</td>
+          <td>${escapeHtml(q)}</td>
+          <td class="mono">${escapeHtml(top1?.doc?.id || "—")}</td>
+          <td class="mono">${score.toFixed(3)}</td>
+          <td style="color:${ok ? "var(--ok-text)" : "var(--warn-text)"}; font-weight:600;">${ok ? "Chặn đúng (< 0.22)" : "Khớp vượt ngưỡng"}</td>
+        </tr>`;
+      }).join("");
+      unansHtml = `
+        <div class="formula-card" style="margin:14px 0 10px;">
+          <strong>Kiểm thử câu hỏi ngoài phạm vi / thiếu dữ kiện (${unansList.length} mẫu MMKG_UNANSWERABLE):</strong>
+          <div style="font-size:13px; line-height:1.65;">
+            • <strong>Tỷ lệ tránh khớp nhầm (Cosine &lt; ${UNANSWERABLE_THRESHOLD}):</strong>
+            <span class="mono">${((rejectedOk / unansList.length) * 100).toFixed(1)}%</span> (${rejectedOk}/${unansList.length} mẫu)
+          </div>
+        </div>
+        <div style="overflow-x:auto;"><table class="eval-table">
+          <thead><tr><th>#</th><th>Câu hỏi ngoài phạm vi</th><th>Top-1 gần nhất</th><th>Cosine</th><th>Đánh giá</th></tr></thead>
+          <tbody>${uRows}</tbody>
+        </table></div>`;
+    } else {
+      unansHtml = `<div class="sub-panel" style="margin-top:10px; color:var(--muted);">Chưa có mảng <code>unanswerable_samples</code> trong <code>mmkg_dataset.json</code> để kiểm thử ngoài phạm vi.</div>`;
+    }
+
+    document.getElementById("irResults").innerHTML = `
+      <div class="formula-card" style="margin-bottom:10px;">
+        <strong>Kết quả trên ${BENCHMARK_QUERIES.length} câu hỏi kiểm thử chuẩn (TF-IDF + Cosine):</strong>
+        <div style="font-size:13px; line-height:1.65;">
+          • <strong>Recall@3 (Hit Rate@3):</strong> <span class="mono">${((hitAt3 / n) * 100).toFixed(1)}%</span> (${hitAt3}/${BENCHMARK_QUERIES.length} câu tìm đúng đoạn kiến thức trong Top 3)<br/>
+          • <strong>Precision@3:</strong> <span class="mono">${((hitAt3 / (n * 3)) * 100).toFixed(1)}%</span><br/>
+          • <strong>MRR (Mean Reciprocal Rank):</strong> <span class="mono">${(mrrSum / n).toFixed(3)}</span>
+        </div>
+      </div>
+      <div style="overflow-x:auto;"><table class="eval-table">
+        <thead><tr><th>#</th><th>Câu truy vấn</th><th>Đích</th><th>Top-3 truy xuất</th><th>Kết quả</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table></div>
+      ${unansHtml}`;
+  };
+
+  // --- 3. VÁ XUẤT CSV & JSON ĐẦY ĐỦ CỘT ĐỂ PHÂN TÍCH NGOÀI (EXCEL / PYTHON / SPSS) ---
+  const CSV_HEADERS = [
+    "device_id", "timestamp", "student_profile", "grade_setting", "tutor_mode",
+    "hint_level", "anti_abuse_blocked", "prereq_check", "query",
+    "top1_id", "top1_cosine", "top3_ids", "error_type",
+    "r_accuracy", "r_curriculum", "r_pedagogy"
+  ];
+
+  window.exportLogsCSV = function () {
+    if (!dmLogs.length) { showToast("Chưa có dữ liệu nhật ký để xuất."); return; }
+    const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const rows = dmLogs.map((r) => {
+      const norm = normalizeLogRecord(r);
+      return CSV_HEADERS.map((h) => esc(norm[h])).join(",");
+    });
+    const csv = "\uFEFF" + [CSV_HEADERS.join(","), ...rows].join("\n");
+    downloadBlob(csv, "nhat_ky_phitutor.csv", "text/csv;charset=utf-8;");
+    showToast(`Đã xuất ${dmLogs.length} bản ghi ra nhat_ky_phitutor.csv.`);
+  };
+
+  window.exportDatasetJSON = function () {
+    const dataset = getActiveRagDataset();
+    downloadBlob(JSON.stringify(dataset, null, 2), "kho_tri_thuc_vat_ly_6_12.json", "application/json");
+    showToast(`Đã xuất ${dataset.length} mục tri thức (AI_RAG_BASE) ra JSON.`);
+  };
+
+  window.exportResearchBundleJSON = function () {
+    if (!dmLogs.length) { showToast("Chưa có dữ liệu tương tác để xuất gói nghiên cứu."); return; }
+    const normalized = dmLogs.map(normalizeLogRecord);
+    const errDist = {};
+    normalized.forEach((l) => { errDist[l.error_type] = (errDist[l.error_type] || 0) + 1; });
+    const rated = normalized.filter((l) => l.r_accuracy !== "");
+    const avgOf = (k) => rated.length ? Number((rated.reduce((s, r) => s + Number(r[k]), 0) / rated.length).toFixed(2)) : null;
+
+    const bundle = {
+      exported_at: new Date().toISOString(),
+      dataset_chunks_count: getActiveRagDataset().length,
+      total_logs: normalized.length,
+      unique_devices: new Set(normalized.map((l) => l.device_id)).size,
+      anti_abuse_blocked_count: normalized.filter((l) => l.anti_abuse_blocked === "Có").length,
+      error_distribution: errDist,
+      rubric_averages: {
+        rated_count: rated.length,
+        accuracy: avgOf("r_accuracy"),
+        curriculum: avgOf("r_curriculum"),
+        pedagogy: avgOf("r_pedagogy")
+      },
+      logs: normalized
+    };
+    downloadBlob(JSON.stringify(bundle, null, 2), "goi_nghien_cuu_phitutor.json", "application/json");
+    showToast("Đã xuất gói dữ liệu nghiên cứu (goi_nghien_cuu_phitutor.json).");
+  };
+
+  // --- 4. GỘP FILE LOG TỪ NHIỀU MÁY (IMPORT & MERGE CSV / JSON) ---
+  function parseCsvText(csvText) {
+    const clean = String(csvText || "").replace(/^\uFEFF/, "");
+    const rows = [];
+    let row = [], cell = "", inQuotes = false;
+    for (let i = 0; i < clean.length; i++) {
+      const ch = clean[i];
+      if (inQuotes) {
+        if (ch === '"' && clean[i + 1] === '"') { cell += '"'; i++; }
+        else if (ch === '"') inQuotes = false;
+        else cell += ch;
+      } else {
+        if (ch === '"') inQuotes = true;
+        else if (ch === ",") { row.push(cell); cell = ""; }
+        else if (ch === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; }
+        else if (ch !== "\r") cell += ch;
+      }
+    }
+    if (cell.length || row.length) { row.push(cell); rows.push(row); }
+    if (rows.length < 2) return [];
+    const headers = rows[0].map((h) => h.trim());
+    return rows.slice(1).filter((r) => r.some((v) => v.trim())).map((r) => {
+      const obj = {};
+      headers.forEach((h, idx) => { obj[h] = r[idx] ?? ""; });
+      return normalizeLogRecord(obj);
+    });
+  }
+
+  async function importAndMergeLogFiles(fileList) {
+    const files = Array.from(fileList || []);
+    if (!files.length) return;
+    const existingKeys = new Set(dmLogs.map((l) => `${l.timestamp}|${l.query}`));
+    let added = 0;
+
+    for (const file of files) {
+      try {
+        const txt = await file.text();
+        let records = [];
+        if (file.name.toLowerCase().endsWith(".json")) {
+          const parsed = JSON.parse(txt);
+          const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.logs) ? parsed.logs : []);
+          records = arr.map(normalizeLogRecord);
+        } else {
+          records = parseCsvText(txt);
+        }
+        records.forEach((rec) => {
+          const dedupKey = `${rec.timestamp}|${rec.query}`;
+          if (!existingKeys.has(dedupKey) && rec.timestamp) {
+            existingKeys.add(dedupKey);
+            dmLogs.push(rec);
+            added++;
+          }
+        });
+      } catch (e) {
+        showToast(`Không đọc được tệp ${file.name}.`);
+      }
+    }
+
+    if (added > 0) {
+      dmLogs.sort((a, b) => String(a.timestamp).localeCompare(String(b.timestamp)));
+      safeWriteStorage("phys_dm_logs", dmLogs);
+      renderDataMiningModal();
+      showToast(`Đã gộp thêm ${added} bản ghi từ thiết bị khác (tổng: ${dmLogs.length}).`);
+    } else {
+      showToast("Không có bản ghi mới nào cần gộp (có thể đã trùng lặp).");
+    }
+  }
+
+  // --- 5. GẮN GIAO DIỆN THU THẬP & GỘP LOG TRONG TAB NHẬT KÝ (ADMIN) ---
+  function ensureAdminCollectionControls() {
+    const dmLogsPane = document.getElementById("dm-logs");
+    if (!dmLogsPane || document.getElementById("adminTelemetryPanel")) return;
+
+    const actionRow = dmLogsPane.firstElementChild;
+    if (actionRow) {
+      const bundleBtn = document.createElement("button");
+      bundleBtn.type = "button";
+      bundleBtn.className = "btn btn-primary";
+      bundleBtn.textContent = "Xuất gói nghiên cứu (JSON)";
+      bundleBtn.onclick = () => window.exportResearchBundleJSON();
+
+      const mergeBtn = document.createElement("button");
+      mergeBtn.type = "button";
+      mergeBtn.className = "btn";
+      mergeBtn.textContent = "Gộp log từ máy khác (CSV/JSON)";
+
+      const mergeInput = document.createElement("input");
+      mergeInput.type = "file";
+      mergeInput.accept = ".csv,.json";
+      mergeInput.multiple = true;
+      mergeInput.hidden = true;
+      mergeInput.onchange = (e) => {
+        importAndMergeLogFiles(e.target.files);
+        e.target.value = "";
+      };
+      mergeBtn.onclick = () => mergeInput.click();
+
+      actionRow.appendChild(bundleBtn);
+      actionRow.appendChild(mergeBtn);
+      actionRow.appendChild(mergeInput);
+    }
+
+    const panel = document.createElement("div");
+    panel.id = "adminTelemetryPanel";
+    panel.className = "formula-card";
+    panel.innerHTML = `
+      <h4>Thu thập dữ liệu tập trung về Google Sheets (Webhook)</h4>
+      <p style="font-size:12.5px; color:var(--muted); line-height:1.5;">
+        Dán URL Web App của Google Apps Script để tự động gom nhật ký tương tác ẩn danh từ nhiều thiết bị về chung 1 bảng tính Google Sheets (tải .xlsx/.csv phân tích ngoài).
+      </p>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <input type="url" id="telemetryWebhookInput" class="hb-search" style="min-width:220px;" placeholder="https://script.google.com/macros/s/.../exec" value="${escapeHtml(getTelemetryUrl())}" />
+        <button type="button" class="btn btn-primary" id="saveWebhookBtn">Lưu Webhook</button>
+        <button type="button" class="btn" id="syncAllLogsBtn">Đẩy toàn bộ log lên Sheet</button>
+      </div>
+      <div id="telemetryStatusText" style="font-size:12px; color:var(--muted);">
+        Trạng thái: ${getTelemetryUrl() ? "Đã cấu hình thu thập tự động." : "Chưa bật (đang lưu cục bộ trên máy này)."}
+      </div>`;
+
+    const logTableWrap = document.getElementById("logTableWrap");
+    if (logTableWrap) dmLogsPane.insertBefore(panel, logTableWrap);
+    else dmLogsPane.appendChild(panel);
+
+    panel.querySelector("#saveWebhookBtn").onclick = () => {
+      const val = (panel.querySelector("#telemetryWebhookInput")?.value || "").trim();
+      try {
+        if (val) localStorage.setItem(TELEMETRY_URL_KEY, val);
+        else localStorage.removeItem(TELEMETRY_URL_KEY);
+      } catch (e) {}
+      const st = panel.querySelector("#telemetryStatusText");
+      if (st) st.textContent = val ? "Trạng thái: Đã lưu Webhook thu thập tự động." : "Trạng thái: Đã tắt Webhook.";
+      showToast(val ? "Đã lưu URL Google Sheets Webhook." : "Đã tắt thu thập tự động.");
+    };
+
+    panel.querySelector("#syncAllLogsBtn").onclick = async () => {
+      const url = (panel.querySelector("#telemetryWebhookInput")?.value || getTelemetryUrl()).trim();
+      if (!url) { showToast("Hãy dán URL Google Apps Script trước."); return; }
+      if (!dmLogs.length) { showToast("Hiện chưa có log nào trên máy này để đẩy lên Sheet."); return; }
+      const st = panel.querySelector("#telemetryStatusText");
+      if (st) st.textContent = `Đang đẩy ${dmLogs.length} bản ghi lên Google Sheets...`;
+      const synced = readSyncedSet();
+      let sent = 0;
+      for (const raw of dmLogs) {
+        const rec = normalizeLogRecord(raw);
+        const ok = await pushLogToWebhook(rec, url);
+        if (ok) { synced.add(getSyncKey(rec)); sent++; }
+      }
+      writeSyncedSet(synced);
+      if (st) st.textContent = `Hoàn tất: đã gửi ${sent}/${dmLogs.length} bản ghi lên Google Sheets.`;
+      showToast(`Đã đồng bộ ${sent} bản ghi lên Google Sheets.`);
+    };
+  }
 })();
   </script>
 </body>
