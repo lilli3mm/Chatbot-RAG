@@ -636,6 +636,492 @@ body.dark .brand-mark {
   flex-wrap: wrap;
 } 
 
+/* ==========================================================================
+   MOBILE & TOUCH UX OVERHAUL (APPLE HIG + MATERIAL 3 STANDARD)
+   ========================================================================== */
+
+/* 1. Vá lỗi Cascade cho Sổ tay Công thức trên Tablet & Mobile */
+@media (max-width: 960px) {
+  .hb-split {
+    grid-template-columns: 1fr !important;
+    gap: 12px;
+  }
+}
+
+/* 2. Tối ưu thiết bị cảm ứng (không có hover) */
+@media (hover: none) and (pointer: coarse) {
+  .history-del {
+    opacity: 0.72 !important;
+  }
+  .prompt-card:hover {
+    transform: none;
+  }
+}
+
+/* 3. Hệ thống bố cục chuẩn Mobile (<= 768px) */
+@media (max-width: 768px) {
+  :root {
+    --header-h: 54px;
+    --sidebar-w: min(84vw, 310px);
+  }
+
+  html, body {
+    height: var(--app-h, 100dvh);
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* --- SIDEBAR DRAWER CHUẨN NATIVE --- */
+  aside.sidebar {
+    width: var(--sidebar-w);
+    height: var(--app-h, 100dvh);
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    will-change: transform;
+  }
+  .sidebar-backdrop {
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+  }
+  .nav-item, .history-item {
+    min-height: 42px;
+    font-size: 13.5px;
+  }
+  .sidebar-foot {
+    padding: 8px 10px;
+    gap: 4px;
+  }
+  .sidebar-foot .icon-btn {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    min-height: 38px;
+  }
+
+  /* --- TOPBAR CÂN ĐỐI, KHÔNG TRÀN NGANG TRÊN 360px --- */
+  header.topbar {
+    height: calc(var(--header-h) + env(safe-area-inset-top, 0px));
+    padding: env(safe-area-inset-top, 0px) 8px 0 8px;
+    gap: 6px;
+  }
+  .topbar-left {
+    flex: 1;
+    min-width: 0;
+    gap: 5px;
+  }
+  .topbar-right {
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  header.topbar .icon-btn {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    min-height: 36px;
+    border-radius: 10px;
+  }
+  header.topbar .topbar-right .btn {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    min-height: 36px;
+    padding: 0;
+    gap: 0;
+    border-radius: 10px;
+  }
+  #adminToolkitBtn span {
+    display: none !important;
+  }
+
+  /* Pill chọn Lớp & Chế độ gọn gàng, tự cắt ellipsis khi màn hình hẹp */
+  .topbar-left .pop-anchor {
+    min-width: 0;
+  }
+  .topbar-left .pop-anchor:last-child {
+    flex: 1;
+    max-width: 170px;
+  }
+  .pill-select {
+    width: 100%;
+    min-height: 36px;
+    padding: 4px 9px;
+    font-size: 12.2px;
+    gap: 4px;
+    border-radius: 10px;
+  }
+  #gradePillLabel, #modePillLabel {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    display: block;
+    min-width: 0;
+  }
+
+  /* --- POPOVER CHUYỂN SANG FIXED FULL-WIDTH TRÁNH BỊ CẮT MÉP --- */
+  .popover.popover-down,
+  .more-popover {
+    position: fixed;
+    top: calc(var(--header-h) + env(safe-area-inset-top, 0px) + 8px);
+    left: 10px;
+    right: 10px;
+    width: auto !important;
+    max-width: none;
+    max-height: calc(var(--app-h, 100dvh) - var(--header-h) - 24px);
+    overflow-y: auto;
+    border-radius: 16px;
+    padding: 12px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+  }
+  .grade-grid {
+    gap: 8px;
+  }
+  .grade-btn, .grade-all-btn {
+    min-height: 40px;
+    font-size: 13px;
+  }
+  .mode-card {
+    padding: 11px 10px;
+  }
+
+  /* --- WELCOME HERO GỌN TRONG 1 MÀN HÌNH --- */
+  #chatBox {
+    padding: 14px 12px 12px;
+    gap: 14px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .welcome-card {
+    margin: 4px 0 auto;
+    padding: 6px 0 12px;
+    gap: 14px;
+  }
+  .welcome-emblem {
+    width: 44px;
+    height: 44px;
+    font-size: 20px;
+  }
+  .welcome-copy h1 {
+    font-size: 1.2rem;
+    line-height: 1.3;
+    margin-bottom: 6px;
+  }
+  .welcome-copy p {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .prompt-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .prompt-card {
+    padding: 12px 13px;
+    gap: 4px;
+  }
+  .prompt-card strong {
+    font-size: 13.2px;
+  }
+  .prompt-card span {
+    font-size: 11.8px;
+    line-height: 1.4;
+  }
+
+  /* --- KHUNG TIN NHẮN: SỬA LỖI TRÀN KHUNG + TỐI ƯU ĐỌC CÔNG THỨC --- */
+  .msg {
+    gap: 0;
+  }
+  .msg.bot .avatar {
+    display: none;
+  }
+  .msg.bot .bubble {
+    max-width: 100%;
+    width: 100%;
+    padding: 13px 14px;
+    border-radius: 16px;
+    font-size: 14.2px;
+    line-height: 1.65;
+  }
+  .msg.user .bubble {
+    max-width: 88%;
+    padding: 11px 14px;
+    border-radius: 16px 16px 4px 16px;
+    font-size: 14.2px;
+    line-height: 1.55;
+  }
+  .bubble img.preview-img {
+    max-width: 100%;
+    max-height: 220px;
+  }
+  .katex-display {
+    padding: 8px 6px;
+    font-size: 0.94em;
+    -webkit-overflow-scrolling: touch;
+  }
+  .mcq-bar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .mcq-btn, .hint-btn {
+    width: 100%;
+    min-height: 40px;
+    padding: 7px 10px;
+    font-size: 12.5px;
+    text-align: center;
+    justify-content: center;
+  }
+  .bot-tools {
+    gap: 6px;
+  }
+  .bot-tools .chip-btn {
+    min-height: 34px;
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+  .rubric-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* --- COMPOSER & CÔNG CỤ 1 HÀNG VUỐT NGANG + CHẶN AUTO-ZOOM iOS --- */
+  .composer-wrap {
+    padding: 6px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+    gap: 5px;
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+  }
+  .composer-box {
+    padding: 8px 10px;
+    border-radius: 16px;
+    gap: 7px;
+  }
+  .composer-top {
+    align-items: flex-end;
+    gap: 8px;
+  }
+  #chatInput {
+    font-size: 16px; /* Quan trọng: chặn iOS Safari tự zoom khi focus */
+    line-height: 1.45;
+    min-height: 36px;
+    max-height: 120px;
+    padding: 4px 2px;
+  }
+  .composer-top .send-btn,
+  .send-btn {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    min-height: 38px;
+    border-radius: 12px;
+  }
+  .composer-foot {
+    flex-wrap: nowrap;
+    overflow: hidden;
+  }
+  .composer-tools {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    gap: 6px;
+    padding-bottom: 1px;
+  }
+  .composer-tool-btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+    min-height: 34px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+  }
+  .composer-wrap > div:last-child {
+    font-size: 10.5px !important;
+    line-height: 1.35;
+    margin-top: 0 !important;
+  }
+  .attach-chip {
+    max-width: 100%;
+  }
+  .attach-chip-rm {
+    min-width: 32px;
+    min-height: 32px;
+    width: 32px;
+    height: 32px;
+  }
+
+  /* Bảng gõ công thức gọn gàng trên màn hình nhỏ */
+  .formula-palette {
+    max-height: 34dvh;
+    overflow-y: auto;
+    padding: 9px 10px;
+  }
+  .palette-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    max-width: calc(100% - 64px);
+  }
+  .pal-tab {
+    flex-shrink: 0;
+    min-height: 32px;
+  }
+  .sym-btn {
+    min-height: 36px;
+    min-width: 38px;
+    padding: 5px 10px;
+  }
+
+  /* --- SỔ TAY CÔNG THỨC & KHAI PHÁ DỮ LIỆU TRÊN MOBILE --- */
+  .page-scroll {
+    padding: 12px 12px calc(24px + env(safe-area-inset-bottom, 0px));
+    -webkit-overflow-scrolling: touch;
+  }
+  .page-head {
+    gap: 10px;
+  }
+  .page-head h2 {
+    font-size: 16.5px;
+    line-height: 1.3;
+  }
+  .page-head p {
+    font-size: 12.2px;
+  }
+  .tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    width: 100%;
+    padding-bottom: 8px;
+  }
+  .tab-btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+    min-height: 36px;
+    font-size: 12.5px;
+  }
+  .hb-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .hb-search {
+    font-size: 16px; /* Chặn iOS auto-zoom */
+    min-height: 42px;
+    width: 100%;
+  }
+  #gradeTabs {
+    max-width: 100%;
+    width: 100%;
+  }
+  .hb-tree {
+    max-height: 170px;
+    overflow-y: auto;
+    padding: 8px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .formula-card {
+    padding: 13px;
+  }
+  .personal-banner {
+    padding: 12px;
+  }
+
+  /* Vá lỗi vỡ bảng và thanh thống kê ở Khai phá dữ liệu */
+  #logTableWrap,
+  #irResults {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  table.eval-table {
+    min-width: 640px;
+    font-size: 12px;
+  }
+  #errorBars .bar-row {
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    margin-bottom: 10px;
+  }
+  #errorBars .bar-row > span:first-child {
+    width: 100% !important;
+    font-size: 12px;
+    color: var(--text-2);
+  }
+
+  /* --- MODAL CHUYỂN THÀNH BOTTOM SHEET CHUẨN APP DI ĐỘNG --- */
+  .modal-backdrop,
+  .ob-backdrop {
+    align-items: flex-end;
+    padding: 0;
+  }
+  .modal,
+  .ob-card {
+    max-width: 100% !important;
+    width: 100%;
+    max-height: 92dvh;
+    border-radius: 20px 20px 0 0;
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+    animation: sheetUp 0.22s var(--ease-smooth);
+  }
+  .ob-card {
+    padding: 18px 16px calc(18px + env(safe-area-inset-bottom, 0px));
+  }
+  .modal-header {
+    padding: 14px 16px;
+  }
+  .modal-body {
+    padding: 14px 16px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .modal-footer {
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    font-size: 16px; /* Chặn iOS auto-zoom */
+    min-height: 42px;
+  }
+  .tool-guide-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* --- TOAST ĐƯA LÊN TRÊN CÙNG ĐỂ KHÔNG CHE NÚT GỬI --- */
+  .toast-stack {
+    top: calc(var(--header-h) + env(safe-area-inset-top, 0px) + 10px);
+    bottom: auto;
+    left: 12px;
+    right: 12px;
+    align-items: center;
+  }
+  .toast {
+    width: 100%;
+    max-width: 420px;
+  }
+
+  @keyframes sheetUp {
+    from {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* 4. Màn hình siêu nhỏ (<= 520px): Xếp 1 cột cho form 2 cột inline */
+@media (max-width: 520px) {
+  #settingsModal .modal-body > div[style*="grid-template-columns"],
+  #customNoteForm > div[style*="grid-template-columns"],
+  #authRegisterForm div[style*="grid-template-columns"],
+  #authForgotForm div[style*="grid-template-columns"] {
+    grid-template-columns: 1fr !important;
+  }
+  .mcq-bar {
+    grid-template-columns: 1fr;
+  }
+}
+
   </style>
 </head>
 <body>
@@ -4684,6 +5170,7 @@ function toggleAdminMode(enable) {
       prof.name = userObj.name || "Học sinh";
       persistState();
       syncUIState();
+      localStorage.removeItem("phys_admin_explicit_exit");
       applyRolePermissions();
       if (userObj.grade && userObj.grade !== "all") {
         selectGrade(userObj.grade);
@@ -5076,6 +5563,48 @@ async function runAdminApiHealthCheck() {
     }
     window.addEventListener("load", () => typesetMath(document.body));
     loadExternalMmkgDataset();
+
+    /* ===== TỐI ƯU MOBILE VIEWPORT (BÀN PHÍM ẢO) & CỬ CHỈ VUỐT SIDEBAR ===== */
+(() => {
+  const syncMobileViewport = () => {
+    const h = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+    document.documentElement.style.setProperty("--app-h", Math.round(h) + "px");
+    if (window.innerWidth <= 768 && window.visualViewport && window.visualViewport.offsetTop > 0) {
+      window.scrollTo(0, 0);
+    }
+  };
+  syncMobileViewport();
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", syncMobileViewport);
+    window.visualViewport.addEventListener("scroll", syncMobileViewport);
+  }
+  window.addEventListener("resize", syncMobileViewport);
+  window.addEventListener("orientationchange", () => setTimeout(syncMobileViewport, 180));
+
+  // Vuốt từ mép trái sang phải để mở Sidebar, vuốt ngược lại để đóng
+  let touchStartX = 0;
+  let touchStartY = 0;
+  document.addEventListener("touchstart", (e) => {
+    if (window.innerWidth > 768 || e.touches.length !== 1) return;
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+
+  document.addEventListener("touchend", (e) => {
+    if (window.innerWidth > 768 || !e.changedTouches.length) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = Math.abs(e.changedTouches[0].clientY - touchStartY);
+    if (dy > 48) return;
+    const sb = document.getElementById("sidebar");
+    if (!sb) return;
+    const isCollapsed = sb.classList.contains("collapsed");
+    if (isCollapsed && touchStartX < 28 && dx > 55) {
+      toggleSidebar();
+    } else if (!isCollapsed && dx < -55) {
+      toggleSidebar();
+    }
+  }, { passive: true });
+})();
   </script>
 </body>
 </html>
